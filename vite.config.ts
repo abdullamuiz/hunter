@@ -42,5 +42,9 @@ export default defineConfig({
     globals: true,
     setupFiles: ['./vitest.setup.ts'],
     include: ['src/**/*.test.{ts,tsx}', 'tests/unit/**/*.test.{ts,tsx}'],
+    // Unit tests run signed-out (guest mode) even when a local .env.local holds Firebase config.
+    env: Object.fromEntries(
+      ['API_KEY', 'AUTH_DOMAIN', 'PROJECT_ID', 'STORAGE_BUCKET', 'MESSAGING_SENDER_ID', 'APP_ID'].map((k) => [`VITE_FIREBASE_${k}`, '']),
+    ),
   },
 });

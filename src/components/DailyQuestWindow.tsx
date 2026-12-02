@@ -4,7 +4,7 @@ import { claimState, dqSetRank, overallPct, stepsFor } from '@/engine/dailyQuest
 import { formatHms, msToReset } from '@/engine/time';
 import { RANKS } from '@/data';
 import { dqItems } from '@/store/selectors';
-import { SystemWindow } from './SystemWindow';
+import { Goal, PenaltyWarning, SystemWindow } from './SystemWindow';
 import { PortalRing } from './PortalRing';
 import { QuestRow } from './QuestRow';
 import { Button } from './Button';
@@ -25,7 +25,7 @@ export function DailyQuestWindow() {
   const fromC = RANKS.indexOf(s.game.rank) >= RANKS.indexOf('C');
   const optional = s.game.rank === 'M';
   return (
-    <SystemWindow header="QUEST INFO" subtitle="Preparation to Become Powerful" footer={optional ? 'The System is no longer needed. The quest is optional; your streak still counts.' : 'Caution: incomplete daily goals trigger the Penalty Zone.'}>
+    <SystemWindow header="QUEST INFO" subtitle="Daily Quest: Preparation to Become Powerful has arrived." footer={optional ? 'The System is no longer needed. The quest is optional; your streak still counts.' : <PenaltyWarning />}>
       <div className="portal">
         <PortalRing pct={pct} big={`${Math.round(pct * 100)}%`} small={`RESET ${formatHms(msToReset(t))}`} label="Daily Quest progress" />
         <div className="dq-head">
@@ -34,6 +34,7 @@ export function DailyQuestWindow() {
           <div className="dq-meta">Reward: Recovery · +3 stat pts · Loot box</div>
         </div>
       </div>
+      <Goal />
       {items.map((it) => (
         <QuestRow key={it.key} label={it.label} value={p[it.key]} target={it.target} unit={it.unit} steps={stepsFor(it.unit)} selected={it.key === firstOpen}
           altNote={it.substituted ? `${it.reason} — same target` : undefined} onAdd={(n) => void s.addCounter(it.key, n)} />
