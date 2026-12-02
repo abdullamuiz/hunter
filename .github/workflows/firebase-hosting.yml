@@ -1,5 +1,5 @@
 # Deploys to Firebase Hosting on every push to main. Needs repository secrets (see BLOCKERS.md):
-#   FIREBASE_SERVICE_ACCOUNT_HUNTER_PROTOCOL and the VITE_FIREBASE_* values.
+#   FIREBASE_SERVICE_ACCOUNT_HUNTER_PROTOCOL_LEVELINGUP and the VITE_FIREBASE_* values.
 name: Deploy to Firebase Hosting
 on:
   push:
@@ -24,6 +24,6 @@ jobs:
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
-          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_HUNTER_PROTOCOL }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_HUNTER_PROTOCOL_LEVELINGUP }}
           channelId: live
-          projectId: hunter-protocol
+          projectId: hunter-protocol-levelingup

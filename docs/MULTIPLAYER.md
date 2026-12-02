@@ -94,7 +94,7 @@ inviteCodes/{code}                  // gid (lookup for joining)
 - Sign-out: keep local data unless the user chooses "Remove data from this device".
 
 ## 8. Setup steps (Muiz does 1–4 once; Claude Code does the rest)
-1. console.firebase.google.com → **Add project** "hunter-protocol" (Analytics off).
+1. console.firebase.google.com → **Add project** "hunter-protocol-levelingup" (Analytics off).
 2. **Build → Authentication → Get started → Google** (enable).
 3. **Build → Firestore Database → Create** (production mode, region `asia-south1` Mumbai: nearest to Maldives).
 4. **Project settings → Your apps → Web app** → copy the config into `.env.local` (template in `.env.example`).
