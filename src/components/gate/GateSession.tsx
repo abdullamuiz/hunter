@@ -12,6 +12,7 @@ import { Button } from '../Button';
 import { Checklist } from './Checklist';
 import { GuideSheet } from './GuideSheet';
 import { SkillTreeSheet } from './SkillTreeSheet';
+import { ExerciseFrames } from '../ExerciseFrames';
 
 const UNIT_LABEL = { reps: 'reps', seconds: 's', minutes: 'min', rounds: 'rounds', km: 'km' } as const;
 
@@ -56,6 +57,7 @@ export function GateSession() {
           <>
             <Timer ms={resting ? restLeft(run, t) : null} rest={resting} label={resting ? 'Rest countdown' : 'Work'} />
             <SetDots done={run.logs[run.current].length} total={m.sets} />
+            {m.treeId !== 'fixed' && m.treeId !== 'mobility' && <ExerciseFrames stepId={m.stepId} name={m.name} size={150} />}
             <h2 className="center">{m.name}</h2>
             <p className="sub center">{m.prescription}{m.caution ? ` · ${m.caution}` : ''}</p>
             {!missionDone(run, run.current) && <Stepper value={value} onChange={setValue} step={m.unit === 'seconds' ? 5 : 1} label={m.unit === 'seconds' ? 'Seconds' : 'Reps'} unit={UNIT_LABEL[m.unit]} />}
