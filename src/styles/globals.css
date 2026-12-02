@@ -49,21 +49,18 @@ main.app-main { padding: 16px max(16px, env(safe-area-inset-left, 0px)) calc(104
 .lbl { font-family: var(--f-d); font-weight: 700; font-size: 10.5px; letter-spacing: 2.4px; text-transform: uppercase; color: var(--hi-teal); display: flex; gap: 8px; align-items: center; margin: 4px 2px -4px; }
 .lbl::after { content: ""; flex: 1; height: 1px; background: var(--border); border-radius: 1px; }
 
-/* System window: chamfered frame drawn by ::before (edge) and ::after (fill, light rails, top notch); glow from drop-shadow */
-.win { --w-edge: #5ee7ff; --w-rail: #c8f6ff; --w-glow: rgba(63, 208, 255, .5); --w-top: rgba(9, 24, 48, .97); --w-bot: rgba(3, 9, 20, .98); --cut: 14px;
-  position: relative; padding: 20px 18px; filter: drop-shadow(0 0 7px var(--w-glow)) drop-shadow(0 0 22px rgba(0, 140, 255, .18)); isolation: isolate; }
-.win::before, .win::after { content: ""; position: absolute; pointer-events: none; z-index: 0;
-  clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut)); }
-.win::before { inset: 0; background: var(--w-edge); }
-.win::after { inset: 1.5px; --cut: 13.4px;
+/* System window: rounded glowing frame; ::after draws the light rails (left, right) and the top notch */
+.win { --w-edge: #5ee7ff; --w-rail: #c8f6ff; --w-glow: rgba(63, 208, 255, .45); --w-top: #091830; --w-bot: #030914;
+  position: relative; padding: 20px 18px; border: 1.5px solid var(--w-edge); border-radius: var(--r-hud); background: linear-gradient(180deg, var(--w-top), var(--w-bot));
+  box-shadow: 0 0 10px var(--w-glow), 0 0 28px rgba(0, 140, 255, .16), inset 0 0 16px rgba(56, 189, 248, .12); }
+.win::after { content: ""; position: absolute; inset: -1.5px; border-radius: inherit; pointer-events: none; z-index: 0;
   background: linear-gradient(var(--w-rail), var(--w-rail)) 0 24% / 3px 16% no-repeat, linear-gradient(var(--w-rail), var(--w-rail)) 100% 62% / 3px 18% no-repeat,
-    linear-gradient(var(--w-rail), var(--w-rail)) 50% 0 / 26% 3px no-repeat, linear-gradient(180deg, var(--w-top), var(--w-bot)); }
+    linear-gradient(var(--w-rail), var(--w-rail)) 50% 0 / 26% 3px no-repeat;
+  filter: drop-shadow(0 0 4px var(--w-edge)); }
 .win > * { position: relative; z-index: 1; }
-.win.tight { padding: 10px; --cut: 10px; } .win.tight::after { --cut: 9.4px; }
-.win.red { --w-edge: #ff6b6b; --w-rail: #ffd0d0; --w-glow: rgba(239, 68, 68, .45); --w-top: rgba(58, 12, 14, .97); --w-bot: rgba(30, 6, 6, .98); }
-/* Scrolling windows (overlays, sheets) keep a plain frame: pseudo-elements would not follow the scroll. */
-.ov > .win, .win.sheet { background: linear-gradient(180deg, var(--w-top), var(--w-bot)); border: 1.5px solid var(--w-edge); border-radius: 6px; }
-.ov > .win::before, .win.sheet::before { content: none; }
+.win.tight { padding: 10px; }
+.win.red { --w-edge: #ff6b6b; --w-rail: #ffd0d0; --w-glow: rgba(239, 68, 68, .45); --w-top: #3a0c0e; --w-bot: #1e0606; }
+/* Scrolling windows (overlays, sheets): no rails, they would not follow the scroll. */
 .ov > .win::after, .win.sheet::after { content: none; }
 .glow { text-shadow: 0 0 6px currentColor, 0 0 16px color-mix(in srgb, currentColor 50%, transparent); }
 .tab { display: inline-flex; align-items: center; gap: 6px; font-family: var(--f-d); font-weight: 700; font-size: 10px; letter-spacing: 1.6px; color: var(--hud-inner); background: rgba(56, 189, 248, .08);
@@ -78,7 +75,7 @@ main.app-main { padding: 16px max(16px, env(safe-area-inset-left, 0px)) calc(104
 h2 { font-family: var(--f-d); font-weight: 700; font-size: 20px; letter-spacing: .3px; margin: 0; }
 .sub { color: var(--muted); font-size: 13.5px; margin: 0; }
 .hud-h { display: flex; align-items: stretch; gap: 8px; margin: 0 auto 12px; max-width: 310px; }
-.hud-h .ex, .hud-h .tt { border: 1.5px solid rgba(94, 231, 255, .7); border-radius: 4px; background: radial-gradient(ellipse at 50% 50%, rgba(63, 208, 255, .16), transparent 72%); }
+.hud-h .ex, .hud-h .tt { border: 1.5px solid rgba(94, 231, 255, .7); border-radius: 10px; background: radial-gradient(ellipse at 50% 50%, rgba(63, 208, 255, .16), transparent 72%); }
 .hud-h .ex { width: 44px; display: grid; place-items: center; flex-shrink: 0; }
 .hud-h .ex i { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--ice); display: grid; place-items: center; font-style: normal; font-weight: 800; font-size: 13px; box-shadow: 0 0 8px var(--hud-acc); }
 .hud-h .tt { flex: 1; display: grid; place-items: center; padding: 10px 12px; font-family: var(--f-d); font-weight: 700; font-size: 16px; letter-spacing: 3px; color: var(--ice); text-align: center;
