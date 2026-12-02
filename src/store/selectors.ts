@@ -1,0 +1,118 @@
+// Derived values computed from store state via engine functions only.
+import { RANKS } from '@/data';
+import { activeBuffs, gateXpMult, goldMult, xpMult, type BuffContext } from '@/engine/buffs';
+import { latestWaist, prevWeekAvg, sevenDayAvg, avgOver } from '@/engine/bosses';
+import { questItems, type QuestFlags } from '@/engine/dailyQuest';
+import { fastHours } from '@/engine/fasting';
+import { evaluateGuardrails, fastLossActive, jointLockActive, runningUnlocked, type Guardrail } from '@/engine/guardrails';
+import { cupTarget } from '@/engine/hydration';
+import { calendarPhase, isDeloadWeek, programWeek } from '@/engine/program';
+import { defaultGoalWaist, type Journey, type RankInputs } from '@/engine/ranks';
+import { addDays, gameDayKey, localMinutes, weekKeyOfDay } from '@/engine/time';
+import type { BodyEntry, DayLog, Fast, GameState, JournalEntry, Profile, Settings, SkillProgress } from '@/engine/types';
+
+export interface Snapshot {
+  profile: Profile; settings: Settings; game: GameState; today: DayLog; body: BodyEntry[]; journals: JournalEntry[];
+  activeFast?: Fast; skills: SkillProgress[]; jointFlagDays: string[]; supplements: string[]; recentDays: DayLog[]; now: number;
+}
+
+export const todayKey = (s: Pick<Snapshot, 'now'>) => gameDayKey(s.now);
+
+export function journey(p: Profile): Journey {
+  return {
+    startWeightKg: p.startWeightKg, goalWeightKg: p.goalWeightKg, startWaistCm: p.startWaistCm,
+    goalWaistCm: p.goalWaistCm ?? defaultGoalWaist(p.heightCm), goalType: p.goalType,
+  };
+}
+
+export function avgs(s: Pick<Snapshot, 'body' | 'now'>) {
+  const t = todayKey(s);
+  return { avg7: sevenDayAvg(s.body, t), prev: prevWeekAvg(s.body, t), prev2: avgOver(s.body, addDays(t, -14), 7) };
+}
+
+export function recentJournal(s: Pick<Snapshot, 'journals' | 'now'>, days: number): JournalEntry[] {
+  const from = addDays(todayKey(s), -(days - 1));
+  return s.journals.filter((j) => j.date >= from).sort((a, b) => a.date.localeCompare(b.date));
+}
+
+export function kneePainNow(s: Pick<Snapshot, 'journals' | 'now'>): number {
+  const r = recentJournal(s, 3);
+  return r.length ? r[r.length - 1].kneePain : 0;
+}
+
+export const kneeMax14 = (s: Pick<Snapshot, 'journals' | 'now'>) => Math.max(0, ...recentJournal(s, 14).map((j) => j.kneePain));
+export const tingling14Max = (s: Pick<Snapshot, 'journals' | 'now'>) => Math.max(0, ...recentJournal(s, 14).map((j) => j.thighTingling));
+
+export function jointActive(s: Pick<Snapshot, 'jointFlagDays' | 'today' | 'now'>): boolean {
+  return s.today.jointHotSwollen || jointLockActive(s.jointFlagDays, todayKey(s));
+}
+
+export function g1Active(s: Pick<Snapshot, 'body' | 'now'>): boolean {
+  const a = avgs(s);
+  return fastLossActive(a.avg7, a.prev, a.prev2);
+}
+
+export function isRunningUnlocked(s: Snapshot): boolean {
+  return runningUnlocked(avgs(s).avg7, s.profile.startWeightKg, s.profile.goalWeightKg, kneeMax14(s), s.game.phase);
+}
+
+export function questFlags(s: Snapshot): QuestFlags {
+  return { kneePain: kneePainNow(s), thighTingling14Max: tingling14Max(s), runningLocked: !isRunningUnlocked(s), jointHotSwollen: jointActive(s) };
+}
+
+export const dqItems = (s: Snapshot) => questItems(s.game.rank, questFlags(s));
+
+export function todayCupTarget(s: Pick<Snapshot, 'settings' | 'today' | 'game' | 'body' | 'now'>): number {
+  return cupTarget({
+    trainingDay: s.today.trainingDay, targetTraining: s.settings.hydroTargetTraining, targetRest: s.settings.hydroTargetRest,
+    g1Active: g1Active(s), vitFocus: s.game.focus.VIT,
+  });
+}
+
+export function buffCtx(s: Pick<Snapshot, 'game' | 'today' | 'activeFast' | 'now'>): BuffContext {
+  return {
+    hydrated: s.today.hydratedBuff, streak: s.game.streak, rank: s.game.rank, penaltyActive: s.today.penalty.active,
+    fastHours: s.activeFast && !s.activeFast.endedAt ? fastHours(s.activeFast, s.now) : 0,
+  };
+}
+
+export const mults = (s: Pick<Snapshot, 'game' | 'today' | 'activeFast' | 'now'>) => {
+  const c = buffCtx(s);
+  return { xp: xpMult(c), gateXp: gateXpMult(c), gold: goldMult(c), buffs: activeBuffs(c) };
+};
+
+export function programInfo(s: Pick<Snapshot, 'game' | 'now'>) {
+  const week = programWeek(todayKey(s), s.game.programStartDate);
+  return { week, deload: isDeloadWeek(week), calendarPhase: calendarPhase(week).id, phase: s.game.phase };
+}
+
+export function guardrails(s: Snapshot): Guardrail[] {
+  const t = todayKey(s);
+  const a = avgs(s);
+  const last7 = s.recentDays.filter((d) => d.date > addDays(t, -7) && d.date < t).map((d) => d.mealTags);
+  const j3 = recentJournal(s, 3);
+  return evaluateGuardrails({
+    flags: s.profile.healthFlags, avgNow: a.avg7, avgPrev: a.prev, avgPrev2: a.prev2,
+    cups: s.today.cups, cupTarget: todayCupTarget(s), nowLocalMin: localMinutes(s.now),
+    mealTagsLast7: [...last7, s.today.mealTags], todayMealTags: s.today.mealTags,
+    kneePain: kneePainNow(s), jointLockActive: jointActive(s), tinglingLast3: j3.map((j) => j.thighTingling),
+    lightsOutLast3: j3.map((j) => j.lightsOut), supplements: s.supplements,
+    fastHours: s.activeFast && !s.activeFast.endedAt ? fastHours(s.activeFast, s.now) : 0,
+  });
+}
+
+export function rankInputs(s: Snapshot): RankInputs {
+  const a = avgs(s);
+  const scans = s.body.filter((b) => b.scan?.vfl !== undefined);
+  return {
+    onboarding: s.profile.onboardingDone, avg7: a.avg7, waist: latestWaist(s.body)?.cm ?? null,
+    vfl: scans.length ? scans[scans.length - 1].scan!.vfl! : null, streak: s.game.streak, bestStreak: s.game.bestStreak,
+    phaseCompleted: s.game.phase - 1, stepByTree: Object.fromEntries(s.skills.map((k) => [k.treeId, k.currentStepId])),
+    skillsAchieved: s.game.skillsAchieved, dqRankSCompleted: s.game.dqRankSCompleted, monthsAtS: s.game.monthsAtS,
+    secondSkill: s.game.skillsAchieved.filter((x) => x !== 'hollow_hold_30s').length >= 2,
+    continuousRunKm: s.game.prs.continuous_run?.reps ?? 0,
+  };
+}
+
+export const rankIndex = (s: Pick<Snapshot, 'game'>) => RANKS.indexOf(s.game.rank);
+export const weekKeyNow = (s: Pick<Snapshot, 'now'>) => weekKeyOfDay(todayKey(s));
