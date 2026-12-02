@@ -10,6 +10,11 @@ test('full hunter loop', async ({ page }) => {
   page.on('pageerror', (e) => errors.push(e.message));
 
   await page.goto('/');
+  // Launch intro: wordmark → HP monogram → flame. Screenshot the monogram, then skip.
+  await expect(page.getByRole('img', { name: 'Hunter Protocol' })).toBeAttached();
+  await page.waitForTimeout(2400);
+  await shot(page, '00-intro');
+  await page.getByRole('button', { name: 'Skip' }).click();
   await expect(page.getByText('SYSTEM ALERT', { exact: true })).toBeVisible();
   await shot(page, '01-awakening');
   await page.getByRole('button', { name: 'Continue', exact: true }).click();

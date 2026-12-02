@@ -9,7 +9,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'prompt',
-      includeAssets: ['emblem.svg', 'apple-touch-icon.png'],
+      includeAssets: ['hp-logo.svg', 'apple-touch-icon.png'],
       manifest: {
         name: 'Hunter Protocol',
         short_name: 'Hunter',
