@@ -16,7 +16,7 @@ export default function DevCharacter() {
           <section key={p.name} className="win" style={{ padding: 12 }}>
             <div className="lbl">{p.name}</div>
             <div style={{ display: 'flex', gap: 2, overflowX: 'auto' }}>
-              {rankStages(p).map((s, i) => (
+              {rankStages(p).filter((_, i) => !new URLSearchParams(location.search).has('pair') || i === 0 || i === 3 || i === 5).map((s, i) => (
                 <div key={s.rank} className="center">
                   <HunterFigure sex={p.sex} build={s.build} rank={s.rank} height={new URLSearchParams(location.search).has("big") ? 420 : 170} flame={i ? 1 : 0} eyes={i > 1 ? 1 : 0} aura={i > 0} />
                   <div className="mono" style={{ fontSize: 10 }}>{s.rank} · {s.kg}kg</div>
