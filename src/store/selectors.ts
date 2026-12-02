@@ -2,6 +2,7 @@
 import { RANKS } from '@/data';
 import { activeBuffs, gateXpMult, goldMult, xpMult, type BuffContext } from '@/engine/buffs';
 import { latestWaist, prevWeekAvg, sevenDayAvg, avgOver } from '@/engine/bosses';
+import { buildFor } from '@/engine/physique';
 import { questItems, type QuestFlags } from '@/engine/dailyQuest';
 import { fastHours } from '@/engine/fasting';
 import { evaluateGuardrails, fastLossActive, jointLockActive, runningUnlocked, type Guardrail } from '@/engine/guardrails';
@@ -116,3 +117,16 @@ export function rankInputs(s: Snapshot): RankInputs {
 
 export const rankIndex = (s: Pick<Snapshot, 'game'>) => RANKS.indexOf(s.game.rank);
 export const weekKeyNow = (s: Pick<Snapshot, 'now'>) => weekKeyOfDay(todayKey(s));
+
+/** The hunter's body now: 7-day average weight (else latest, else start) shaped at the current rank. */
+export function currentForm(s: Pick<Snapshot, 'body' | 'now' | 'profile' | 'game'>) {
+  const latest = [...s.body].filter((b) => b.weightKg).sort((a, b) => b.date.localeCompare(a.date))[0];
+  const kg = avgs(s).avg7 ?? latest?.weightKg ?? s.profile.startWeightKg;
+  const scan = [...s.body].filter((b) => b.scan?.bodyFatPct).sort((a, b) => b.date.localeCompare(a.date))[0];
+  return {
+    kg: Math.round(kg * 10) / 10,
+    build: buildFor(kg, s.profile.heightCm, s.game.rank),
+    waistCm: latestWaist(s.body)?.cm ?? s.profile.startWaistCm,
+    scanBodyFat: scan?.scan?.bodyFatPct ?? null,
+  };
+}

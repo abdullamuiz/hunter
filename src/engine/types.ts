@@ -26,6 +26,10 @@ export interface Profile {
   onboardingDone: boolean;
   createdAt: string;
   shareJourney?: boolean;
+  /** Public handle shown as @username (lowercase letters, numbers, _ and .). */
+  username?: string;
+  /** Optional uploaded profile picture (small JPEG data URL). Stays on this device; friends see the hunter portrait. */
+  avatarPhoto?: string;
 }
 
 export interface Settings {
