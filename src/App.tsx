@@ -7,6 +7,7 @@ import { OverlayHost } from './components/Overlay';
 import { ToastHost } from './components/Toast';
 import { Emblem } from './components/Emblem';
 import { ReminderBanner } from './components/ReminderBanner';
+import { isCloudConfigured } from './cloud/config';
 import { QuestScreen } from './screens/Quest';
 import { GatesScreen } from './screens/Gates';
 import { VitalsScreen } from './screens/Vitals';
@@ -25,6 +26,9 @@ const NAV_TAB: Partial<Record<Screen, Screen>> = { shop: 'hunter', settings: 'hu
 /** Rollover on start, every 60 s and when the app becomes visible again. */
 function useGameClock() {
   const init = useHunter((s) => s.init);
+  useEffect(() => {
+    if (isCloudConfigured()) void import('./cloud/runtime').then((m) => m.startCloud());
+  }, []);
   const tick = useHunter((s) => s.tick);
   useEffect(() => {
     void init();
