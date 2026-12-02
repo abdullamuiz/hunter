@@ -36,3 +36,5 @@ One line each: date · step · decision · reason.
 - 2026-12-02 · S10 · Private Firestore docs live at `users/{uid}/private/{kind}/entries/{id}` (MULTIPLAYER.md's `users/{uid}/private/days/{date}` has an odd segment count, i.e. a collection, not a document). · Still under the owner-only `users/{uid}/**` rule.
 - 2026-12-02 · S10 · firebase-tools and @firebase/rules-unit-testing@6 installed as local devDependencies (not global). · Same capability, nothing installed outside the project.
 - 2026-12-02 · S10 · New-device pull happens only when the local device has (almost) no history; otherwise the local copy is queued and pushed. · Dexie is the device source of truth.
+- 2026-12-02 · S11 · Raid damage is each member's absolute weekly total computed from their own logs and written idempotently (`damage.{uid}`), instead of per-event increments. · Survives offline/retries without double counting.
+- 2026-12-02 · S11 · Demo guild (no cloud) uses the prototype's sample friends plus the user's real weekly numbers, labelled DEMO; nudges/reactions there are local only. · BUILD_STEPS S11.
