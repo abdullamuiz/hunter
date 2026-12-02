@@ -27,3 +27,6 @@ One line each: date · step · decision · reason.
 - 2026-12-02 · S4 · Motion uses CSS keyframes (disabled under prefers-reduced-motion) instead of framer-motion. · Smaller bundle; same effects as the prototype.
 - 2026-12-02 · S5 · Meal quick-tags (G3) live in the Journal sheet. · Keeps the Quest tab short; tags are logged at the same evening moment.
 - 2026-12-02 · S5 · Side quests show the 6 shadow habits plus recovery quests, phase-gated training extras, Saturday weekly quests and guardrail-driven dynamic quests. · quests.json content needed a home; Vitals keeps the water ticks.
+- 2026-12-02 · S7 · A walking finisher counts ≈ 0.1 km per minute (6 km/h brisk) toward the Daily Quest walk and AGI; stair rounds add no distance. · Docs say finisher km counts but give no conversion.
+- 2026-12-02 · S7 · "Leave gate" keeps the run saved (IndexedDB `kv.activeRun`) and shows "Resume" on that gate; entering another gate replaces it. · "Leave anytime, progress kept."
+- 2026-12-02 · S7 · Exercise "More on this exercise" external link omitted. · DAREBEE may only be linked, never copied; no stable per-exercise URLs exist in the data, so no link rather than a wrong one.
