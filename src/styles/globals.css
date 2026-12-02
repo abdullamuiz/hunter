@@ -324,11 +324,11 @@ select.inp { appearance: none; }
 .intro.p1 .intro-word span.x, .intro.p1 .intro-word span.sp { max-width: 0; opacity: 0; }
 .intro.p1 .intro-word { letter-spacing: .2em; font-size: clamp(36px, 12vw, 60px); }
 .intro.p2 .intro-word, .intro.p3 .intro-word, .intro.p4 .intro-word { opacity: 0; transform: scale(.7); }
-.intro-logo { opacity: 0; transform: scale(.55); transition: opacity .55s ease, transform .7s cubic-bezier(.2, .8, .2, 1); transform-origin: 48.75% 39%; }
+.intro-logo { opacity: 0; transform: scale(.55); transition: opacity .55s ease, transform .7s cubic-bezier(.2, .8, .2, 1); transform-origin: 50% 29%; }
 .intro.p2 .intro-logo, .intro.p3 .intro-logo { opacity: 1; transform: scale(1); }
 .intro.p4 .intro-logo { opacity: 1; transform: scale(10); transition: transform .8s cubic-bezier(.6, 0, .9, .4); }
-.intro .hp-flame { transform-box: fill-box; transform-origin: 50% 85%; transition: transform .6s ease; }
-.intro.p3 .hp-flame, .intro.p4 .hp-flame { transform: scale(1.35); animation: flicker .18s ease-in-out infinite alternate; }
+.intro .hp-flame { transform-box: fill-box; transform-origin: 50% 60%; transition: transform .6s ease; }
+.intro.p3 .hp-flame, .intro.p4 .hp-flame { transform: scale(1.3); fill: #c9fbff; filter: drop-shadow(0 0 6px #2ee6d6) drop-shadow(0 0 16px #2ee6d6); animation: flicker .18s ease-in-out infinite alternate; }
 .intro.p3 .intro-logo { filter: drop-shadow(0 0 18px rgba(46, 230, 214, .65)); }
 .intro-flash { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(circle at 50% 45%, #f2fffe 0, #2ee6d6 35%, #031018 75%); transition: opacity .5s ease .35s; }
 .intro.p4 .intro-flash { opacity: 1; }

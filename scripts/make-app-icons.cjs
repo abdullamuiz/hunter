@@ -6,15 +6,15 @@ const path = require('path');
 
 const pub = path.join(__dirname, '..', 'public');
 const svg = fs.readFileSync(path.join(pub, 'hp-logo.svg'), 'utf8');
-const mark = svg.replace(/<rect[^>]*\/>/, ''); // the mark without its rounded tile
+const mark = svg; // the round badge
 const BG = '#050c1a';
 
 const jobs = [
-  { file: 'icon-192.png', size: 192, html: (s) => `<img src="${uri(svg)}" width="${s}" height="${s}">` },
-  { file: 'icon-512.png', size: 512, html: (s) => `<img src="${uri(svg)}" width="${s}" height="${s}">` },
+  { file: 'icon-192.png', size: 192, html: (s) => full(s, 0.94) },
+  { file: 'icon-512.png', size: 512, html: (s) => full(s, 0.94) },
   // Maskable and Apple icons: full-bleed background, mark inside the safe zone.
-  { file: 'icon-maskable-512.png', size: 512, html: (s) => full(s, 0.72) },
-  { file: 'apple-touch-icon.png', size: 180, html: (s) => full(s, 0.86) },
+  { file: 'icon-maskable-512.png', size: 512, html: (s) => full(s, 0.78) },
+  { file: 'apple-touch-icon.png', size: 180, html: (s) => full(s, 0.9) },
 ];
 
 function uri(s) { return 'data:image/svg+xml;base64,' + Buffer.from(s).toString('base64'); }
