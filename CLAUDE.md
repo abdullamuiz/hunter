@@ -54,4 +54,4 @@ src/
 Functional React + hooks · engine = pure typed functions with tests · components < 200 lines · tap targets ≥ 44px · labels on inputs · colour never the only signal · commit per step (`S<n>: …`).
 
 ## Unattended build rules
-The owner runs this build hands-off (see `CLAUDE_CODE_PROMPT.md`). Never wait for input: decide, log in `DECISIONS.md`, continue. Log anything only the owner can do in `BLOCKERS.md`. Keep `BUILD_LOG.md` current so a new session can resume. No `git push`, no `firebase deploy/login`, no `sudo`, no writes outside the project folder.
+The owner runs this build hands-off (see `CLAUDE_CODE_PROMPT.md`). Never wait for input: decide, log in `DECISIONS.md`, continue. Log anything only the owner can do in `BLOCKERS.md`. Keep `BUILD_LOG.md` current so a new session can resume. Push only to feature branches and open draft PRs for the owner to review: never push to `main`, never force-push, never merge or approve PRs. No `firebase deploy/login`, no `sudo`, no writes outside the project folder.
