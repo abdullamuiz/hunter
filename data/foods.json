@@ -1,0 +1,65 @@
+{
+  "groups": [
+    { "id": "protein", "name": "Protein", "rule": "At least one. Eat it first. As much as fits in the bowl." },
+    { "id": "volume", "name": "Volume foods", "rule": "At least one. Fill the bowl: vegetables, boiled potatoes, filling fruit." },
+    { "id": "fat", "name": "One fat serving", "rule": "Exactly one measured serving per meal." },
+    { "id": "free", "name": "Free extras", "rule": "Calorie-free sauces, seasonings and drinks. Use freely." }
+  ],
+  "foods": [
+    { "id": "chicken_breast", "name": "Chicken breast", "group": "protein", "purine": "moderate", "tag": "chicken" },
+    { "id": "egg_whites", "name": "Egg whites", "group": "protein", "purine": "low", "tag": "eggs" },
+    { "id": "greek_yogurt", "name": "Greek yogurt (plain, low-fat)", "group": "protein", "purine": "low" },
+    { "id": "cottage_cheese", "name": "Cottage cheese", "group": "protein", "purine": "low" },
+    { "id": "reef_fish", "name": "Reef fish (grilled or steamed)", "group": "protein", "purine": "moderate", "tag": "fish" },
+    { "id": "tuna", "name": "Tuna (skipjack / canned in water)", "group": "protein", "purine": "high", "tag": "fish" },
+    { "id": "shrimp", "name": "Shrimp / prawns", "group": "protein", "purine": "high", "tag": "shellfish" },
+    { "id": "tofu", "name": "Tofu", "group": "protein", "purine": "moderate" },
+    { "id": "lean_beef", "name": "Lean beef", "group": "protein", "purine": "high", "tag": "red meat" },
+    { "id": "protein_powder", "name": "Protein powder", "group": "protein", "purine": "low" },
+
+    { "id": "potato", "name": "Potatoes (boiled or baked, not fried)", "group": "volume", "purine": "low" },
+    { "id": "sweet_potato", "name": "Sweet potato", "group": "volume", "purine": "low" },
+    { "id": "broccoli", "name": "Broccoli", "group": "volume", "purine": "low" },
+    { "id": "carrot", "name": "Carrots", "group": "volume", "purine": "low" },
+    { "id": "cucumber", "name": "Cucumber", "group": "volume", "purine": "low" },
+    { "id": "lettuce", "name": "Lettuce / salad leaves", "group": "volume", "purine": "low" },
+    { "id": "zucchini", "name": "Zucchini (noodles or sliced)", "group": "volume", "purine": "low" },
+    { "id": "pumpkin", "name": "Pumpkin / squash", "group": "volume", "purine": "low" },
+    { "id": "mushrooms", "name": "Mushrooms", "group": "volume", "purine": "moderate" },
+    { "id": "cabbage", "name": "Cabbage / bok choy", "group": "volume", "purine": "low" },
+    { "id": "cauliflower", "name": "Cauliflower", "group": "volume", "purine": "moderate" },
+    { "id": "tomato", "name": "Tomatoes", "group": "volume", "purine": "low" },
+    { "id": "konjac", "name": "Konjac noodles", "group": "volume", "purine": "low" },
+    { "id": "kimchi", "name": "Kimchi", "group": "volume", "purine": "low" },
+    { "id": "orange", "name": "Orange", "group": "volume", "purine": "low" },
+    { "id": "strawberries", "name": "Strawberries", "group": "volume", "purine": "low" },
+    { "id": "watermelon", "name": "Watermelon", "group": "volume", "purine": "low" },
+    { "id": "papaya", "name": "Papaya", "group": "volume", "purine": "low" },
+
+    { "id": "olive_oil", "name": "Olive oil · 1 tbsp", "group": "fat", "purine": "low" },
+    { "id": "avocado_half", "name": "Avocado · half", "group": "fat", "purine": "low" },
+    { "id": "whole_eggs_2", "name": "Whole eggs · 2", "group": "fat", "purine": "low", "tag": "eggs" },
+    { "id": "nuts_15g", "name": "Nuts or seeds · small handful (15 g)", "group": "fat", "purine": "low" },
+    { "id": "coconut_2tbsp", "name": "Grated coconut · 2 tbsp", "group": "fat", "purine": "low" },
+    { "id": "peanut_butter_1tbsp", "name": "Peanut butter · 1 tbsp", "group": "fat", "purine": "low" },
+    { "id": "cheese_30g", "name": "Cheese · 30 g", "group": "fat", "purine": "low" },
+
+    { "id": "spices", "name": "Herbs, spices, chilli", "group": "free", "purine": "low" },
+    { "id": "lemon_lime", "name": "Lemon / lime", "group": "free", "purine": "low" },
+    { "id": "hot_sauce", "name": "Hot sauce / sriracha", "group": "free", "purine": "low" },
+    { "id": "mustard", "name": "Mustard", "group": "free", "purine": "low" },
+    { "id": "soy_sauce", "name": "Soy sauce (salty: go easy)", "group": "free", "purine": "low" },
+    { "id": "veg_broth", "name": "Vegetable broth (before the meal)", "group": "free", "purine": "low" },
+    { "id": "bone_broth", "name": "Bone broth (before the meal)", "group": "free", "purine": "high" },
+    { "id": "sparkling_water", "name": "Sparkling water", "group": "free", "purine": "low" },
+    { "id": "tea_coffee", "name": "Tea / black coffee", "group": "free", "purine": "low" }
+  ],
+  "tips": [
+    { "tag": "BOWL", "text": "Use one big bowl and fill it to the top: protein + volume food + one fat serving." },
+    { "tag": "FIRST", "text": "Start with broth or sparkling water. More stretch in the stomach = full sooner." },
+    { "tag": "SLOW", "text": "Small spoon, slow bites. Fullness arrives about 20 minutes in." },
+    { "tag": "REPEAT", "text": "Repeat 3–4 go-to dishes. Fewer choices, fewer cravings." },
+    { "tag": "POTATO", "text": "Boiled potatoes are among the most filling foods. Fried ones lose that." },
+    { "tag": "TREAT", "text": "One planned treat meal a week is part of the plan, not a failure." }
+  ]
+}

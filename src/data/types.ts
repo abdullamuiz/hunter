@@ -143,3 +143,11 @@ export interface ProfileSeed {
   };
   supplements: { id: string; name: string; dose: string; when: string }[];
 }
+
+export type FoodGroup = 'protein' | 'volume' | 'fat' | 'free';
+export interface Food { id: string; name: string; group: FoodGroup; purine: 'low' | 'moderate' | 'high'; tag?: string }
+export interface FoodsData {
+  groups: { id: FoodGroup; name: string; rule: string }[];
+  foods: Food[];
+  tips: { tag: string; text: string }[];
+}

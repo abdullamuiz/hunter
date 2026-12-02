@@ -24,6 +24,7 @@ The app is not medical advice. These rules keep the game from rewarding things t
 - ≥ 3 days with `red meat`/`organ meat`/`shellfish` in the last 7 → `warn`.
 - Any `sugary drink` (fructose) → `info` reminder.
 - Never recommend high-red-meat "testosterone" diets.
+- Meal builder: foods marked `purine: high` in `data/foods.json` (tuna, shrimp, lean beef, bone broth) show ⚠ and a `[GOUT]` line for users with the gout flag. They are allowed, never rewarded extra, and eating them adds the matching meal tag so the 7-day check above still sees them.
 
 ## G4 — Gout/knee symptom check
 - Journal knee pain 0–10, plus a quick "Joint hot/swollen?" yes/no on Today.

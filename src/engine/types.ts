@@ -91,7 +91,17 @@ export interface DayLog {
   xpAwarded: Record<string, number>;
   hiddenQuestDone?: boolean;
   gatesRewarded: string[];
+  /** Meals planned for this game day (Meal Plan). */
+  meals?: PlannedMeal[];
+  /** "I ate only what I planned today" was claimed. */
+  onPlan?: boolean;
 }
+
+/** A dish the hunter built from the food list. */
+export interface Dish { id: string; name: string; foods: string[]; treat?: boolean; createdAt: string; eatenCount: number }
+
+/** A dish placed on today's plan. Foods are copied so later dish edits don't rewrite history. */
+export interface PlannedMeal { id: string; dishId: string; name: string; foods: string[]; treat?: boolean; plannedAt: number; eatenAt?: number }
 
 export interface Fast {
   id?: number;

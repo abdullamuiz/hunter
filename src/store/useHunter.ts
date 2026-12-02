@@ -17,6 +17,7 @@ import { addGold, award, begin, type Work } from './work';
 import { emptyKv, type DataState, type KvState, type Toast } from './types';
 import { questActions, type QuestActions } from './actions/quest';
 import { vitalsActions, type VitalsActions } from './actions/vitals';
+import { mealActions, type MealActions } from './actions/meals';
 import { bodyActions, type BodyActions } from './actions/body';
 import { shopActions, type ShopActions } from './actions/shop';
 import { profileActions, type ProfileActions } from './actions/profile';
@@ -34,7 +35,7 @@ export interface CoreActions {
   toast: (text: string, tone?: Toast['tone']) => void;
 }
 
-export type HunterState = DataState & CoreActions & QuestActions & VitalsActions & BodyActions & ShopActions & ProfileActions & GateActions;
+export type HunterState = DataState & CoreActions & QuestActions & VitalsActions & BodyActions & ShopActions & ProfileActions & GateActions & MealActions;
 
 let toastId = 1;
 const KV_KEY = 'state';
@@ -218,6 +219,7 @@ export const useHunter = create<HunterState>()((set, get) => {
     ...core,
     ...questActions(get2, set2),
     ...vitalsActions(get2, set2),
+    ...mealActions(get2, set2),
     ...bodyActions(get2, set2),
     ...shopActions(get2, set2),
     ...profileActions(get2, set2),

@@ -12,6 +12,7 @@ import { buildHydrationIcs, downloadText } from '@/lib/ics';
 import { requestNotifications } from '@/lib/reminders';
 import { todayCupTarget } from '@/store/selectors';
 import { now } from '@/lib/clock';
+import { MealSection } from '@/components/meals/Dishes';
 
 export function VitalsScreen() {
   const s = useHunter();
@@ -53,6 +54,8 @@ export function VitalsScreen() {
             options={[{ value: 'T', label: `Training day · ${s.settings.hydroTargetTraining}` }, { value: 'R', label: `Rest day · ${s.settings.hydroTargetRest}` }]} />
         </div>
       </SystemWindow>
+
+      <MealSection />
 
       <SystemWindow tight label="Water ticks">
         {QUESTS.vitals.map((q) => (

@@ -165,5 +165,12 @@ Daily quest 40 + loot ~100 avg · gate 60–400 · boss 100–800. A disciplined
 - Rival Duel (7 days, one effort metric): winner +500 gold, both +100 XP on completion, ties = both win.
 - Guild activity never bypasses guardrails (e.g. no duel on fasting hours or weight).
 
+## 13c. Meal plan (Vitals tab) — `data/foods.json`
+- Build dishes from four groups: **protein** (≥ 1), **volume** foods (≥ 1), exactly **one measured fat serving**, and free extras. A dish marked **treat** has no food rules.
+- Plan a dish for today: **+10 XP** (reversed if removed). Eat a planned meal: **+25 XP** (treats: 0 XP, kind note instead).
+- Up to **3 planned meals a day** (no snacking between meals). **1 treat meal a week** (week starts Saturday).
+- **On plan +30 XP**: honest self-check, once per day, after every planned meal is eaten: "nothing else was eaten outside the plan". Also counts one nutrition day. Undoing an eaten meal takes it back.
+- Never rewards skipping meals or eating less; there is no XP for an empty plan.
+
 ## 14. XP balance (strong training day, E-Rank)
 Daily Quest ~60 + side quests ~85 + hydration ~110 + stealth ~100 + gate 100 + journal 25 ≈ **480 XP** (≈ one level/day early, slowing later). Fasting + water ≈ 40% of the day; gate + quest remain the biggest single wins.
