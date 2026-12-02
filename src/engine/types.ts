@@ -1,0 +1,135 @@
+// Domain state shared by engine, db and stores (see docs/DATA_MODEL.md).
+import type { AttrId, Equipment, Rank } from '@/data';
+
+export type { AttrId, Equipment, Rank };
+export type GoalType = 'lose' | 'recomp';
+
+export interface HealthFlags { gout: boolean; knee: boolean; nerve: boolean; other: string }
+
+export interface Profile {
+  id: 'me';
+  hunterName: string;
+  age: number;
+  sex: 'male' | 'female';
+  heightCm: number;
+  startWeightKg: number;
+  goalWeightKg: number;
+  startWaistCm: number;
+  goalWaistCm?: number;
+  goalType: GoalType;
+  activityFactor: number;
+  frame: 'V' | 'H' | 'A';
+  equipment: Equipment[];
+  healthFlags: HealthFlags;
+  why: string;
+  badEnding: string;
+  onboardingDone: boolean;
+  createdAt: string;
+  shareJourney?: boolean;
+}
+
+export interface Settings {
+  id: 'settings';
+  trainingDays: number[]; // 0 = Sunday … 6 = Saturday
+  trainingTime: string;
+  eatWindow: { start: string; end: string };
+  cutoff: string;
+  phoneOff: string;
+  hydroTargetTraining: number;
+  hydroTargetRest: number;
+  hydroReminderEveryMin: number;
+  hydroReminderWindow: { start: string; end: string };
+  notifications: boolean;
+}
+
+export interface Counters {
+  gates: number; km: number; hydroDays: number; journals: number; cleanFasts: number;
+  lightsOutNights: number; nutritionDays: number; dailyQuests: number; penaltiesSurvived: number;
+  pushPullEvolutions: number; strengthEvolutions: number;
+}
+
+export interface GameState {
+  id: 'game';
+  level: number; xp: number; totalXp: number; gold: number;
+  rank: Rank; rankHistory: { rank: Rank; date: string }[];
+  statPoints: number; focus: Record<AttrId, number>;
+  streak: number; bestStreak: number; shields: number;
+  lastMissDay?: string;
+  lastRestPassWeek?: string;
+  bossIndex: number; defeatedBosses: { id: string; date: string }[]; defeatedSideBosses: string[];
+  hiddenQuestDiscovered: boolean; lastHiddenQuestWeek?: string;
+  programStartDate: string;
+  phase: number; jobChangeRetryAfter?: string;
+  dqRankSCompleted: number;
+  skillsAchieved: string[]; // e.g. hollow_hold_30s
+  monthsAtS: number; sReachedOn?: string;
+  counters: Counters;
+  prs: Record<string, { reps?: number; seconds?: number; date: string }>;
+  titles: string[]; activeTitle?: string;
+  weeklyXp: { weekKey: string; xp: number; gates: number; quests: number };
+  lastRolloverDay: string;
+  redGateWeek?: string;
+}
+
+export interface DailyQuestProgress {
+  push: number; core: number; legs: number; walk: number;
+  claimed: boolean; excused: boolean; substitutions: string[];
+}
+
+export interface PenaltyState { active: boolean; startedAt?: number; done: boolean; mode: 'walk' | 'mobility' }
+
+export interface DayLog {
+  date: string;
+  dailyQuest: DailyQuestProgress;
+  penalty: PenaltyState;
+  cups: number;
+  trainingDay: boolean;
+  ticks: Record<string, boolean>;
+  hydratedBuff: boolean;
+  jointHotSwollen: boolean;
+  mealTags: string[];
+  xpAwarded: Record<string, number>;
+  hiddenQuestDone?: boolean;
+  gatesRewarded: string[];
+}
+
+export interface Fast {
+  id?: number;
+  startedAt: number;
+  endedAt?: number;
+  cupsDuring: number;
+  stagesAwarded: number[];
+  endedBy?: 'break' | 'sos' | 'late_food';
+  inWindowBonus: boolean;
+  clean: boolean;
+}
+
+export interface Habit { id: string; streakDays: number; risen: boolean; risenAt?: string; missedInRow: number }
+
+export interface BodyEntry {
+  id?: number; date: string; weightKg?: number; waistCm?: number;
+  scan?: { bodyFatPct?: number; vfl?: number; smmKg?: number };
+}
+
+export interface JournalEntry {
+  date: string; energy: number; mood: number; kneePain: number; thighTingling: number;
+  win: string; tomorrow: string; lightsOut?: string; claudeReply?: string;
+}
+
+export interface SessionLog {
+  id?: number; date: string; gateId: string; startedAt: number; finishedAt?: number;
+  missions: { exerciseId: string; sets: { reps?: number; seconds?: number }[] }[];
+  rewarded: boolean; emergencyExit?: boolean;
+}
+
+export interface SkillProgress { treeId: string; track?: 'bar' | 'no_bar'; currentStepId: string; mastered: string[]; unlockHits: number }
+
+export interface InventoryItem { id?: number; itemId: string; name: string; boughtAt: string; usedAt?: string; realLifeClaimedAt?: string; real?: boolean }
+export interface CustomReward { id: string; name: string; price: number }
+
+export interface XpState { level: number; xp: number; totalXp: number; statPoints: number }
+
+export const emptyCounters = (): Counters => ({
+  gates: 0, km: 0, hydroDays: 0, journals: 0, cleanFasts: 0, lightsOutNights: 0, nutritionDays: 0,
+  dailyQuests: 0, penaltiesSurvived: 0, pushPullEvolutions: 0, strengthEvolutions: 0,
+});
