@@ -25,3 +25,5 @@ One line each: date · step · decision · reason.
 - 2026-12-02 · S3 · Seeded profile assumes Muiz's health flags (gout, knee, nerve) on; onboarding lets him change them. · Seed is his; guardrails must be on from day 1.
 - 2026-12-02 · S4 · Prototype CSS ported into `globals.css` (class names kept) with Tailwind for layout utilities. · Fastest route to visual parity; Tailwind theme still reads the same CSS variables.
 - 2026-12-02 · S4 · Motion uses CSS keyframes (disabled under prefers-reduced-motion) instead of framer-motion. · Smaller bundle; same effects as the prototype.
+- 2026-12-02 · S5 · Meal quick-tags (G3) live in the Journal sheet. · Keeps the Quest tab short; tags are logged at the same evening moment.
+- 2026-12-02 · S5 · Side quests show the 6 shadow habits plus recovery quests, phase-gated training extras, Saturday weekly quests and guardrail-driven dynamic quests. · quests.json content needed a home; Vitals keeps the water ticks.
