@@ -18,7 +18,7 @@ export async function requestNotifications(): Promise<boolean> {
 
 export function notify(title: string, body: string) {
   try {
-    if (typeof Notification !== 'undefined' && Notification.permission === 'granted') new Notification(title, { body, icon: '/emblem.svg', tag: 'hydration' });
+    if (typeof Notification !== 'undefined' && Notification.permission === 'granted') new Notification(title, { body, icon: '/icon-192.png', tag: 'hydration' });
   } catch {
     /* some browsers only allow notifications from a service worker */
   }

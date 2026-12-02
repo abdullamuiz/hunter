@@ -15,6 +15,7 @@
     "check": "npm run typecheck && npm run lint && npm test && npm run build",
     "frames": "tsx scripts/copy-exercise-frames.ts",
     "icons": "tsx scripts/make-material-icons.ts",
+    "app-icons": "node scripts/make-app-icons.cjs",
     "test:rules": "firebase emulators:exec --only firestore --project demo-hunter \"vitest run --config vitest.rules.config.ts\"",
     "test:e2e": "playwright test --trace off"
   },

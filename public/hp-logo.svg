@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <linearGradient id="st" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="220"><stop offset="0" stop-color="#d6fbff"/><stop offset=".45" stop-color="#2ee6d6"/><stop offset="1" stop-color="#0a9cc4"/></linearGradient>
+    <radialGradient id="fl" cx="50%" cy="70%" r="62%"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#8ff8ef"/><stop offset=".8" stop-color="#18cbd8"/><stop offset="1" stop-color="#0a8fb0"/></radialGradient>
+    <filter id="gl" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="240" height="240" rx="54" fill="#050c1a"/>
+  <g filter="url(#gl)">
+    <!-- pointed arch frame with inner line -->
+    <path d="M120 18 C160 36 194 64 196 112 L196 158 C196 188 162 208 120 224 C78 208 44 188 44 158 L44 112 C46 64 80 36 120 18 Z" fill="none" stroke="url(#st)" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M120 32 C154 48 182 72 184 114 L184 156 C184 180 156 196 120 210 C84 196 56 180 56 156 L56 114 C58 72 86 48 120 32 Z" fill="none" stroke="url(#st)" stroke-width="1.5" opacity=".5"/>
+    <!-- H stems with blade tips (rounded joins) -->
+    <path d="M84 46 L93 66 L93 186 Q93 194 85.5 194 L82.5 194 Q75 194 75 186 L75 66 Z" fill="url(#st)" stroke="url(#st)" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M150 46 L159 66 L159 186 Q159 194 151.5 194 L148.5 194 Q141 194 141 186 L141 66 Z" fill="url(#st)" stroke="url(#st)" stroke-width="3" stroke-linejoin="round"/>
+    <!-- P bowl -->
+    <path d="M159 70 C186 70 192 122 159 124" fill="none" stroke="url(#st)" stroke-width="13" stroke-linecap="round"/>
+    <!-- wave crossbar -->
+    <path d="M92 142 q12.5 -13 25 0 t24 0" fill="none" stroke="url(#st)" stroke-width="11" stroke-linecap="round"/>
+  </g>
+  <!-- heart flame -->
+  <path filter="url(#gl)" fill="url(#fl)" d="M117 64 C130 82 135 98 131 111 C127 124 107 124 103 111 C99 99 107 88 112 84 C111 92 114 97 118 96 C122 89 120 77 117 64 Z"/>
+</svg>

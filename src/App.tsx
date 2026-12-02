@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { useHunter } from './store/useHunter';
 import { useRoute, type Screen } from './lib/router';
 import { Header } from './components/Header';
@@ -19,6 +19,7 @@ import { SettingsScreen } from './screens/Settings';
 import { CreditsScreen } from './screens/Credits';
 import { PrivacyScreen } from './screens/Privacy';
 import { OnboardingScreen } from './screens/Onboarding';
+import { IntroSplash } from './components/IntroSplash';
 
 const DevComponents = lazy(() => import('./screens/DevComponents'));
 
@@ -62,6 +63,7 @@ export function App() {
   const ready = useHunter((s) => s.ready);
   const onboarded = useHunter((s) => s.profile.onboardingDone);
   const route = useRoute();
+  const [introDone, setIntroDone] = useState(false);
 
   if (route.screen === 'dev' && import.meta.env.DEV) {
     return (
@@ -77,7 +79,8 @@ export function App() {
       </div>
     );
   }
-  if (!onboarded) return (<><OnboardingScreen /><ToastHost /></>);
+  const intro = introDone ? null : <IntroSplash mode={onboarded ? 'short' : 'full'} onDone={() => setIntroDone(true)} />;
+  if (!onboarded) return (<><OnboardingScreen />{intro}<ToastHost /></>);
   return (
     <>
       <a href="#main" className="sr-only">Skip to content</a>
@@ -92,6 +95,7 @@ export function App() {
       <OverlayHost />
       <ToastHost />
       <UpdatePrompt />
+      {intro}
     </>
   );
 }
