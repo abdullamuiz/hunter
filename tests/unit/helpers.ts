@@ -1,4 +1,4 @@
-import { HunterDB, useDatabase } from '@/db/schema';
+import { HunterDB, setDatabase } from '@/db/schema';
 import { setClock, setRng } from '@/lib/clock';
 import { mulberry32 } from '@/engine/loot';
 import { useHunter } from '@/store/useHunter';
@@ -14,7 +14,7 @@ export async function freshStore(iso = '2026-12-05T09:00:00') {
   clock.t = mv(iso);
   setClock(() => clock.t);
   setRng(mulberry32(1234));
-  useDatabase(new HunterDB(`test-${Date.now()}-${n++}`));
+  setDatabase(new HunterDB(`test-${Date.now()}-${n++}`));
   useHunter.setState({ overlays: [], toasts: [] });
   await useHunter.getState().init();
   return useHunter;
