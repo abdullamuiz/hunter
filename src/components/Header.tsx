@@ -1,4 +1,5 @@
-import { Emblem } from './Emblem';
+import { HunterAvatar } from './character/HunterAvatar';
+import { currentForm } from '@/store/selectors';
 import { useHunter } from '@/store/useHunter';
 import { hunterTitle, nextRank, rankDef } from '@/engine/ranks';
 import { xpToNext } from '@/engine/xp';
@@ -9,15 +10,18 @@ export function Header() {
   const name = useHunter((s) => s.profile.hunterName);
   const g = useHunter((s) => s.game);
   const hydrated = useHunter((s) => s.today.hydratedBuff);
+  const photo = useHunter((s) => s.profile.avatarPhoto);
+  const sex = useHunter((s) => s.profile.sex);
+  useHunter((s) => s.body); // re-render when weight entries change
+  const form = currentForm(useHunter.getState().snapshot());
   const need = xpToNext(g.level);
   const nr = nextRank(g.rank);
   const badge = g.rank === 'N' ? 'NL' : g.rank;
   return (
     <header className="hdr">
       <div className="hdr-in">
-        <div className="emblem" aria-label={`Rank ${badge}`} role="img">
-          <Emblem size={28} gold={g.titles.includes('Gold crescent emblem')} />
-          <b>{badge}</b>
+        <div className="hdr-av">
+          <HunterAvatar photo={photo} sex={sex} build={form.build} rank={g.rank} size={48} label={`${name}, Rank ${badge}`} />
         </div>
         <div className="h-info">
           <div className="h-name">{name}</div>

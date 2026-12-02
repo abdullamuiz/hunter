@@ -1,3 +1,4 @@
+import { cleanUsername, validUsername } from '@/lib/avatar';
 import { Camera, Dumbbell, WaterDrop, ShieldCheck, Target, TrendingUp } from '@/components/icons';
 import { Emblem } from '@/components/Emblem';
 import { Segmented } from '@/components/Segmented';
@@ -23,12 +24,15 @@ export function Alert() {
 
 export function Registration({ d, up, onGuest, onGoogle }: StepProps & { onGuest: () => void; onGoogle: () => void }) {
   const cloud = isCloudConfigured();
+  const bad = !!d.username && !validUsername(d.username);
   return (
     <>
       <TextField label="Hunter name" value={d.hunterName} onChange={(v) => up({ hunterName: v })} />
-      <button type="button" className="btn p full" style={{ marginTop: 14 }} disabled={!cloud} onClick={onGoogle}>Sign in with Google</button>
+      <TextField label="Username (optional)" value={d.username ?? ''} placeholder="e.g. shadow_muiz" onChange={(v) => up({ username: cleanUsername(v) || undefined })} />
+      {d.username && !validUsername(d.username) && <p className="mono c-red" style={{ fontSize: 11 }}>[SYSTEM] 3–20 characters: a–z, 0–9, _ or .</p>}
+      <button type="button" className="btn p full" style={{ marginTop: 14 }} disabled={!cloud || bad} onClick={onGoogle}>Sign in with Google</button>
       {!cloud && <p className="note">Cloud not configured yet — sign-in and Guilds switch on once Firebase is set up. Guest mode works fully offline.</p>}
-      <button type="button" className="btn full" style={{ marginTop: 8 }} onClick={onGuest}>Continue as guest</button>
+      <button type="button" className="btn full" style={{ marginTop: 8 }} disabled={bad} onClick={onGuest}>Continue as guest</button>
     </>
   );
 }

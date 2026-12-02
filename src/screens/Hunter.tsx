@@ -1,4 +1,5 @@
 import { Settings as SettingsIcon, ShieldCheck } from '@/components/icons';
+import { HunterProfile } from '@/components/character/HunterProfile';
 import { LicenseCard } from '@/components/hunter/LicenseCard';
 import { Attributes } from '@/components/hunter/Attributes';
 import { SkillWeb } from '@/components/hunter/SkillWeb';
@@ -12,6 +13,7 @@ import { Button } from '@/components/Button';
 export function HunterScreen() {
   return (
     <>
+      <HunterProfile />
       <LicenseCard />
       <Attributes />
       <SkillWeb />

@@ -15,6 +15,7 @@ export interface OnboardingData {
   goalType: Profile['goalType']; activityFactor: number; age: number; sex: Profile['sex'];
   healthFlags: HealthFlags; why: string; badEnding: string; frame: Profile['frame']; equipment: Equipment[];
   baseTests: Record<string, number>;
+  username?: string; avatarPhoto?: string;
 }
 
 export interface ProfileActions {

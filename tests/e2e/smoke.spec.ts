@@ -19,7 +19,7 @@ test('full hunter loop', async ({ page }) => {
   await shot(page, '01-awakening');
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
   await page.getByRole('button', { name: 'Continue as guest' }).click();
-  for (let i = 0; i < 5; i++) await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  for (let i = 0; i < 6; i++) await page.getByRole('button', { name: 'Continue', exact: true }).click();
   await page.getByLabel('Max incline push-ups (hands on a table)').fill('10');
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
   await page.getByRole('button', { name: 'Continue', exact: true }).click();

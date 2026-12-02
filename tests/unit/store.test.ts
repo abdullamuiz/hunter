@@ -167,3 +167,14 @@ describe('store + Dexie integration', () => {
     expect(S().sessions).toHaveLength(2);
   });
 });
+
+describe('profile photo privacy', () => {
+  it('never queues the uploaded photo for cloud sync', async () => {
+    const { profileForCloud } = await import('@/db/repo');
+    const p = { ...useHunter.getState().profile, avatarPhoto: 'data:image/jpeg;base64,xx', username: 'muiz' };
+    const out = profileForCloud(p);
+    expect(out.avatarPhoto).toBeUndefined();
+    expect(out.username).toBe('muiz');
+    expect(p.avatarPhoto).toBeDefined();
+  });
+});
