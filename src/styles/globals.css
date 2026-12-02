@@ -1,0 +1,10 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body { background: var(--bg); color: var(--text); }
+body {
+  font-family: var(--f-b); font-size: 15.5px; line-height: 1.35; min-height: 100vh;
+  background: radial-gradient(1000px 520px at 50% -10%, #313a63 0%, var(--bg) 60%) fixed, var(--bg);
+  -webkit-tap-highlight-color: transparent;
+}

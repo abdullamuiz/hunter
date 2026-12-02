@@ -1,0 +1,70 @@
+{
+  "_readme": "Core System constants: identity, ranks, XP/level curve, buffs, loot, vitals XP, fasting stages, attributes, skill web, shadow habits.",
+  "identity": { "classTitle": "Shadow Hunter", "titleFormat": "Shadow Hunter · Rank {rank}", "rankDisplay": { "N": "National Level", "M": "Monarch" } },
+  "level": { "xpToNext": "400 + 100 * level", "statPointsPerLevel": 2 },
+  "ranks": [
+    { "id": "E", "title": "Awakened", "req": { "onboarding": true } },
+    { "id": "D", "title": "Gate Walker", "req": { "avgWeightMax": 81, "streakMin": 14, "phaseComplete": 1 } },
+    { "id": "C", "title": "Dungeon Raider", "req": { "avgWeightMax": 76, "waistMax": 96, "pushStepAtLeast": "pushup" } },
+    { "id": "B", "title": "Raid Leader", "req": { "avgWeightMax": 70, "waistMax": 90, "bestStreakMin": 60, "squatStepAtLeast": "split_squat" }, "note": "The wall" },
+    { "id": "A", "title": "Shadow Elite", "req": { "avgWeightMax": 64, "waistMaxOrVfl": [85, 8], "skill": "hollow_hold_30s" } },
+    { "id": "S", "title": "S-Rank Hunter", "req": { "avgWeightMax": 58, "waistMax": 80, "skillAny": ["frog_stand_15s", "chair_lsit_10s"], "dailyQuestRankSCompleted": 1 } },
+    { "id": "N", "title": "National Level", "req": { "holdSMonths": 6, "secondSkill": true, "continuousRunKm": 5 } },
+    { "id": "M", "title": "Monarch", "req": { "holdSMonths": 12 }, "note": "The System steps back: Daily Quest optional, streak still counts." }
+  ],
+  "reassessment": { "cadence": "monthly, first Saturday", "collects": ["weight", "waist", "photos", "baseStats"] },
+  "lootTable": [
+    { "w": 70, "type": "gold", "min": 50, "max": 200 },
+    { "w": 15, "type": "item", "id": "rest_pass" },
+    { "w": 10, "type": "item", "id": "xp_potion" },
+    { "w": 5, "type": "shield", "amount": 1 }
+  ],
+  "buffs": [
+    { "id": "hydrated", "name": "HYDRATED", "trigger": "water target hit before 17:00", "xpMult": 1.1, "duration": "game day" },
+    { "id": "stealth", "name": "STEALTH", "trigger": "fast >= 12h active", "cosmetic": true },
+    { "id": "on_fire", "name": "ON FIRE", "trigger": "streak >= 7", "goldMult": 1.05 },
+    { "id": "rank_reward", "name": "RANK REWARD", "trigger": "rank >= C", "gateXpMult": { "C": 1.1, "B+": 1.15 } },
+    { "id": "penalty", "name": "PENALTY", "trigger": "penalty zone active", "debuff": "Daily Quest claim locked" }
+  ],
+  "buffMultCap": 1.3,
+  "hydration": { "cupMl": 250, "targetTraining": 12, "targetRest": 10, "xpPerCup": 5, "xpTarget": 30, "xpMorning500": 10, "xpLemon": 5, "maxCupsLogged": "target + 8" },
+  "fasting": {
+    "autoStart": "20:00 cut-off if no food logged after",
+    "stages": [ { "h": 12, "name": "Stealth I", "xp": 20 }, { "h": 16, "name": "Stealth II", "xp": 40 }, { "h": 18, "name": "Stealth III", "xp": 60 }, { "h": 20, "name": "Stealth Max", "xp": 80 } ],
+    "xpCapHours": 20,
+    "breakNowHours": 24,
+    "minCupsDuringFast": 4,
+    "windowBreakBonus": { "xp": 20, "minHours": 12, "window": ["12:30", "14:00"] },
+    "cleanFast": { "minHours": 16, "waterConditionMet": true },
+    "hungerSos": { "label": "1 date or 1 boiled egg + a big glass of water", "penalty": false, "keepsXp": true }
+  },
+  "attributes": [
+    { "id": "STR", "name": "Strength", "color": "#ff6b7a", "base": "2 × gates cleared + 5 × push/pull evolutions", "focus": "every 3 pts → +1 set on push/pull missions" },
+    { "id": "AGI", "name": "Agility", "color": "#2fe0c0", "base": "1 per 3 km walked/run", "focus": "every 3 pts → +5 min walk finisher" },
+    { "id": "VIT", "name": "Vitality", "color": "#f7c948", "base": "2 × hydration-target days + 1 × nights lights-out ≤ 23:30", "focus": "every 3 pts → +1 cup daily target" },
+    { "id": "INT", "name": "Intelligence", "color": "#3fd0ff", "base": "2 × journals saved", "focus": "3 pts → weekly report auto-generated" },
+    { "id": "SEN", "name": "Sense", "color": "#a084ff", "base": "2 × clean fasts + 1 × full nutrition days", "focus": "every 3 pts → +1 nutrition side quest" }
+  ],
+  "skillWeb": [
+    { "id": "shadow_extraction", "name": "Shadow Extraction", "pos": "top", "levelFrom": "shadows risen", "max": 5 },
+    { "id": "persistence", "name": "Persistence", "pos": "top-right", "levelFrom": "streak / 7", "max": 5 },
+    { "id": "dash", "name": "Dash", "pos": "bottom-right", "levelFrom": "km / 15 or cardio tree step", "max": 5 },
+    { "id": "quicksilver", "name": "Quicksilver", "pos": "bottom", "levelFrom": "run unlocks", "lockedUntil": "B + guardrail G6", "max": 5 },
+    { "id": "stealth", "name": "Stealth", "pos": "bottom-left", "levelFrom": "clean fasts / 6", "max": 5 },
+    { "id": "iron_body", "name": "Iron Body", "pos": "top-left", "levelFrom": "gates / 6 + strength evolutions", "max": 5 },
+    { "id": "rulers_authority", "name": "Ruler's Authority", "pos": "centre", "levelFrom": "display skills unlocked", "lockedUntil": "A", "max": 5 }
+  ],
+  "shadowHabits": {
+    "riseAfterDays": 30,
+    "fadeAfterMissedDays": 3,
+    "passiveXpShare": 0.5,
+    "habits": [
+      { "id": "zero_roti", "name": "Zero rotis today", "xp": 20 },
+      { "id": "cutoff", "name": "Nothing after 20:00", "xp": 15 },
+      { "id": "protein_first", "name": "Protein first in the meal", "xp": 10 },
+      { "id": "post_meal_walk", "name": "Post-meal walk 10–15 min", "xp": 15 },
+      { "id": "phone_off", "name": "Phone off by 23:00", "xp": 15 },
+      { "id": "supplements", "name": "Supplement stack", "xp": 10 }
+    ]
+  }
+}

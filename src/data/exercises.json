@@ -1,0 +1,1069 @@
+{
+  "_readme": "Skill trees = ordered steps per movement pattern. 'unlock' = condition to evolve to next step (must be met in 2 separate sessions). 'requires' = equipment ids (any-of). Pain during any exercise must stay <= 2/10. Tempo default 2-0-2 unless stated. Trees with a 'variants' object (pull) are NOT one linear ladder: pick the 'bar' track if the user has pullup_bar or park_bar, else the 'no_bar' track; only that track's steps are shown and progressed. A user who gains a bar later switches track and starts at dead_hang.",
+  "universalCues": [
+    "Brace like you're about to be poked in the stomach — ribs down, glutes lightly squeezed.",
+    "Breathe out on the hard part.",
+    "Stop the set 1–2 reps before your form breaks (Phase 1: stop 2 reps before).",
+    "Pain must stay at 2/10 or lower. Sharp joint pain = stop and regress.",
+    "Loose waistband while training (protects the thigh nerve)."
+  ],
+  "trees": [
+    {
+      "id": "push",
+      "name": "Push",
+      "muscles": [
+        "chest",
+        "triceps",
+        "front delts",
+        "core"
+      ],
+      "steps": [
+        {
+          "id": "wall_pushup",
+          "name": "Wall Push-up",
+          "requires": [],
+          "prescription": "3 × 12–20",
+          "unlock": {
+            "sets": 3,
+            "reps": 20
+          },
+          "setup": "Stand arm's length from a wall, hands at chest height, slightly wider than shoulders.",
+          "cues": [
+            "Body in one straight line head to heels",
+            "Lower chest to the wall, elbows ~45° from body",
+            "Push the wall away, finish with shoulders forward"
+          ],
+          "mistakes": [
+            "Hips sagging or piking",
+            "Flaring elbows straight out"
+          ],
+          "safety": "Very low load — good for days with any shoulder or wrist discomfort."
+        },
+        {
+          "id": "incline_pushup_high",
+          "name": "Incline Push-up (counter/table)",
+          "requires": [
+            "table"
+          ],
+          "prescription": "3 × 8–15",
+          "unlock": {
+            "sets": 3,
+            "reps": 15
+          },
+          "setup": "Hands on a sturdy kitchen counter or table edge, feet back so body is straight.",
+          "cues": [
+            "Chest to the edge",
+            "Elbows tucked 45°",
+            "Squeeze glutes so hips don't sag"
+          ],
+          "mistakes": [
+            "Table slides — check it is fixed",
+            "Half reps"
+          ],
+          "safety": "Make sure the surface cannot tip or slide."
+        },
+        {
+          "id": "incline_pushup_low",
+          "name": "Incline Push-up (chair/bench)",
+          "requires": [
+            "chair"
+          ],
+          "prescription": "3 × 8–15",
+          "unlock": {
+            "sets": 3,
+            "reps": 15
+          },
+          "setup": "Hands on a chair seat pushed against a wall, or a park bench.",
+          "cues": [
+            "Full range: chest to seat",
+            "Pause 1s at the bottom",
+            "Lock out without shrugging"
+          ],
+          "mistakes": [
+            "Chair not braced against wall"
+          ],
+          "safety": "Brace the chair against a wall."
+        },
+        {
+          "id": "pushup",
+          "name": "Push-up",
+          "requires": [],
+          "prescription": "3 × 6–12",
+          "unlock": {
+            "sets": 3,
+            "reps": 12
+          },
+          "setup": "Hands under shoulders, slightly wider, fingers spread; feet together.",
+          "cues": [
+            "Chest (not face) to fist-height from floor",
+            "Elbows 45°",
+            "Ribs down, glutes on"
+          ],
+          "mistakes": [
+            "Head poking forward",
+            "Hips touching floor first"
+          ],
+          "safety": "Wrist pain: do them on fists or push-up handles."
+        },
+        {
+          "id": "decline_pushup",
+          "name": "Decline Push-up (feet on chair)",
+          "requires": [
+            "chair"
+          ],
+          "prescription": "3 × 6–12",
+          "unlock": {
+            "sets": 3,
+            "reps": 12
+          },
+          "setup": "Feet on a chair/step, hands on floor. Targets upper chest.",
+          "cues": [
+            "Keep a straight line — don't let hips pike",
+            "Lower slowly (3s)",
+            "Elbows 45°"
+          ],
+          "mistakes": [
+            "Head dropping toward floor"
+          ],
+          "safety": "Start with a low step before a full chair."
+        },
+        {
+          "id": "archer_pushup",
+          "name": "Archer Push-up",
+          "requires": [],
+          "prescription": "3 × 4–8 each side",
+          "unlock": {
+            "sets": 3,
+            "reps": 8
+          },
+          "setup": "Very wide hands; shift weight to one arm while the other straightens.",
+          "cues": [
+            "Working elbow stays tucked",
+            "Straight arm only assists",
+            "Control both directions"
+          ],
+          "mistakes": [
+            "Twisting hips"
+          ],
+          "safety": "Shoulder must feel stable; regress if it pinches."
+        },
+        {
+          "id": "pseudo_planche_pushup",
+          "name": "Pseudo-Planche Push-up",
+          "requires": [],
+          "prescription": "3 × 5–10",
+          "unlock": null,
+          "setup": "Hands by your lower ribs, fingers turned out, lean shoulders forward past hands.",
+          "cues": [
+            "Keep the lean the whole set",
+            "Protract (round upper back slightly) at the top"
+          ],
+          "mistakes": [
+            "Losing the lean as you tire"
+          ],
+          "safety": "Wrist warm-up first."
+        }
+      ]
+    },
+    {
+      "id": "pull",
+      "name": "Pull",
+      "muscles": [
+        "lats",
+        "upper back",
+        "biceps",
+        "rear delts",
+        "grip"
+      ],
+      "variants": {
+        "no_bar": [
+          "prone_ytw",
+          "table_row_bent",
+          "table_row_straight",
+          "table_row_feet_up"
+        ],
+        "bar": [
+          "dead_hang",
+          "scap_pull",
+          "pullup_negative",
+          "pullup",
+          "chinup_pause"
+        ]
+      },
+      "steps": [
+        {
+          "id": "prone_ytw",
+          "name": "Prone Y-T-W Raises",
+          "requires": [],
+          "prescription": "3 × 8 of each letter",
+          "unlock": {
+            "sets": 3,
+            "reps": 10
+          },
+          "setup": "Lie face down, forehead on a folded towel, arms out.",
+          "cues": [
+            "Thumbs up",
+            "Squeeze shoulder blades down and back",
+            "Lift arms 3–5 cm, hold 1s"
+          ],
+          "mistakes": [
+            "Lifting with the lower back"
+          ],
+          "safety": "Gentle; good daily posture work."
+        },
+        {
+          "id": "table_row_bent",
+          "name": "Table Row (knees bent)",
+          "requires": [
+            "table"
+          ],
+          "prescription": "3 × 8–12",
+          "unlock": {
+            "sets": 3,
+            "reps": 12
+          },
+          "setup": "Lie under a STURDY table, grip the edge, knees bent, feet flat.",
+          "cues": [
+            "Pull chest to the table edge",
+            "Elbows toward hips",
+            "Body straight from knees to shoulders"
+          ],
+          "mistakes": [
+            "Shrugging",
+            "Only bending the elbows without moving the chest"
+          ],
+          "safety": "Test the table first — it must not tip. A park low bar is a safer option if available."
+        },
+        {
+          "id": "table_row_straight",
+          "name": "Table Row (legs straight)",
+          "requires": [
+            "table",
+            "park_bar"
+          ],
+          "prescription": "3 × 6–12",
+          "unlock": {
+            "sets": 3,
+            "reps": 12
+          },
+          "setup": "Same as above with legs straight, heels on floor (or a low park bar).",
+          "cues": [
+            "Squeeze 1s at the top",
+            "Lower in 3s"
+          ],
+          "mistakes": [
+            "Hips sagging"
+          ],
+          "safety": "Same table check."
+        },
+        {
+          "id": "table_row_feet_up",
+          "name": "Feet-Elevated Row",
+          "requires": [
+            "table",
+            "park_bar"
+          ],
+          "prescription": "3 × 6–10",
+          "unlock": {
+            "sets": 3,
+            "reps": 10
+          },
+          "setup": "Heels on a chair, body horizontal.",
+          "cues": [
+            "Chest to bar/edge",
+            "Elbows ~45°"
+          ],
+          "mistakes": [
+            "Partial reps"
+          ],
+          "safety": "Only on a fixed bar or very solid table."
+        },
+        {
+          "id": "dead_hang",
+          "name": "Dead Hang",
+          "requires": [
+            "pullup_bar",
+            "park_bar"
+          ],
+          "prescription": "3 × 15–40 s",
+          "unlock": {
+            "sets": 3,
+            "seconds": 40
+          },
+          "setup": "Hang from a bar, overhand grip, feet off floor (or toes lightly touching).",
+          "cues": [
+            "Shoulders slightly engaged, not fully shrugged to ears",
+            "Breathe"
+          ],
+          "mistakes": [
+            "Swinging"
+          ],
+          "safety": "Step down, don't drop."
+        },
+        {
+          "id": "scap_pull",
+          "name": "Scapular Pull-ups",
+          "requires": [
+            "pullup_bar",
+            "park_bar"
+          ],
+          "prescription": "3 × 8–12",
+          "unlock": {
+            "sets": 3,
+            "reps": 12
+          },
+          "setup": "From a dead hang, arms straight.",
+          "cues": [
+            "Pull shoulder blades down — body rises a few cm",
+            "Pause 1s"
+          ],
+          "mistakes": [
+            "Bending elbows"
+          ],
+          "safety": "Builds shoulder health before pull-ups."
+        },
+        {
+          "id": "pullup_negative",
+          "name": "Pull-up Negatives",
+          "requires": [
+            "pullup_bar",
+            "park_bar"
+          ],
+          "prescription": "4 × 3–5 (5 s lowering)",
+          "unlock": {
+            "sets": 3,
+            "reps": 5,
+            "tempo": "5s down"
+          },
+          "setup": "Jump or step to the top position (chin over bar).",
+          "cues": [
+            "Lower as slowly as possible",
+            "Full stretch at bottom",
+            "Reset and repeat"
+          ],
+          "mistakes": [
+            "Dropping the last half"
+          ],
+          "safety": "At 80+ kg, use a chair to step up; don't jump high."
+        },
+        {
+          "id": "pullup",
+          "name": "Pull-up",
+          "requires": [
+            "pullup_bar",
+            "park_bar"
+          ],
+          "prescription": "4 × 2–8",
+          "unlock": {
+            "sets": 3,
+            "reps": 8
+          },
+          "setup": "Overhand grip slightly wider than shoulders.",
+          "cues": [
+            "Start with shoulder blades down",
+            "Drive elbows to ribs",
+            "Chin over bar, control down"
+          ],
+          "mistakes": [
+            "Kipping",
+            "Half reps"
+          ],
+          "safety": "Do negatives after your last full rep (drop set)."
+        },
+        {
+          "id": "chinup_pause",
+          "name": "Chin-up with Pause",
+          "requires": [
+            "pullup_bar",
+            "park_bar"
+          ],
+          "prescription": "4 × 5–8",
+          "unlock": null,
+          "setup": "Underhand grip, shoulder width.",
+          "cues": [
+            "2 s pause at the top",
+            "Slow lowering"
+          ],
+          "mistakes": [
+            "Swinging"
+          ],
+          "safety": "Elbow pain = switch to neutral grip."
+        }
+      ]
+    },
+    {
+      "id": "squat",
+      "name": "Squat",
+      "muscles": [
+        "quads",
+        "glutes",
+        "adductors",
+        "core"
+      ],
+      "steps": [
+        {
+          "id": "box_squat",
+          "name": "Sit-to-Stand (chair)",
+          "requires": [
+            "chair"
+          ],
+          "prescription": "3 × 10–15",
+          "unlock": {
+            "sets": 3,
+            "reps": 15
+          },
+          "setup": "Stand in front of a chair, feet shoulder width, toes slightly out.",
+          "cues": [
+            "Hips back, sit down slowly (3s)",
+            "Touch, don't flop",
+            "Stand by pushing the floor away, knees over toes"
+          ],
+          "mistakes": [
+            "Knees caving in",
+            "Rocking to stand"
+          ],
+          "safety": "Knee-friendly starting point. Keep pain ≤ 2/10."
+        },
+        {
+          "id": "bw_squat",
+          "name": "Bodyweight Squat",
+          "requires": [],
+          "prescription": "3 × 12–20",
+          "unlock": {
+            "sets": 3,
+            "reps": 20
+          },
+          "setup": "Feet shoulder width, arms forward for balance.",
+          "cues": [
+            "Depth: as low as you can with heels down and back neutral",
+            "Knees track over toes"
+          ],
+          "mistakes": [
+            "Heels lifting",
+            "Rounding the lower back at the bottom"
+          ],
+          "safety": "If knee aches, limit depth to a chair height."
+        },
+        {
+          "id": "tempo_squat",
+          "name": "Tempo Squat (3-1-1)",
+          "requires": [],
+          "prescription": "3 × 10–15",
+          "unlock": {
+            "sets": 3,
+            "reps": 15
+          },
+          "setup": "Same as squat.",
+          "cues": [
+            "3 s down, 1 s pause, 1 s up"
+          ],
+          "mistakes": [
+            "Rushing the pause"
+          ],
+          "safety": "Low impact, high tension — great at higher bodyweight."
+        },
+        {
+          "id": "split_squat",
+          "name": "Split Squat",
+          "requires": [],
+          "prescription": "3 × 8–12 each leg",
+          "unlock": {
+            "sets": 3,
+            "reps": 12
+          },
+          "setup": "Long stance, back heel up; hold a wall/chair for balance.",
+          "cues": [
+            "Drop the back knee straight down",
+            "Front knee over mid-foot",
+            "Torso tall"
+          ],
+          "mistakes": [
+            "Pushing off the back leg"
+          ],
+          "safety": "Hold support while learning."
+        },
+        {
+          "id": "bulgarian_split_squat",
+          "name": "Bulgarian Split Squat",
+          "requires": [
+            "chair"
+          ],
+          "prescription": "3 × 8–12 each leg",
+          "unlock": {
+            "sets": 3,
+            "reps": 12
+          },
+          "setup": "Rear foot laces-down on a chair, front foot a big step forward.",
+          "cues": [
+            "Lean slightly forward for glutes",
+            "Control down 3 s"
+          ],
+          "mistakes": [
+            "Front foot too close"
+          ],
+          "safety": "Can be tough on the thigh nerve if the rear hip is very stretched — keep range comfortable.",
+          "meralgiaCaution": true
+        },
+        {
+          "id": "box_pistol",
+          "name": "Pistol Squat to Box",
+          "requires": [
+            "chair"
+          ],
+          "prescription": "3 × 5–8 each leg",
+          "unlock": null,
+          "setup": "Single leg, sit back to a chair with the other leg forward.",
+          "cues": [
+            "Slow down, touch, stand",
+            "Arms forward to counterbalance"
+          ],
+          "mistakes": [
+            "Knee collapsing inward"
+          ],
+          "safety": "Only from Rank C and with knee pain ≤ 1."
+        }
+      ]
+    },
+    {
+      "id": "hinge",
+      "name": "Hinge",
+      "muscles": [
+        "glutes",
+        "hamstrings",
+        "lower back"
+      ],
+      "steps": [
+        {
+          "id": "glute_bridge",
+          "name": "Glute Bridge",
+          "requires": [],
+          "prescription": "3 × 12–20",
+          "unlock": {
+            "sets": 3,
+            "reps": 20
+          },
+          "setup": "Lie on back, knees bent, feet flat hip-width, close to glutes.",
+          "cues": [
+            "Push through heels",
+            "Drive hips up toward toes, squeeze 2 s",
+            "Ribs down — no arching"
+          ],
+          "mistakes": [
+            "Pushing with the lower back"
+          ],
+          "safety": "Very safe for knees and the thigh nerve."
+        },
+        {
+          "id": "bw_good_morning",
+          "name": "Hip Hinge / Good Morning",
+          "requires": [],
+          "prescription": "3 × 12–15",
+          "unlock": {
+            "sets": 3,
+            "reps": 15
+          },
+          "setup": "Stand, soft knees, hands on hips or across chest.",
+          "cues": [
+            "Push hips back until hamstrings stretch",
+            "Back flat",
+            "Stand by squeezing glutes"
+          ],
+          "mistakes": [
+            "Squatting instead of hinging",
+            "Rounding back"
+          ],
+          "safety": "Add a backpack later for load."
+        },
+        {
+          "id": "single_leg_bridge",
+          "name": "Single-Leg Glute Bridge",
+          "requires": [],
+          "prescription": "3 × 8–15 each",
+          "unlock": {
+            "sets": 3,
+            "reps": 15
+          },
+          "setup": "Bridge with one foot down, other leg straight or knee hugged.",
+          "cues": [
+            "Hips stay level",
+            "2 s squeeze at top"
+          ],
+          "mistakes": [
+            "Hip dropping on the free side"
+          ],
+          "safety": "Good unilateral glute work."
+        },
+        {
+          "id": "supported_sl_rdl",
+          "name": "Supported Single-Leg RDL",
+          "requires": [],
+          "prescription": "3 × 8–12 each",
+          "unlock": {
+            "sets": 3,
+            "reps": 12
+          },
+          "setup": "One hand on a wall; hinge on one leg, other leg goes back.",
+          "cues": [
+            "Hips square to floor",
+            "Long line from head to back heel"
+          ],
+          "mistakes": [
+            "Opening the hip"
+          ],
+          "safety": "Use support until balance is solid."
+        },
+        {
+          "id": "sl_hip_thrust",
+          "name": "Single-Leg Hip Thrust (sofa)",
+          "requires": [
+            "chair"
+          ],
+          "prescription": "3 × 8–12 each",
+          "unlock": null,
+          "setup": "Upper back on the edge of a sofa/bench, one foot planted.",
+          "cues": [
+            "Chin tucked",
+            "Shins vertical at the top"
+          ],
+          "mistakes": [
+            "Hyperextending lower back"
+          ],
+          "safety": "Make sure the sofa won't slide."
+        }
+      ]
+    },
+    {
+      "id": "core",
+      "name": "Core (anti-extension — narrows the waist)",
+      "muscles": [
+        "abs",
+        "deep core",
+        "obliques"
+      ],
+      "steps": [
+        {
+          "id": "dead_bug",
+          "name": "Dead Bug",
+          "requires": [],
+          "prescription": "3 × 6–10 each side",
+          "unlock": {
+            "sets": 3,
+            "reps": 10
+          },
+          "setup": "On back, arms up, knees at 90° over hips.",
+          "cues": [
+            "Press lower back into floor the whole time",
+            "Extend opposite arm + leg slowly",
+            "Exhale as you extend"
+          ],
+          "mistakes": [
+            "Back lifting off floor"
+          ],
+          "safety": "Ideal first core exercise; thigh-nerve friendly."
+        },
+        {
+          "id": "forearm_plank",
+          "name": "Forearm Plank",
+          "requires": [],
+          "prescription": "3 × 20–45 s",
+          "unlock": {
+            "sets": 3,
+            "seconds": 45
+          },
+          "setup": "Elbows under shoulders, body straight.",
+          "cues": [
+            "Squeeze glutes and quads",
+            "Pull elbows toward toes (without moving)"
+          ],
+          "mistakes": [
+            "Hips high or sagging"
+          ],
+          "safety": "Knees-down version if needed."
+        },
+        {
+          "id": "tuck_hollow",
+          "name": "Tuck Hollow Hold",
+          "requires": [],
+          "prescription": "3 × 15–30 s",
+          "unlock": {
+            "sets": 3,
+            "seconds": 30
+          },
+          "setup": "On back, lower back pressed down, knees tucked, shoulders lifted.",
+          "cues": [
+            "Lower back glued to floor",
+            "Arms reach forward"
+          ],
+          "mistakes": [
+            "Neck straining — look at knees"
+          ],
+          "safety": "Stop if lower back lifts."
+        },
+        {
+          "id": "hollow_hold",
+          "name": "Hollow Body Hold",
+          "requires": [],
+          "prescription": "3 × 15–30 s",
+          "unlock": {
+            "sets": 3,
+            "seconds": 30
+          },
+          "setup": "Legs straight and low, arms overhead — banana shape.",
+          "cues": [
+            "Only go as low as your back stays down"
+          ],
+          "mistakes": [
+            "Arching"
+          ],
+          "safety": "Rank A requirement: 30 s clean."
+        },
+        {
+          "id": "long_lever_plank",
+          "name": "Long-Lever Plank",
+          "requires": [],
+          "prescription": "3 × 15–30 s",
+          "unlock": null,
+          "setup": "Forearm plank with elbows further in front of the head.",
+          "cues": [
+            "Ribs down, glutes tight"
+          ],
+          "mistakes": [
+            "Hips dropping"
+          ],
+          "safety": "Advanced; stop at form loss."
+        },
+        {
+          "id": "hanging_knee_raise",
+          "name": "Hanging Knee Raise",
+          "requires": [
+            "pullup_bar",
+            "park_bar"
+          ],
+          "prescription": "3 × 6–12",
+          "unlock": null,
+          "setup": "Hang, raise knees to hip height with a posterior pelvic tilt.",
+          "cues": [
+            "Curl the pelvis up",
+            "No swinging"
+          ],
+          "mistakes": [
+            "Swinging"
+          ],
+          "safety": "Deep hip flexion — caution with thigh tingling. Not prescribed in Phase 1.",
+          "meralgiaCaution": true
+        }
+      ]
+    },
+    {
+      "id": "shoulders",
+      "name": "Shoulders (V-taper accessory, from Phase 2)",
+      "muscles": [
+        "side delts",
+        "front delts",
+        "triceps"
+      ],
+      "steps": [
+        {
+          "id": "incline_pike",
+          "name": "Incline Pike Push-up (hands on chair)",
+          "requires": [
+            "chair"
+          ],
+          "prescription": "3 × 6–12",
+          "unlock": {
+            "sets": 3,
+            "reps": 12
+          },
+          "setup": "Hands on a braced chair, hips high, head between arms.",
+          "cues": [
+            "Lower the top of the head toward the chair",
+            "Elbows forward, not flared"
+          ],
+          "mistakes": [
+            "Turning it into a push-up"
+          ],
+          "safety": "Brace chair against a wall."
+        },
+        {
+          "id": "pike_pushup",
+          "name": "Pike Push-up",
+          "requires": [],
+          "prescription": "3 × 6–12",
+          "unlock": {
+            "sets": 3,
+            "reps": 12
+          },
+          "setup": "Inverted V, hands shoulder width, feet walked in.",
+          "cues": [
+            "Head goes in front of the hands (tripod)",
+            "Push back up to the V"
+          ],
+          "mistakes": [
+            "Hips dropping"
+          ],
+          "safety": "Neck neutral."
+        },
+        {
+          "id": "elevated_pike",
+          "name": "Feet-Elevated Pike Push-up",
+          "requires": [
+            "chair"
+          ],
+          "prescription": "3 × 5–10",
+          "unlock": null,
+          "setup": "Feet on chair, hips over shoulders.",
+          "cues": [
+            "Vertical press feel"
+          ],
+          "mistakes": [
+            "Feet slipping"
+          ],
+          "safety": "From Rank C."
+        }
+      ]
+    },
+    {
+      "id": "cardio",
+      "name": "Cardio / Engine",
+      "muscles": [
+        "heart",
+        "lungs",
+        "fat burn"
+      ],
+      "steps": [
+        {
+          "id": "walk_zone2",
+          "name": "Brisk Walk (Zone 2)",
+          "requires": [],
+          "prescription": "20–45 min",
+          "unlock": {
+            "minutesPerWeek": 150,
+            "weeks": 2
+          },
+          "setup": "Pace where you can talk in sentences but not sing. Malé seafront / Artificial Beach loop works.",
+          "cues": [
+            "Arms swinging",
+            "Nasal breathing if you can"
+          ],
+          "mistakes": [
+            "Strolling — it should feel like you're late"
+          ],
+          "safety": "Best fat-loss tool at current weight. Comfortable shoes."
+        },
+        {
+          "id": "post_meal_walk",
+          "name": "Post-Meal Walk",
+          "requires": [],
+          "prescription": "10–15 min within 30 min of eating",
+          "unlock": null,
+          "setup": "Right after the main meal.",
+          "cues": [
+            "Easy pace is fine"
+          ],
+          "mistakes": [],
+          "safety": "Blunts blood-sugar spike — core insulin tool."
+        },
+        {
+          "id": "stair_intervals",
+          "name": "Stair / Incline Walk Intervals",
+          "requires": [],
+          "prescription": "6–10 × 30 s hard / 90 s easy",
+          "unlock": {
+            "rounds": 10
+          },
+          "setup": "Building stairs or a ramp. Walk up hard, walk down easy.",
+          "cues": [
+            "Hold rail if needed",
+            "Never jump down"
+          ],
+          "mistakes": [
+            "Running down"
+          ],
+          "safety": "Phase 2+. Knee pain ≤ 1."
+        },
+        {
+          "id": "run_walk",
+          "name": "Run–Walk Intervals",
+          "requires": [],
+          "prescription": "8 × 1 min jog / 2 min walk",
+          "unlock": {
+            "rounds": 10,
+            "continuousJogMin": 10
+          },
+          "setup": "Flat route, soft surface if possible.",
+          "cues": [
+            "Slow conversational jog",
+            "Short quick steps"
+          ],
+          "mistakes": [
+            "Going too fast"
+          ],
+          "safety": "LOCKED until 7-day avg ≤ 80 kg, knee pain ≤ 1 for 14 days, Phase ≥ 2 (Guardrail G6)."
+        },
+        {
+          "id": "easy_run_3k",
+          "name": "Easy Run 3 km → 5 km",
+          "requires": [],
+          "prescription": "3 → 4 → 5 km over weeks",
+          "unlock": null,
+          "setup": "Continuous easy run.",
+          "cues": [
+            "Pace you could talk at"
+          ],
+          "mistakes": [
+            "Adding distance and speed in the same week"
+          ],
+          "safety": "Add ≤ 10% distance per week."
+        }
+      ]
+    },
+    {
+      "id": "skills",
+      "name": "Display Skills (Rank A–S)",
+      "muscles": [
+        "full body control"
+      ],
+      "steps": [
+        {
+          "id": "frog_stand",
+          "name": "Frog Stand",
+          "requires": [],
+          "prescription": "5 × 5–15 s",
+          "unlock": {
+            "sets": 1,
+            "seconds": 15
+          },
+          "setup": "Squat, hands on floor, knees on back of elbows, lean forward until feet lift.",
+          "cues": [
+            "Look slightly forward",
+            "Fingers grip the floor"
+          ],
+          "mistakes": [
+            "Leaning too far — use a pillow in front"
+          ],
+          "safety": "Wrist warm-up."
+        },
+        {
+          "id": "chair_lsit",
+          "name": "L-Sit on Chairs (tuck → full)",
+          "requires": [
+            "chair"
+          ],
+          "prescription": "5 × 5–10 s",
+          "unlock": {
+            "sets": 1,
+            "seconds": 10
+          },
+          "setup": "Two sturdy chairs, press up, lift knees then legs.",
+          "cues": [
+            "Shoulders pushed down"
+          ],
+          "mistakes": [],
+          "safety": "Hip flexion — check thigh nerve.",
+          "meralgiaCaution": true
+        }
+      ]
+    }
+  ],
+  "warmup": [
+    {
+      "name": "Arm circles",
+      "dose": "20 each way"
+    },
+    {
+      "name": "Cat–cow",
+      "dose": "8 slow"
+    },
+    {
+      "name": "Hip circles (standing)",
+      "dose": "10 each way"
+    },
+    {
+      "name": "Bodyweight good mornings",
+      "dose": "10"
+    },
+    {
+      "name": "Wrist rolls + wall push-ups",
+      "dose": "10"
+    },
+    {
+      "name": "Ankle rocks (knee over toe)",
+      "dose": "10 each"
+    }
+  ],
+  "cooldown": [
+    {
+      "name": "Standing quad stretch (hold wall)",
+      "dose": "30 s each"
+    },
+    {
+      "name": "Hamstring stretch (heel on step)",
+      "dose": "30 s each"
+    },
+    {
+      "name": "Hip flexor stretch — gentle, stop if thigh tingles",
+      "dose": "30 s each"
+    },
+    {
+      "name": "Chest doorway stretch",
+      "dose": "30 s"
+    },
+    {
+      "name": "Child's pose",
+      "dose": "45 s"
+    }
+  ],
+  "media": {
+    "source": "@bryllim/workout-guide@1.0.0",
+    "license": "Frames CC BY-SA 4.0 (Bryl Lim; some derived from Everkinetic) — attribution required, see Credits screen",
+    "pathPattern": "assets/{slug}/frame-{1|2|3}.png",
+    "copyTo": "public/exercises/{slug}/",
+    "map": {
+      "wall_pushup": "wall-push-up",
+      "incline_pushup_high": "incline-push-up",
+      "incline_pushup_low": "incline-push-up",
+      "pushup": "push-up",
+      "decline_pushup": "decline-push-up",
+      "archer_pushup": "archer-push-up",
+      "prone_ytw": "prone-y-raise",
+      "table_row_bent": "inverted-row",
+      "table_row_straight": "inverted-row",
+      "table_row_feet_up": "inverted-row",
+      "dead_hang": "dead-hang",
+      "scap_pull": "scapular-pull-up",
+      "pullup_negative": "negative-pull-up",
+      "pullup": "pull-up",
+      "chinup_pause": "chin-up",
+      "box_squat": "squat",
+      "bw_squat": "squat",
+      "tempo_squat": "squat",
+      "split_squat": "split-squat",
+      "bulgarian_split_squat": "bulgarian-split-squat",
+      "box_pistol": "assisted-pistol-squat",
+      "glute_bridge": "glute-bridge",
+      "bw_good_morning": "good-morning",
+      "single_leg_bridge": "single-leg-glute-bridge",
+      "supported_sl_rdl": "single-leg-romanian-deadlift",
+      "sl_hip_thrust": "hip-thrust",
+      "dead_bug": "dead-bug",
+      "forearm_plank": "plank",
+      "tuck_hollow": "hollow-body-hold",
+      "hollow_hold": "hollow-body-hold",
+      "long_lever_plank": "plank",
+      "hanging_knee_raise": "hanging-knee-raise",
+      "incline_pike": "pike-push-up",
+      "pike_pushup": "pike-push-up",
+      "elevated_pike": "feet-elevated-pike-push-up",
+      "walk_zone2": "walking",
+      "post_meal_walk": "walking",
+      "stair_intervals": "stair-climber",
+      "run_walk": "running",
+      "easy_run_3k": "running",
+      "chair_lsit": "l-sit-hold"
+    },
+    "noFrames": [
+      "pseudo_planche_pushup",
+      "frog_stand"
+    ]
+  }
+}

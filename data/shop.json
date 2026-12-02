@@ -1,0 +1,23 @@
+{
+  "_readme": "Gold shop. Never sells XP, stat points, ranks or attribute boosts. Real rewards are user-editable (name + gold price). Rarity: c=common, u=utility, r=rare, l=legendary.",
+  "items": [
+    { "id": "rest_pass", "name": "Rest Day Pass", "desc": "Excuse one Daily Quest — streak kept, no rewards (max 1 per week)", "price": 800, "rarity": "u", "icon": "bed", "usable": true },
+    { "id": "shield", "name": "Streak Shield", "desc": "+1 shield (max 2 held)", "price": 600, "rarity": "u", "icon": "shield", "usable": true },
+    { "id": "title_gate_walker", "name": "Title: Gate Walker", "desc": "Cosmetic license title", "price": 300, "rarity": "c", "icon": "tag" },
+    { "id": "title_night_stalker", "name": "Title: Night Stalker", "desc": "Cosmetic title — for 30 clean cut-offs", "price": 500, "rarity": "c", "icon": "moon", "requires": "Stealth LVL 2" },
+    { "id": "frame_abyssal", "name": "Abyssal license frame", "desc": "Cosmetic license ring", "price": 1000, "rarity": "r", "icon": "gem" },
+    { "id": "emblem_gold", "name": "Gold crescent emblem", "desc": "Cosmetic emblem colour", "price": 1500, "rarity": "r", "icon": "sparkles", "requires": "Rank C" }
+  ],
+  "realRewardSeeds": [
+    { "id": "rr_manga", "name": "New anime / manga volume", "price": 1200, "rarity": "r" },
+    { "id": "rr_massage", "name": "Massage session", "price": 2500, "rarity": "r" },
+    { "id": "rr_family", "name": "Family day out (protein-first order)", "price": 3000, "rarity": "l" },
+    { "id": "rr_tshirt", "name": "Fitted T-shirt, one size down", "price": 2000, "rarity": "r" },
+    { "id": "rr_bar", "name": "Proper pull-up bar for home", "price": 3500, "rarity": "l" },
+    { "id": "rr_shoes", "name": "New running shoes", "price": 5000, "rarity": "l" }
+  ],
+  "lootOnly": [
+    { "id": "xp_potion", "name": "XP Potion", "desc": "+100 XP when used", "usable": true },
+    { "id": "instant_key", "name": "Instant Dungeon Key", "desc": "Opens a one-off bonus gate (2× gold)", "usable": true }
+  ]
+}

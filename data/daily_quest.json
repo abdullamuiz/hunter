@@ -1,0 +1,52 @@
+{
+  "_readme": "Daily Quest 'Preparation to Become Powerful'. Fixed per rank (never scales inside a rank). Counters cumulative per game day (reset 04:00). N and M ranks use the S set. 'alt' = guardrail substitute (same target unit).",
+  "title": "Preparation to Become Powerful",
+  "resetHour": 4,
+  "rewards": { "xp": 60, "gold": 40, "statPoints": 3, "recovery": "shield+1 (max 2) or +30 gold if full", "lootBox": true },
+  "hiddenQuest": { "unlockRank": "C", "multiplier": 2, "maxPerWeek": 1, "reward": { "gold": 500, "title": "rare" }, "blockedIf": "kneePain >= 3" },
+  "steps": { "reps": [1, 5], "sec": [10, 30], "km": [0.5, 1] },
+  "ranks": {
+    "E": [
+      { "key": "push", "label": "Incline push-ups", "target": 30, "unit": "reps" },
+      { "key": "core", "label": "Plank / dead bug", "target": 180, "unit": "sec" },
+      { "key": "legs", "label": "Sit-to-stands", "target": 40, "unit": "reps", "alt": { "label": "Glute bridges", "when": "kneePain >= 4" } },
+      { "key": "walk", "label": "Walk", "target": 3, "unit": "km" }
+    ],
+    "D": [
+      { "key": "push", "label": "Incline push-ups", "target": 50, "unit": "reps" },
+      { "key": "core", "label": "Plank / dead bug", "target": 240, "unit": "sec" },
+      { "key": "legs", "label": "Squats", "target": 60, "unit": "reps", "alt": { "label": "Glute bridges", "when": "kneePain >= 4" } },
+      { "key": "walk", "label": "Walk", "target": 5, "unit": "km" }
+    ],
+    "C": [
+      { "key": "push", "label": "Push-ups", "target": 50, "unit": "reps" },
+      { "key": "core", "label": "Plank / hollow hold", "target": 300, "unit": "sec" },
+      { "key": "legs", "label": "Squats", "target": 80, "unit": "reps", "alt": { "label": "Glute bridges", "when": "kneePain >= 4" } },
+      { "key": "walk", "label": "Brisk walk", "target": 6, "unit": "km" }
+    ],
+    "B": [
+      { "key": "push", "label": "Push-ups", "target": 75, "unit": "reps" },
+      { "key": "core", "label": "Sit-ups", "target": 75, "unit": "reps", "alt": { "label": "Plank", "target": 300, "unit": "sec", "when": "thighTingling > 2 (14-day max)" } },
+      { "key": "legs", "label": "Squats", "target": 100, "unit": "reps" },
+      { "key": "walk", "label": "Run-walk", "target": 5, "unit": "km", "alt": { "label": "Brisk walk", "when": "running locked (G6)" } }
+    ],
+    "A": [
+      { "key": "push", "label": "Push-ups", "target": 100, "unit": "reps" },
+      { "key": "core", "label": "Sit-ups", "target": 100, "unit": "reps", "alt": { "label": "Plank", "target": 360, "unit": "sec", "when": "thighTingling > 2" } },
+      { "key": "legs", "label": "Squats", "target": 100, "unit": "reps" },
+      { "key": "walk", "label": "Run", "target": 8, "unit": "km", "alt": { "label": "Brisk walk", "when": "running locked (G6)" } }
+    ],
+    "S": [
+      { "key": "push", "label": "Push-ups", "target": 100, "unit": "reps" },
+      { "key": "core", "label": "Sit-ups", "target": 100, "unit": "reps" },
+      { "key": "legs", "label": "Squats", "target": 100, "unit": "reps" },
+      { "key": "walk", "label": "Run", "target": 10, "unit": "km" }
+    ]
+  },
+  "penaltyQuest": {
+    "default": { "label": "Survive 15 minutes of brisk walking", "minutes": 15 },
+    "kneeMode": { "label": "Survive 10 minutes of seated mobility", "minutes": 10, "when": "kneePain >= 4 or jointHotSwollen" },
+    "rewards": { "xp": 40, "statPoints": 3, "lootBox": true, "recovery": false },
+    "locks": ["dailyQuestClaim"]
+  }
+}

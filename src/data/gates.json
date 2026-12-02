@@ -1,0 +1,33 @@
+{
+  "_readme": "Gates = workouts, ranked by threat E→S and named after Maldivian places (original, no franchise names). 'template' references program.json. Sealed if gate rank > user rank. One reward claim per gate per game day. Types: normal | red | instance | double | jobChange | safeZone.",
+  "types": {
+    "normal": { "label": "Normal Gate", "color": "#38bdf8", "rules": "Opens on scheduled training days and stays open 48 h. Leave anytime, progress kept. If the window passes uncleared → Dungeon Break: gate closes with no reward and the guild raid boss heals 15 HP. Streak is NOT affected (that is the Daily Quest's job)." },
+    "red": { "label": "Red Gate", "color": "#ef4444", "minRank": "B", "rules": "Seals on entry: no pause or leave, rest timers enforced (skip disabled), ×2 XP and gold. Max 1 per week. An 'Emergency exit (pain or safety)' button is ALWAYS available and ends the run with no reward and no penalty (guardrail)." },
+    "instance": { "label": "Instance Dungeon", "color": "#a084ff", "rules": "Invisible until the user holds an Instance Dungeon Key (loot: ~4% of loot boxes, guaranteed from Hidden Quest). Solo bonus run, 2× gold, consumes the key." },
+    "double": { "label": "Double Dungeon", "color": "#f7c948", "minRank": "C", "rules": "After clearing a normal gate there is a 10% chance a hidden chamber appears: one optional bonus mission (e.g. 60 s plank + 20 slow squats), rare loot. Never offered if knee pain ≥ 3 or a joint flag is active." },
+    "jobChange": { "label": "Job Change Quest", "color": "#f7c948", "rules": "At the end of each program phase: re-test base stats (same tests as onboarding). Hitting the phase targets unlocks the next phase's templates and the Re-Assessment overlay. Missing them repeats the last 2 weeks — no penalty." },
+    "safeZone": { "label": "Safe Zone", "color": "#5fd4c4", "rules": "Deload week gate (every 8th week): 2 sets, stop 3+ reps before failure, extra walking and mobility." }
+  },
+  "gates": [
+    { "id": "g_e_artificial_beach", "rank": "E", "type": "normal", "name": "Artificial Beach Gate", "place": "Malé", "desc": "Full Body A · 5 missions · ~35 min", "lore": "Every Malé hunter takes the first step here.", "template": "p1_fullbody", "xp": 100, "gold": 60 },
+    { "id": "g_d_villimale", "rank": "D", "type": "normal", "name": "Villimalé Gate", "place": "Villimalé", "desc": "Full Body B · 6 missions + stair intervals", "lore": "Quiet lanes, steep progress.", "template": "p2_fullbody", "xp": 150, "gold": 90 },
+    { "id": "g_c_maafushi", "rank": "C", "type": "normal", "name": "Maafushi Gate", "place": "Kaafu Atoll", "desc": "Upper raid · beyond-failure sets", "lore": "Where the raids get serious.", "template": "p3_upper", "xp": 220, "gold": 130 },
+    { "id": "g_c_thoddoo", "rank": "C", "type": "normal", "name": "Thoddoo Gate", "place": "Alif Alif Atoll", "desc": "Lower raid · stair finisher", "lore": "Farm-island legs, built slowly.", "template": "p3_lower", "xp": 220, "gold": 130 },
+    { "id": "g_b_dhiffushi", "rank": "B", "type": "normal", "name": "Dhiffushi Gate", "place": "Kaafu Atoll", "desc": "Skill + strength · run-walk unlocked", "lore": "The wall. Most hunters stop before this shore.", "template": "p4_upper", "xp": 300, "gold": 180 },
+    { "id": "g_b_fuvahmulah_red", "rank": "B", "type": "red", "name": "Fuvahmulah Red Gate", "place": "Gnaviyani", "desc": "Seals on entry · no pause · ×2 rewards", "lore": "Tiger-shark waters. You leave when it is done.", "template": "p4_lower", "xp": 600, "gold": 360 },
+    { "id": "g_a_hanifaru", "rank": "A", "type": "normal", "name": "Hanifaru Gate", "place": "Baa Atoll", "desc": "Unilateral power · tempo · holds", "lore": "Where the mantas gather — and the elite train.", "template": "p4_lower", "xp": 400, "gold": 250 },
+    { "id": "g_a_addu_red", "rank": "A", "type": "red", "name": "Addu Red Gate", "place": "Seenu Atoll", "desc": "Seals on entry · the southern trial · ×2", "lore": "The far south does not forgive pauses.", "template": "p4_upper", "xp": 800, "gold": 500 },
+    { "id": "g_s_vaadhoo", "rank": "S", "type": "normal", "name": "Vaadhoo — Sea of Stars", "place": "Raa Atoll", "desc": "The original 100 · 100 · 100 · 10 km", "lore": "The shore that glows. Only S-Rank hunters see it.", "template": "s_original", "xp": 600, "gold": 400 }
+  ],
+  "special": [
+    { "id": "g_job_kandu", "type": "jobChange", "name": "Kandu Trial — Job Change", "desc": "End of each phase: re-test base stats to unlock the next gates.", "template": null, "xp": 250, "gold": 150 },
+    { "id": "g_safe_central_park", "type": "safeZone", "name": "Hulhumalé Central Park", "desc": "Deload week: 2 sets, stop 3 reps early, extra walking.", "template": "deload_fullbody", "xp": 80, "gold": 40 },
+    { "id": "g_double_hidden_lagoon", "type": "double", "name": "The Hidden Lagoon", "desc": "Secret chamber after a cleared gate (C-Rank+, 10%).", "template": null, "xp": 120, "gold": 150 }
+  ],
+  "instances": [
+    { "id": "i_e_sinamale", "rank": "E", "type": "instance", "name": "Sinamalé Bridge Run", "desc": "Bridge walk intervals · 2× gold", "template": "bonus_stairs", "xp": 150, "gold": 200 },
+    { "id": "i_d_kuda_bandos", "rank": "D", "type": "instance", "name": "Kuda Bandos Instance", "desc": "Beach circuit · 2× gold", "template": "bonus_stairs", "xp": 180, "gold": 240 },
+    { "id": "i_c_banana_reef", "rank": "C", "type": "instance", "name": "Banana Reef Instance", "desc": "Stair + hold gauntlet · 2× gold", "template": "bonus_stairs", "xp": 220, "gold": 300 }
+  ],
+  "sessionRules": { "restVibrate": true, "wakeLock": true, "leaveKeepsProgress": true, "warmupBefore": true, "cooldownAfter": true, "redGateEmergencyExitAlways": true }
+}

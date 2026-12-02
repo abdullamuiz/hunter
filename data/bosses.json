@@ -1,0 +1,32 @@
+{
+  "_readme": "Main bosses = weight (HP in kg, damage from 7-day average). Side bosses rotate: streak (days), waist (cm), strength (reps/seconds). Names are original — no franchise characters.",
+  "main": [
+    { "id": "b_first_kilo",    "name": "The First Kilo",          "type": "weight", "fromKg": 86, "toKg": 85, "hp": 1, "xp": 150, "lore": "Every gate opens with one step." },
+    { "id": "b_roti_golem",    "name": "Roti Golem",              "type": "weight", "fromKg": 85, "toKg": 81, "hp": 4, "xp": 300, "lore": "Built from midnight flatbread. Weak to vegetables." },
+    { "id": "b_midnight_wraith","name": "Midnight Snack Wraith",  "type": "weight", "fromKg": 81, "toKg": 76, "hp": 5, "xp": 400, "lore": "Feeds after 20:00. Starves when the kitchen closes." },
+    { "id": "b_visceral_hydra","name": "Visceral Hydra",          "type": "weight", "fromKg": 76, "toKg": 70, "hp": 6, "xp": 600, "lore": "Coils around the organs. Each head falls to walking." },
+    { "id": "b_insulin_knight","name": "Insulin Knight",          "type": "weight", "fromKg": 70, "toKg": 64, "hp": 6, "xp": 800, "lore": "Armour of sugar. Muscle pierces it." },
+    { "id": "b_last_gate",     "name": "Guardian of the Last Gate","type": "weight", "fromKg": 64, "toKg": 58, "hp": 6, "xp": 1200, "lore": "The final six. Patience is the weapon." }
+  ],
+  "side": [
+    { "id": "s_streak_7",   "name": "Seven-Day Sentinel",   "type": "streak",   "hp": 7,  "xp": 100 },
+    { "id": "s_waist_98",   "name": "Belt Serpent",         "type": "waist",    "fromCm": 102.7, "toCm": 98, "hp": 4.7, "xp": 250 },
+    { "id": "s_streak_14",  "name": "Fortnight Warden",     "type": "streak",   "hp": 14, "xp": 200 },
+    { "id": "s_pushup_10",  "name": "Ten-Rep Titan",        "type": "strength", "exercise": "pushup", "hp": 10, "unit": "reps", "xp": 250 },
+    { "id": "s_streak_30",  "name": "Moon Gatekeeper",      "type": "streak",   "hp": 30, "xp": 400 },
+    { "id": "s_waist_92",   "name": "Waistline Hydra",      "type": "waist",    "fromCm": 98, "toCm": 92, "hp": 6, "xp": 400 },
+    { "id": "s_plank_60",   "name": "Iron Plank Golem",     "type": "strength", "exercise": "forearm_plank", "hp": 60, "unit": "seconds", "xp": 300 },
+    { "id": "s_streak_60",  "name": "Season Monarch",       "type": "streak",   "hp": 60, "xp": 800 },
+    { "id": "s_pullup_1",   "name": "The Bar Keeper",       "type": "strength", "exercise": "pullup", "hp": 1, "unit": "reps", "xp": 500, "requires": ["pullup_bar", "park_bar"] },
+    { "id": "s_waist_85",   "name": "Core Leviathan",       "type": "waist",    "fromCm": 92, "toCm": 85, "hp": 7, "xp": 700 }
+  ],
+  "lootSeeds": [
+    "New running shoes",
+    "New fitted T-shirt (one size down)",
+    "Family day out / dinner somewhere new (protein-first order)",
+    "New anime/manga volume or game",
+    "Proper pull-up bar for home",
+    "Massage session",
+    "Day off from all side projects — guilt-free"
+  ]
+}
