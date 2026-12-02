@@ -3,7 +3,7 @@
 Visual reference: `prototype/index.html`. Two layers:
 1. **App chrome = the "Hi" (Drops chat) palette**: slate navy surfaces, soft teal accents, cream active pills. Calm, friendly, everyday.
 2. **System windows = holographic HUD**: every quest/gate/penalty/info panel is a glowing "System window" floating over the slate, as if the System is speaking.
-**Rounded app chrome, angular System windows.** Cards, buttons and chips stay rounded. System windows (quests, gates, penalty, alerts) use a chamfered frame with glowing light rails (owner request, 2026-12-02); overlays and sheets keep a plain frame because they scroll.
+**Everything is rounded.** No sharp or chamfered corners. System windows add glowing light rails and a top notch inside their rounded frame.
 
 ## 1. Colour tokens (`src/styles/tokens.css`), single committed dark look
 ```css
@@ -43,8 +43,8 @@ body { background: radial-gradient(1000px 520px at 50% -10%, #313a63 0%, var(--b
 Body ≥ 15px. Numbers `tabular-nums`.
 
 ## 3. The System window (core component)
-- Frame: chamfered corners (14px cut). `::before` draws the 1.5px edge (`--w-edge`, cyan; red variant `#ff6b6b`); `::after` draws the fill (`--w-top → --w-bot`, near-black navy) plus three light rails: a left rail, a right rail and a centred top notch (`--w-rail`).
-- Glow: `filter: drop-shadow(0 0 7px var(--w-glow)) drop-shadow(0 0 22px …)`. Overlays and sheets use a plain 1.5px border instead (they scroll).
+- Frame: rounded (18px), 1.5px `--w-edge` border (cyan; red variant `#ff6b6b`), near-black navy fill (`--w-top → --w-bot`), outer glow `box-shadow`. `::after` draws three light rails: left, right and a centred top notch (`--w-rail`). Overlays and sheets skip the rails because they scroll.
+- HUD header boxes are rounded too (10px).
 - **HUD header**: a 44px box holding the "!" circle, then a title box; Play 700, 16px, letter-spacing 3px, ice text with a cyan glow.
 - `[Bracketed System message]` in Manrope ice, e.g. `[Daily Quest: Preparation to Become Powerful has arrived.]`, then a divider.
 - **GOAL** heading (Play 700, double underline, sky glow) above quest counters.
