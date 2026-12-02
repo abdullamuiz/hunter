@@ -11,6 +11,7 @@ import { addDays, diffDays, gameDayKey, weekdayOfKey } from '@/engine/time';
 import { isDungeonBreak } from '@/engine/gates';
 import { now } from '@/lib/clock';
 import { RANKS } from '@/data';
+import type { RunState } from '@/lib/gateRun';
 import { avgs, journey, kneePainNow, rankInputs, type Snapshot } from './selectors';
 import { addGold, award, begin, type Work } from './work';
 import { emptyKv, type DataState, type KvState, type Toast } from './types';
@@ -58,10 +59,11 @@ async function loadAll(): Promise<Partial<DataState>> {
     repo.recentJournal(30), repo.recentSessions(60), repo.getInventory(), repo.getRewards(), repo.getKV<KvState>(KV_KEY, emptyKv()),
     repo.daysBetween(addDays(today, -14), today),
   ]);
+  const activeRun = await repo.getKV<RunState | null>('activeRun', null);
   const active = fasts[0] && !fasts[0].endedAt ? fasts[0] : undefined;
   return {
     profile: profile!, settings: settings!, game: game!, habits, skills, fasts, activeFast: active, body, journals, sessions, inventory,
-    rewards, kv: { ...emptyKv(), ...kv }, recentDays: days, today: days.find((d) => d.date === today) ?? newDayLog(today, settings!.trainingDays), now: t,
+    rewards, kv: { ...emptyKv(), ...kv }, activeRun: activeRun ?? undefined, recentDays: days, today: days.find((d) => d.date === today) ?? newDayLog(today, settings!.trainingDays), now: t,
   };
 }
 

@@ -1,4 +1,5 @@
 import type { Rank } from '@/data';
+import type { RunState } from '@/lib/gateRun';
 import type {
   BodyEntry, CustomReward, DayLog, Fast, GameState, Habit, InventoryItem, JournalEntry, Profile, SessionLog, Settings, SkillProgress,
 } from '@/engine/types';
@@ -46,6 +47,9 @@ export interface DataState {
   inventory: InventoryItem[];
   rewards: CustomReward[];
   kv: KvState;
+  activeRun?: RunState;
+  runHidden?: boolean;
+  pendingDouble?: boolean;
   overlays: Overlay[];
   toasts: Toast[];
 }

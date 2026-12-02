@@ -4,6 +4,7 @@ import { doubleDungeonGate, findGate, gateRewards, rollDoubleDungeon } from '@/e
 import { rollLoot } from '@/engine/loot';
 import { BASE_TESTS, evolve, registerSession } from '@/engine/program';
 import type { SessionLog } from '@/engine/types';
+import type { RunState } from '@/lib/gateRun';
 import { now, rng } from '@/lib/clock';
 import { jointActive, kneePainNow, mults, weekKeyNow } from '../selectors';
 import { addGold, applyLoot, award, begin } from '../work';
@@ -18,6 +19,8 @@ export interface GateActions {
   clearDoubleDungeon: () => Promise<void>;
   evolveTree: (treeId: string) => Promise<void>;
   submitJobChange: (results: Record<string, number>) => Promise<boolean>;
+  saveRun: (run: RunState | null) => Promise<void>;
+  dismissDouble: () => void;
 }
 
 const DISPLAY_SKILLS: Record<string, { key: string; seconds: number }> = {
@@ -90,12 +93,16 @@ export function gateActions(get: GetFn, set: SetFn): GateActions {
       w.skills = skills;
       await saveSession({ date: s.today.date, gateId: gate.id, startedAt: run.startedAt, finishedAt: now(), missions: run.missions.map(({ exerciseId, sets }) => ({ exerciseId, sets })), rewarded: !already });
       const double = !already && rollDoubleDungeon(rng, gate, s.game.rank, kneePainNow(snap), jointActive(snap));
+      set({ activeRun: undefined, pendingDouble: double });
       await get().commit(w);
+      await repo.putKV('activeRun', null);
       return { rewarded: !already, double };
     },
 
     emergencyExit: async (run) => {
       const s = get();
+      set({ activeRun: undefined });
+      await repo.putKV('activeRun', null);
       await saveSession({ date: s.today.date, gateId: run.gateId, startedAt: run.startedAt, finishedAt: now(), missions: run.missions.map(({ exerciseId, sets }) => ({ exerciseId, sets })), rewarded: false, emergencyExit: true });
       s.toast('Emergency exit. No reward, no penalty — look after yourself.', 'red');
     },
@@ -109,6 +116,7 @@ export function gateActions(get: GetFn, set: SetFn): GateActions {
       const loot = applyLoot(w, rollLoot(rng), iso());
       w.overlays.push({ kind: 'questComplete', lines: ['DOUBLE DUNGEON CLEARED', `+${xp} XP · +${gold} gold`], loot });
       await s.commit(w);
+      set({ pendingDouble: false });
     },
 
     evolveTree: async (treeId) => {
@@ -148,5 +156,12 @@ export function gateActions(get: GetFn, set: SetFn): GateActions {
       await s.commit(w);
       return pass;
     },
+
+    saveRun: async (run) => {
+      set({ activeRun: run ?? undefined });
+      await repo.putKV('activeRun', run);
+    },
+
+    dismissDouble: () => set({ pendingDouble: false }),
   };
 }

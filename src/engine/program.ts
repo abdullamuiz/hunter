@@ -105,6 +105,13 @@ export function fillTemplate(tpl: DayTemplate, o: FillOpts): { missions: Mission
     let sets = slot.sets ?? 2;
     if ((tree === 'push' || tree === 'pull') && !o.deload) sets += extraSets;
     if (o.deload) sets = PROGRAM.deloadTemplate.setsOverride ?? 2;
+    if (slot.rounds || slot.minutes) {
+      missions.push({
+        slotIndex, treeId: tree, stepId: step.id, name: step.name, sets: 1, restSec: 0, prescription: step.prescription,
+        unit: slot.rounds ? 'rounds' : 'minutes', target: slot.rounds ?? slot.minutes ?? 0,
+      });
+      return;
+    }
     const t = targetOf(step);
     missions.push({
       slotIndex, treeId: tree, stepId: step.id, name: step.name, sets, restSec: slot.restSec ?? 60, prescription: step.prescription,

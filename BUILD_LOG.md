@@ -11,8 +11,8 @@ Each step's commit hash is recorded in the following step's commit (a commit can
 | S3 Persistence & stores | ☐ | | | |
 | S4 App shell & components | ☑ | 147 | d5cc1ec | Header, BottomNav (cream pill), SystemWindow/HudHeader/Tab (blue+red), PortalRing, QuestRow, Stepper, Button, Sheet, Segmented, Toggle, ProgressBar/HpBar, Overlay host (7 kinds + evolve), toasts, path router, 60 s clock + visibility rollover; /dev/components checked at 375 px |
 | S5 Onboarding + Quest tab | ☑ | 151 | a7709d0 | 10-screen Awakening (alert, registration w/ disabled Google until cloud, profile, private health flags, why/bad ending, frame, equipment, base-stat test, photos→IndexedDB, how-it-works + disclaimer); Quest tab: System lines + joint toggle, Penalty window, Daily Quest HUD + claim states + hidden quest, Stealth card, Boss + weight log, side quests→shadows, Journal sheet + copy report (clipboard fallback) |
-| S6 Vitals tab | ☑ | 161 | (next) | Cup grid/target/status, training-rest toggle, water ticks, XP rules, fasting history (14), in-app reminder banner (90 min, 09–20, behind pace), Notification opt-in, RFC 5545 .ics export (CRLF, folding, escaping, VTIMEZONE, VALARM — unit tested); HYDRATED on header |
-| S7 Gates & session | ☐ | | | |
+| S6 Vitals tab | ☑ | 161 | 2cf6360 | Cup grid/target/status, training-rest toggle, water ticks, XP rules, fasting history (14), in-app reminder banner (90 min, 09–20, behind pace), Notification opt-in, RFC 5545 .ics export (CRLF, folding, escaping, VTIMEZONE, VALARM — unit tested); HYDRATED on header |
+| S7 Gates & session | ☑ | 165 | (next) | Gate list (normal/red/special/instance, sealed/cleared/closed, legend); session: HUD header, rest countdown (gold) + vibration + beep after first tap, wake lock, set logging, mission switching, guide + skill-tree sheets, warm-up/cool-down checklists, finisher → walk km, leave (resume) vs Red Gate emergency exit, Gate Cleared; evolve prompt; Double Dungeon chamber; Safe Zone in deload; Kandu Trial sheet. Fake-timer component tests |
 | S8 Hunter tab & Shop | ☐ | | | |
 | S9 Exercise media | ☐ | | | |
 | S10 Firebase layer (flagged) | ☐ | | | |
