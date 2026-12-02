@@ -283,7 +283,8 @@ select.inp { appearance: none; }
 .toast { font-family: var(--f-m); font-size: 13px; background: var(--card-2); border: 1px solid var(--gold); color: var(--gold); border-radius: var(--r-pill); padding: 7px 14px; box-shadow: 0 0 18px rgba(247, 201, 72, .3); animation: rise 1.8s ease forwards; white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis; }
 .toast.teal { border-color: var(--teal); color: var(--teal); } .toast.red { border-color: var(--pen-text); color: var(--pen-text); } .toast.cyan { border-color: var(--cyan); color: var(--cyan); } .toast.violet { border-color: var(--violet); color: #c4b5fd; }
 @keyframes rise { 0% { opacity: 0; transform: translateY(10px); } 12% { opacity: 1; transform: none; } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(-18px); } }
-.fld { display: flex; flex-direction: column; gap: 5px; margin-top: 10px; }
+.fld { display: flex; flex-direction: column; gap: 5px; margin-top: 10px; min-width: 0; }
+.fld .inp { width: 100%; }
 .fld label, .fld .fl { font-family: var(--f-m); font-size: 10.5px; letter-spacing: 1.5px; color: var(--muted); text-transform: uppercase; }
 .seg { display: flex; gap: 6px; }
 .seg button { flex: 1; min-height: 44px; border-radius: 10px; border: 1px solid var(--border); font-family: var(--f-m); font-size: 12.5px; }

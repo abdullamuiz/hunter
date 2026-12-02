@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { act, render, screen, fireEvent } from '@testing-library/react';
 import { useHunter } from '@/store/useHunter';
 import { GatesScreen } from '@/screens/Gates';
 import { OverlayHost } from '@/components/Overlay';
-import { advance, freshStore, onboarding } from './helpers';
+import { advance, freshStore, onboarding, until } from './helpers';
 
 const S = () => useHunter.getState();
 const click = async (el: HTMLElement) => { await act(async () => { fireEvent.click(el); }); };
@@ -32,7 +32,7 @@ describe('Gates & session (RTL, fake timers)', () => {
     await click(screen.getByRole('button', { name: 'Enter Artificial Beach Gate' }));
     expect(await screen.findByText('GATE · E-RANK')).toBeInTheDocument();
     for (const box of screen.getAllByRole('checkbox').filter((b) => b.closest('[aria-label="warmup"]'))) await click(box);
-    await waitFor(() => expect(S().activeRun?.warmupDone).toBe(true));
+    await until(() => !!S().activeRun?.warmupDone);
     const run = S().activeRun!;
     expect(run.missions).toHaveLength(5);
     let first = true;
@@ -56,8 +56,7 @@ describe('Gates & session (RTL, fake timers)', () => {
     await click(screen.getByRole('checkbox', { name: /Finisher/ }));
     await click(screen.getByRole('button', { name: 'Clear the gate' }));
     expect(await screen.findByText('GATE CLEARED')).toBeInTheDocument();
-    await waitFor(() => expect(S().activeRun).toBeUndefined());
-    expect(S().game.counters.gates).toBe(1);
+    await until(() => !S().activeRun && S().game.counters.gates === 1);
     expect(S().today.gatesRewarded).toContain('g_e_artificial_beach');
     expect(S().today.dailyQuest.walk).toBe(1.5); // 15 min finisher ≈ 1.5 km toward the Daily Quest
   });
@@ -72,8 +71,8 @@ describe('Gates & session (RTL, fake timers)', () => {
     expect(screen.queryByRole('button', { name: /Leave gate/ })).toBeNull();
     await click(screen.getByRole('button', { name: /Emergency exit/ }));
     await click(screen.getByRole('button', { name: /Confirm exit/ }));
-    await waitFor(() => expect(S().activeRun).toBeUndefined());
-    await waitFor(() => expect(S().sessions[0]).toMatchObject({ emergencyExit: true, rewarded: false }));
+    await until(() => !S().activeRun && S().sessions.length > 0);
+    expect(S().sessions[0]).toMatchObject({ emergencyExit: true, rewarded: false });
     expect(S().game.counters.gates).toBe(0);
   });
 

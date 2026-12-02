@@ -14,6 +14,7 @@ export interface ShopActions {
   claimReal: (inventoryId: number) => Promise<void>;
   addReward: (name: string, price: number) => Promise<void>;
   removeReward: (id: string) => Promise<void>;
+  setActiveTitle: (title: string | undefined) => Promise<void>;
 }
 
 export function shopActions(get: GetFn, set: SetFn): ShopActions {
@@ -80,6 +81,13 @@ export function shopActions(get: GetFn, set: SetFn): ShopActions {
     removeReward: async (id) => {
       await repo.deleteReward(id);
       set({ rewards: get().rewards.filter((r) => r.id !== id) });
+    },
+
+    setActiveTitle: async (title) => {
+      const s = get();
+      const w = begin(s);
+      w.game.activeTitle = title;
+      await s.commit(w);
     },
   };
 }

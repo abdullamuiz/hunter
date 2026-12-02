@@ -41,3 +41,12 @@ export async function fillDailyQuest() {
   await s.addCounter('legs', 40);
   await s.addCounter('walk', 3);
 }
+
+/** Poll a store condition with real setTimeout (safe when setInterval is faked). */
+export async function until(fn: () => boolean, ms = 3000) {
+  const end = Date.now() + ms;
+  while (!fn()) {
+    if (Date.now() > end) throw new Error('until(): condition not met in time');
+    await new Promise((r) => setTimeout(r, 15));
+  }
+}

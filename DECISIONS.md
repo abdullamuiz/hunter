@@ -30,3 +30,5 @@ One line each: date · step · decision · reason.
 - 2026-12-02 · S7 · A walking finisher counts ≈ 0.1 km per minute (6 km/h brisk) toward the Daily Quest walk and AGI; stair rounds add no distance. · Docs say finisher km counts but give no conversion.
 - 2026-12-02 · S7 · "Leave gate" keeps the run saved (IndexedDB `kv.activeRun`) and shows "Resume" on that gate; entering another gate replaces it. · "Leave anytime, progress kept."
 - 2026-12-02 · S7 · Exercise "More on this exercise" external link omitted. · DAREBEE may only be linked, never copied; no stable per-exercise URLs exist in the data, so no link rather than a wrong one.
+- 2026-12-02 · S8 · recharts is lazy-loaded inside the Body panel. · Keeps the first load small on a phone.
+- 2026-12-02 · S8 · Blood-work checklist (uric acid, HbA1c, lipids, kidney, liver, vitamin D, B12) is a dated reminder list only. · Spec names the checklist but not its items; the app never interprets results.

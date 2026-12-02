@@ -25,6 +25,7 @@ export interface KvState {
   dungeonBreaks: number;
   raidHealed: number;
   feed: { id: string; text: string; at: number }[];
+  blood?: Record<string, string>;
 }
 
 export const emptyKv = (): KvState => ({ jointFlagDays: [], supplements: [], baseTests: {}, dungeonBreaks: 0, raidHealed: 0, feed: [] });
