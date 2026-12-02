@@ -1,65 +1,500 @@
 {
   "groups": [
-    { "id": "protein", "name": "Protein", "rule": "At least one. Eat it first. As much as fits in the bowl." },
-    { "id": "volume", "name": "Volume foods", "rule": "At least one. Fill the bowl: vegetables, boiled potatoes, filling fruit." },
-    { "id": "fat", "name": "One fat serving", "rule": "Exactly one measured serving per meal." },
-    { "id": "free", "name": "Free extras", "rule": "Calorie-free sauces, seasonings and drinks. Use freely." }
+    {
+      "id": "protein",
+      "name": "Protein",
+      "rule": "At least one. Eat it first. As much as fits in the bowl."
+    },
+    {
+      "id": "volume",
+      "name": "Volume foods",
+      "rule": "At least one. Fill the bowl: vegetables, boiled potatoes, filling fruit."
+    },
+    {
+      "id": "fat",
+      "name": "One fat serving",
+      "rule": "Exactly one measured serving per meal."
+    },
+    {
+      "id": "carb",
+      "name": "Measured carb (optional)",
+      "rule": "At most one measured serving: 150 g cooked rice, 1 roti or 1 roshi. Weigh it once, then eyeball it."
+    },
+    {
+      "id": "free",
+      "name": "Free extras",
+      "rule": "Calorie-free sauces, seasonings and drinks. Use freely."
+    }
   ],
   "foods": [
-    { "id": "chicken_breast", "name": "Chicken breast", "group": "protein", "purine": "moderate", "tag": "chicken" },
-    { "id": "egg_whites", "name": "Egg whites", "group": "protein", "purine": "low", "tag": "eggs" },
-    { "id": "greek_yogurt", "name": "Greek yogurt (plain, low-fat)", "group": "protein", "purine": "low" },
-    { "id": "cottage_cheese", "name": "Cottage cheese", "group": "protein", "purine": "low" },
-    { "id": "reef_fish", "name": "Reef fish (grilled or steamed)", "group": "protein", "purine": "moderate", "tag": "fish" },
-    { "id": "tuna", "name": "Tuna (skipjack / canned in water)", "group": "protein", "purine": "high", "tag": "fish" },
-    { "id": "shrimp", "name": "Shrimp / prawns", "group": "protein", "purine": "high", "tag": "shellfish" },
-    { "id": "tofu", "name": "Tofu", "group": "protein", "purine": "moderate" },
-    { "id": "lean_beef", "name": "Lean beef", "group": "protein", "purine": "high", "tag": "red meat" },
-    { "id": "protein_powder", "name": "Protein powder", "group": "protein", "purine": "low" },
-
-    { "id": "potato", "name": "Potatoes (boiled or baked, not fried)", "group": "volume", "purine": "low" },
-    { "id": "sweet_potato", "name": "Sweet potato", "group": "volume", "purine": "low" },
-    { "id": "broccoli", "name": "Broccoli", "group": "volume", "purine": "low" },
-    { "id": "carrot", "name": "Carrots", "group": "volume", "purine": "low" },
-    { "id": "cucumber", "name": "Cucumber", "group": "volume", "purine": "low" },
-    { "id": "lettuce", "name": "Lettuce / salad leaves", "group": "volume", "purine": "low" },
-    { "id": "zucchini", "name": "Zucchini (noodles or sliced)", "group": "volume", "purine": "low" },
-    { "id": "pumpkin", "name": "Pumpkin / squash", "group": "volume", "purine": "low" },
-    { "id": "mushrooms", "name": "Mushrooms", "group": "volume", "purine": "moderate" },
-    { "id": "cabbage", "name": "Cabbage / bok choy", "group": "volume", "purine": "low" },
-    { "id": "cauliflower", "name": "Cauliflower", "group": "volume", "purine": "moderate" },
-    { "id": "tomato", "name": "Tomatoes", "group": "volume", "purine": "low" },
-    { "id": "konjac", "name": "Konjac noodles", "group": "volume", "purine": "low" },
-    { "id": "kimchi", "name": "Kimchi", "group": "volume", "purine": "low" },
-    { "id": "orange", "name": "Orange", "group": "volume", "purine": "low" },
-    { "id": "strawberries", "name": "Strawberries", "group": "volume", "purine": "low" },
-    { "id": "watermelon", "name": "Watermelon", "group": "volume", "purine": "low" },
-    { "id": "papaya", "name": "Papaya", "group": "volume", "purine": "low" },
-
-    { "id": "olive_oil", "name": "Olive oil · 1 tbsp", "group": "fat", "purine": "low" },
-    { "id": "avocado_half", "name": "Avocado · half", "group": "fat", "purine": "low" },
-    { "id": "whole_eggs_2", "name": "Whole eggs · 2", "group": "fat", "purine": "low", "tag": "eggs" },
-    { "id": "nuts_15g", "name": "Nuts or seeds · small handful (15 g)", "group": "fat", "purine": "low" },
-    { "id": "coconut_2tbsp", "name": "Grated coconut · 2 tbsp", "group": "fat", "purine": "low" },
-    { "id": "peanut_butter_1tbsp", "name": "Peanut butter · 1 tbsp", "group": "fat", "purine": "low" },
-    { "id": "cheese_30g", "name": "Cheese · 30 g", "group": "fat", "purine": "low" },
-
-    { "id": "spices", "name": "Herbs, spices, chilli", "group": "free", "purine": "low" },
-    { "id": "lemon_lime", "name": "Lemon / lime", "group": "free", "purine": "low" },
-    { "id": "hot_sauce", "name": "Hot sauce / sriracha", "group": "free", "purine": "low" },
-    { "id": "mustard", "name": "Mustard", "group": "free", "purine": "low" },
-    { "id": "soy_sauce", "name": "Soy sauce (salty: go easy)", "group": "free", "purine": "low" },
-    { "id": "veg_broth", "name": "Vegetable broth (before the meal)", "group": "free", "purine": "low" },
-    { "id": "bone_broth", "name": "Bone broth (before the meal)", "group": "free", "purine": "high" },
-    { "id": "sparkling_water", "name": "Sparkling water", "group": "free", "purine": "low" },
-    { "id": "tea_coffee", "name": "Tea / black coffee", "group": "free", "purine": "low" }
+    {
+      "id": "chicken_breast",
+      "name": "Chicken breast",
+      "group": "protein",
+      "purine": "moderate",
+      "tag": "chicken"
+    },
+    {
+      "id": "egg_whites",
+      "name": "Egg whites",
+      "group": "protein",
+      "purine": "low",
+      "tag": "eggs"
+    },
+    {
+      "id": "greek_yogurt",
+      "name": "Greek yogurt (plain, low-fat)",
+      "group": "protein",
+      "purine": "low"
+    },
+    {
+      "id": "cottage_cheese",
+      "name": "Cottage cheese",
+      "group": "protein",
+      "purine": "low"
+    },
+    {
+      "id": "reef_fish",
+      "name": "Reef fish (grilled or steamed)",
+      "group": "protein",
+      "purine": "moderate",
+      "tag": "fish"
+    },
+    {
+      "id": "tuna",
+      "name": "Tuna (skipjack / canned in water)",
+      "group": "protein",
+      "purine": "high",
+      "tag": "fish"
+    },
+    {
+      "id": "shrimp",
+      "name": "Shrimp / prawns",
+      "group": "protein",
+      "purine": "high",
+      "tag": "shellfish"
+    },
+    {
+      "id": "tofu",
+      "name": "Tofu",
+      "group": "protein",
+      "purine": "moderate"
+    },
+    {
+      "id": "lean_beef",
+      "name": "Lean beef",
+      "group": "protein",
+      "purine": "high",
+      "tag": "red meat"
+    },
+    {
+      "id": "protein_powder",
+      "name": "Protein powder",
+      "group": "protein",
+      "purine": "low"
+    },
+    {
+      "id": "potato",
+      "name": "Potatoes (boiled or baked, not fried)",
+      "group": "volume",
+      "purine": "low"
+    },
+    {
+      "id": "sweet_potato",
+      "name": "Sweet potato",
+      "group": "volume",
+      "purine": "low"
+    },
+    {
+      "id": "broccoli",
+      "name": "Broccoli",
+      "group": "volume",
+      "purine": "low"
+    },
+    {
+      "id": "carrot",
+      "name": "Carrots",
+      "group": "volume",
+      "purine": "low"
+    },
+    {
+      "id": "cucumber",
+      "name": "Cucumber",
+      "group": "volume",
+      "purine": "low"
+    },
+    {
+      "id": "lettuce",
+      "name": "Lettuce / salad leaves",
+      "group": "volume",
+      "purine": "low"
+    },
+    {
+      "id": "zucchini",
+      "name": "Zucchini (noodles or sliced)",
+      "group": "volume",
+      "purine": "low"
+    },
+    {
+      "id": "pumpkin",
+      "name": "Pumpkin / squash",
+      "group": "volume",
+      "purine": "low"
+    },
+    {
+      "id": "mushrooms",
+      "name": "Mushrooms",
+      "group": "volume",
+      "purine": "moderate"
+    },
+    {
+      "id": "cabbage",
+      "name": "Cabbage / bok choy",
+      "group": "volume",
+      "purine": "low"
+    },
+    {
+      "id": "cauliflower",
+      "name": "Cauliflower",
+      "group": "volume",
+      "purine": "moderate"
+    },
+    {
+      "id": "tomato",
+      "name": "Tomatoes",
+      "group": "volume",
+      "purine": "low"
+    },
+    {
+      "id": "konjac",
+      "name": "Konjac noodles",
+      "group": "volume",
+      "purine": "low"
+    },
+    {
+      "id": "kimchi",
+      "name": "Kimchi",
+      "group": "volume",
+      "purine": "low"
+    },
+    {
+      "id": "orange",
+      "name": "Orange",
+      "group": "volume",
+      "purine": "low"
+    },
+    {
+      "id": "strawberries",
+      "name": "Strawberries",
+      "group": "volume",
+      "purine": "low"
+    },
+    {
+      "id": "watermelon",
+      "name": "Watermelon",
+      "group": "volume",
+      "purine": "low"
+    },
+    {
+      "id": "papaya",
+      "name": "Papaya",
+      "group": "volume",
+      "purine": "low"
+    },
+    {
+      "id": "olive_oil",
+      "name": "Olive oil · 1 tbsp",
+      "group": "fat",
+      "purine": "low"
+    },
+    {
+      "id": "avocado_half",
+      "name": "Avocado · half",
+      "group": "fat",
+      "purine": "low"
+    },
+    {
+      "id": "whole_eggs_2",
+      "name": "Whole eggs · 2",
+      "group": "fat",
+      "purine": "low",
+      "tag": "eggs"
+    },
+    {
+      "id": "nuts_15g",
+      "name": "Nuts or seeds · small handful (15 g)",
+      "group": "fat",
+      "purine": "low"
+    },
+    {
+      "id": "coconut_2tbsp",
+      "name": "Grated coconut · 2 tbsp",
+      "group": "fat",
+      "purine": "low"
+    },
+    {
+      "id": "peanut_butter_1tbsp",
+      "name": "Peanut butter · 1 tbsp",
+      "group": "fat",
+      "purine": "low"
+    },
+    {
+      "id": "cheese_30g",
+      "name": "Cheese · 30 g",
+      "group": "fat",
+      "purine": "low"
+    },
+    {
+      "id": "spices",
+      "name": "Herbs, spices, chilli",
+      "group": "free",
+      "purine": "low"
+    },
+    {
+      "id": "lemon_lime",
+      "name": "Lemon / lime",
+      "group": "free",
+      "purine": "low"
+    },
+    {
+      "id": "hot_sauce",
+      "name": "Hot sauce / sriracha",
+      "group": "free",
+      "purine": "low"
+    },
+    {
+      "id": "mustard",
+      "name": "Mustard",
+      "group": "free",
+      "purine": "low"
+    },
+    {
+      "id": "soy_sauce",
+      "name": "Soy sauce (salty: go easy)",
+      "group": "free",
+      "purine": "low"
+    },
+    {
+      "id": "veg_broth",
+      "name": "Vegetable broth (before the meal)",
+      "group": "free",
+      "purine": "low"
+    },
+    {
+      "id": "bone_broth",
+      "name": "Bone broth (before the meal)",
+      "group": "free",
+      "purine": "high"
+    },
+    {
+      "id": "sparkling_water",
+      "name": "Sparkling water",
+      "group": "free",
+      "purine": "low"
+    },
+    {
+      "id": "tea_coffee",
+      "name": "Tea / black coffee",
+      "group": "free",
+      "purine": "low"
+    },
+    {
+      "id": "tandoori_chicken",
+      "name": "Tandoori-style chicken (150 g)",
+      "group": "protein",
+      "purine": "low",
+      "tag": "chicken"
+    },
+    {
+      "id": "paneer",
+      "name": "Paneer (80 g)",
+      "group": "protein",
+      "purine": "low"
+    },
+    {
+      "id": "dal",
+      "name": "Dal / lentils",
+      "group": "protein",
+      "purine": "moderate"
+    },
+    {
+      "id": "chickpeas",
+      "name": "Chickpeas (chana)",
+      "group": "protein",
+      "purine": "moderate"
+    },
+    {
+      "id": "fish_curry",
+      "name": "Fish curry, light oil (mas riha)",
+      "group": "protein",
+      "purine": "high",
+      "tag": "fish"
+    },
+    {
+      "id": "sabzi",
+      "name": "Sabzi (mixed cooked vegetables)",
+      "group": "volume",
+      "purine": "low"
+    },
+    {
+      "id": "spinach",
+      "name": "Spinach / palak",
+      "group": "volume",
+      "purine": "moderate"
+    },
+    {
+      "id": "okra",
+      "name": "Okra / bhindi",
+      "group": "volume",
+      "purine": "low"
+    },
+    {
+      "id": "eggplant",
+      "name": "Eggplant / baingan",
+      "group": "volume",
+      "purine": "low"
+    },
+    {
+      "id": "onion",
+      "name": "Onion, chilli & lime salad",
+      "group": "volume",
+      "purine": "low"
+    },
+    {
+      "id": "oil_1tsp",
+      "name": "Cooking oil or ghee · 1 tsp",
+      "group": "fat",
+      "purine": "low"
+    },
+    {
+      "id": "basmati_150g",
+      "name": "Basmati rice · 150 g cooked",
+      "group": "carb",
+      "purine": "low"
+    },
+    {
+      "id": "brown_rice_150g",
+      "name": "Brown rice · 150 g cooked",
+      "group": "carb",
+      "purine": "low"
+    },
+    {
+      "id": "roti_1",
+      "name": "Roti / chapati · 1 small",
+      "group": "carb",
+      "purine": "low"
+    },
+    {
+      "id": "roshi_1",
+      "name": "Roshi · 1",
+      "group": "carb",
+      "purine": "low"
+    },
+    {
+      "id": "mint_chutney",
+      "name": "Mint chutney",
+      "group": "free",
+      "purine": "low"
+    }
   ],
   "tips": [
-    { "tag": "BOWL", "text": "Use one big bowl and fill it to the top: protein + volume food + one fat serving." },
-    { "tag": "FIRST", "text": "Start with broth or sparkling water. More stretch in the stomach = full sooner." },
-    { "tag": "SLOW", "text": "Small spoon, slow bites. Fullness arrives about 20 minutes in." },
-    { "tag": "REPEAT", "text": "Repeat 3–4 go-to dishes. Fewer choices, fewer cravings." },
-    { "tag": "POTATO", "text": "Boiled potatoes are among the most filling foods. Fried ones lose that." },
-    { "tag": "TREAT", "text": "One planned treat meal a week is part of the plan, not a failure." }
+    {
+      "tag": "BOWL",
+      "text": "Use one big bowl and fill it to the top: protein + volume food + one fat serving."
+    },
+    {
+      "tag": "FIRST",
+      "text": "Start with broth or sparkling water. More stretch in the stomach = full sooner."
+    },
+    {
+      "tag": "SLOW",
+      "text": "Small spoon, slow bites. Fullness arrives about 20 minutes in."
+    },
+    {
+      "tag": "REPEAT",
+      "text": "Repeat 3–4 go-to dishes. Fewer choices, fewer cravings."
+    },
+    {
+      "tag": "POTATO",
+      "text": "Boiled potatoes are among the most filling foods. Fried ones lose that."
+    },
+    {
+      "tag": "FLEX",
+      "text": "21 meals a week: about 19 on plan, 2 flexible for the family dinner, takeaway or dessert."
+    },
+    {
+      "tag": "2-2-2",
+      "text": "Plan two go-to breakfasts, lunches and dinners and repeat them. Variety comes from family meals and eating out."
+    },
+    {
+      "tag": "YEAR",
+      "text": "Be good for about 300 days of the year. Weddings, festivals and holidays are the other 65: enjoy them."
+    },
+    {
+      "tag": "PLATE",
+      "text": "Example: 150 g tandoori chicken + 150 g basmati + sabzi with 1 tsp oil ≈ 530 kcal, ~50 g protein."
+    }
+  ],
+  "starters": [
+    {
+      "name": "Tandoori chicken plate",
+      "foods": [
+        "tandoori_chicken",
+        "basmati_150g",
+        "sabzi",
+        "oil_1tsp",
+        "onion"
+      ]
+    },
+    {
+      "name": "Tandoori chicken, no rice",
+      "foods": [
+        "tandoori_chicken",
+        "sabzi",
+        "cucumber",
+        "oil_1tsp",
+        "mint_chutney"
+      ]
+    },
+    {
+      "name": "Dal + sabzi bowl",
+      "foods": [
+        "dal",
+        "sabzi",
+        "spinach",
+        "oil_1tsp",
+        "roti_1"
+      ]
+    },
+    {
+      "name": "Chicken, potato, broccoli",
+      "foods": [
+        "chicken_breast",
+        "potato",
+        "broccoli",
+        "carrot",
+        "olive_oil"
+      ]
+    },
+    {
+      "name": "Fish curry + roshi",
+      "foods": [
+        "fish_curry",
+        "roshi_1",
+        "cabbage",
+        "cucumber",
+        "oil_1tsp"
+      ]
+    },
+    {
+      "name": "Egg white veg omelette",
+      "foods": [
+        "egg_whites",
+        "mushrooms",
+        "tomato",
+        "spinach",
+        "oil_1tsp"
+      ]
+    }
   ]
 }

@@ -27,6 +27,8 @@ export interface KvState {
   feed: { id: string; text: string; at: number }[];
   blood?: Record<string, string>;
   dishes?: Dish[];
+  /** Reward Meal tokens (banked) and the last week checked for them. */
+  rewardMeals?: { tokens: number; checkedWeek?: string };
 }
 
 export const emptyKv = (): KvState => ({ jointFlagDays: [], supplements: [], baseTests: {}, dungeonBreaks: 0, raidHealed: 0, feed: [] });

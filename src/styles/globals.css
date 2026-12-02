@@ -346,7 +346,7 @@ select.inp { appearance: none; }
 .fchips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
 .fchip { font-size: 11.5px; padding: 2px 8px; border-radius: var(--r-pill); border: 1px solid currentColor; background: color-mix(in srgb, currentColor 10%, transparent); }
 .fchip b { font-family: var(--f-m); font-weight: 400; opacity: .85; }
-.fg-p { color: #ff8a96; } .fg-v { color: var(--ok); } .fg-f { color: var(--gold); } .fg-x { color: var(--cyan); } .fg-t { color: var(--violet); }
+.fg-p { color: #ff8a96; } .fg-v { color: var(--ok); } .fg-f { color: var(--gold); } .fg-x { color: var(--cyan); } .fg-t { color: var(--violet); } .fg-c { color: #fdba74; }
 .fgroup { border: 1px solid var(--border); border-radius: var(--r-sm); padding: 8px 10px 10px; margin: 10px 0 0; }
 .fgroup legend { font-family: var(--f-d); font-weight: 700; font-size: 14px; padding: 0 6px; display: flex; align-items: center; gap: 6px; }
 .fdot { width: 10px; height: 10px; border-radius: 50%; background: currentColor; box-shadow: 0 0 6px currentColor; }

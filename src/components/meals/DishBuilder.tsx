@@ -24,8 +24,8 @@ export function DishBuilder({ open, dish, onClose }: Props) {
   const toggle = (id: string, group: string) =>
     setPicked((p) => {
       if (p.includes(id)) return p.filter((x) => x !== id);
-      // One fat serving: picking another fat swaps it.
-      if (group === 'fat') return [...p.filter((x) => foodsIn('fat').every((f) => f.id !== x)), id];
+      // One fat (and at most one carb) serving: picking another swaps it.
+      if (group === 'fat' || group === 'carb') return [...p.filter((x) => foodsIn(group).every((f) => f.id !== x)), id];
       return [...p, id];
     });
   const submit = async () => {
@@ -35,7 +35,7 @@ export function DishBuilder({ open, dish, onClose }: Props) {
   return (
     <Sheet open={open} onClose={onClose} title={dish ? 'EDIT DISH' : 'BUILD A DISH'}>
       <TextField label="Dish name" value={name} placeholder="e.g. Chicken potato bowl" onChange={setName} />
-      <Toggle checked={treat} onChange={setTreat} label="Treat meal" detail="One planned treat a week. No food rules, no eating XP." />
+      <Toggle checked={treat} onChange={setTreat} label="Flexible meal (treat)" detail="Two a week are part of the plan: family dinner, takeaway, dessert. No food rules. Strong weeks earn an extra Reward Meal." />
       {!treat && FOODS.groups.map((g) => (
         <fieldset key={g.id} className="fgroup">
           <legend><span className={`fdot ${GROUP_TONE[g.id]}`} aria-hidden="true" />{g.name} <span className="c-muted">· {check.counts[g.id]}</span></legend>
