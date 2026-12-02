@@ -44,7 +44,7 @@ export function JournalSheet({ open, onClose }: { open: boolean; onClose: () => 
         <span className="fl">Meal tags (gout watch)</span>
         <div className="row">
           {MEAL_TAGS.map((t) => (
-            <button key={t} type="button" className="chip" style={{ minHeight: 36 }} aria-pressed={s.today.mealTags.includes(t)} onClick={() => void s.toggleMealTag(t)}>
+            <button key={t} type="button" className="chip" style={{ minHeight: 44 }} aria-pressed={s.today.mealTags.includes(t)} onClick={() => void s.toggleMealTag(t)}>
               {s.today.mealTags.includes(t) ? '✓ ' : ''}{t}
             </button>
           ))}
