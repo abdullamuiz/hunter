@@ -38,6 +38,8 @@ export async function startCloud() {
       return;
     }
     useCloud.setState({ user: { uid: u.uid, name: u.displayName ?? 'Hunter' }, status: 'idle' });
+    const mine = await target.get(hunterDoc(u.uid)).catch(() => null);
+    useCloud.setState({ guildIds: ((mine?.guildIds as string[] | undefined) ?? []).slice(0, 2) });
     setSyncEnabled(true);
     const local = await db.days.count();
     if (local <= 1) {
