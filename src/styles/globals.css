@@ -39,7 +39,8 @@ input, select, textarea { font: inherit; color: var(--text); font-size: 16px; }
 .lv-l { font-family: var(--f-m); font-size: 9px; color: var(--muted); letter-spacing: 2px; }
 .chips { display: flex; gap: 6px; justify-content: flex-end; margin-top: 4px; }
 .chip { font-family: var(--f-m); font-size: 10.5px; padding: 2px 7px; border-radius: var(--r-pill); background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .12); white-space: nowrap; }
-button.chip { min-height: 28px; min-width: 44px; }
+button.chip { min-height: 28px; min-width: 44px; position: relative; }
+button.chip::after { content: ""; position: absolute; inset: -8px -2px; } /* 44 px hit area without growing the header */
 .chip.g { color: var(--gold); } .chip.s { color: #ffa35c; }
 
 /* layout */
@@ -255,7 +256,7 @@ select.inp { appearance: none; }
 .post { padding: 10px 4px; } .post + .post { border-top: 1px solid rgba(61, 71, 115, .6); }
 .post .pt { font-size: 14px; } .post .pm { font-family: var(--f-m); font-size: 10.5px; color: var(--dim); }
 .reacts { display: flex; gap: 6px; margin-top: 6px; }
-.reacts button { border: 1px solid var(--border); border-radius: var(--r-pill); padding: 3px 9px; font-size: 12.5px; min-height: 36px; min-width: 44px; }
+.reacts button { border: 1px solid var(--border); border-radius: var(--r-pill); padding: 3px 9px; font-size: 12.5px; min-height: 44px; min-width: 48px; }
 .reacts button.on { border-color: var(--cyan); background: rgba(34, 211, 238, .14); }
 .duel { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; text-align: center; }
 .duel .vs { font-family: var(--f-d); color: var(--red); } .duel .sc { font-family: var(--f-d); font-size: 24px; }

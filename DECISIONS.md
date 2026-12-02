@@ -38,3 +38,7 @@ One line each: date · step · decision · reason.
 - 2026-12-02 · S10 · New-device pull happens only when the local device has (almost) no history; otherwise the local copy is queued and pushed. · Dexie is the device source of truth.
 - 2026-12-02 · S11 · Raid damage is each member's absolute weekly total computed from their own logs and written idempotently (`damage.{uid}`), instead of per-event increments. · Survives offline/retries without double counting.
 - 2026-12-02 · S11 · Demo guild (no cloud) uses the prototype's sample friends plus the user's real weekly numbers, labelled DEMO; nudges/reactions there are local only. · BUILD_STEPS S11.
+- 2026-12-02 · S12 · PWA uses `registerType: 'prompt'` with an in-app "Update now / Later" card. · Never reload mid-gate without asking.
+- 2026-12-02 · S12 · PWA icons rasterised from the emblem SVG with Playwright's Chromium (`scripts/make-icons.cjs`), output committed. · No image tooling dependency needed.
+- 2026-12-02 · S12 · Lighthouse 11 used (12+ dropped the PWA category); measured on the first-run screen of the production build. · Only version that still reports a PWA score.
+- 2026-12-02 · S12 · @playwright/test pinned to 1.63.0 to match the browser already installed in the build machine. · Avoids a second browser download.

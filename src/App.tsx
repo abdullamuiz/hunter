@@ -7,6 +7,7 @@ import { OverlayHost } from './components/Overlay';
 import { ToastHost } from './components/Toast';
 import { Emblem } from './components/Emblem';
 import { ReminderBanner } from './components/ReminderBanner';
+import { UpdatePrompt } from './components/UpdatePrompt';
 import { isCloudConfigured } from './cloud/config';
 import { QuestScreen } from './screens/Quest';
 import { GatesScreen } from './screens/Gates';
@@ -90,6 +91,7 @@ export function App() {
       <BottomNav active={NAV_TAB[route.screen] ?? route.screen} />
       <OverlayHost />
       <ToastHost />
+      <UpdatePrompt />
     </>
   );
 }
