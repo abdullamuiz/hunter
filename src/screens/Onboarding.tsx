@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useCloud } from '@/cloud/state';
 import { SystemWindow } from '@/components/SystemWindow';
 import { Button } from '@/components/Button';
 import { useHunter } from '@/store/useHunter';
@@ -11,12 +12,26 @@ const TITLES = [
 ];
 const SUBS = ['You have been chosen', 'Register your hunter', 'Your starting numbers', 'Private', 'Why and the Bad Ending', 'Collarbones vs hip bones', 'What do you have?', 'Find your starting steps', 'Photos (optional)', 'How it works'];
 
+const STEP_KEY = 'hp-onboarding-step';
+
 export function OnboardingScreen() {
   const profile = useHunter((s) => s.profile);
   const baseTests = useHunter((s) => s.kv.baseTests);
   const complete = useHunter((s) => s.completeOnboarding);
   const addPhoto = useHunter((s) => s.addPhoto);
-  const [step, setStep] = useState(0);
+  // The step survives a page reload (e.g. returning from Google sign-in), so onboarding never restarts.
+  const [step, setStepRaw] = useState(() => Number(sessionStorage.getItem(STEP_KEY) ?? 0) || 0);
+  const setStep = (n: number | ((s: number) => number)) =>
+    setStepRaw((cur) => {
+      const v = typeof n === 'function' ? n(cur) : n;
+      sessionStorage.setItem(STEP_KEY, String(v));
+      return v;
+    });
+  const signedIn = useCloud((c) => !!c.user);
+  // Signed in while on the registration step (popup or redirect) → move on.
+  useEffect(() => {
+    if (signedIn && step <= 1) setStep(2);
+  }, [signedIn, step]);
   const [photos, setPhotos] = useState(0);
   const [d, setD] = useState<OnboardingData>(() => ({
     hunterName: profile.hunterName, heightCm: profile.heightCm, startWeightKg: profile.startWeightKg, startWaistCm: profile.startWaistCm,
@@ -32,7 +47,7 @@ export function OnboardingScreen() {
   let body;
   switch (step) {
     case 0: body = <Alert />; break;
-    case 1: body = <Registration d={d} up={up} onGuest={next} onGoogle={() => void startGoogleSignIn().then(next)} />; break;
+    case 1: body = <Registration d={d} up={up} onGuest={next} onGoogle={() => void startGoogleSignIn().then((ok) => ok && setStep(2))} />; break;
     case 2: body = <ProfileStep d={d} up={up} />; break;
     case 3: body = <HealthStep d={d} up={up} />; break;
     case 4: body = <WhyStep d={d} up={up} />; break;
@@ -53,7 +68,7 @@ export function OnboardingScreen() {
             <div className="row" style={{ marginTop: 16 }}>
               {step > 0 && <Button style={{ flex: 1 }} onClick={() => setStep(step - 1)}>Back</Button>}
               {last ? (
-                <Button variant="gold" style={{ flex: 2 }} onClick={() => void complete({ ...d, hunterName: d.hunterName.trim() || 'Hunter' })}>Arise</Button>
+                <Button variant="gold" style={{ flex: 2 }} onClick={() => { sessionStorage.removeItem(STEP_KEY); void complete({ ...d, hunterName: d.hunterName.trim() || 'Hunter' }); }}>Arise</Button>
               ) : (
                 <Button variant="primary" style={{ flex: 2 }} disabled={!valid} onClick={next}>Continue</Button>
               )}
