@@ -7,3 +7,16 @@ One line each: date · step · decision · reason.
 - 2026-12-02 · S0 · `typecheck`/`build` use `tsc -p tsconfig.json --noEmit` (single tsconfig, no project references). · Simpler, same strictness.
 - 2026-12-02 · S0 · No router library; a tiny in-house path router handles `/join/:code` and `/dev/components`. · react-router isn't on the approved stack and only two routes are needed.
 - 2026-12-02 · S0 · `program.json` deload template has no slots; normalised to `[]` and filled from the current phase's template at runtime. · Doc says "same exercises, 2 sets".
+- 2026-12-02 · S1 · Streak increments at claim (or Rest Pass use); rollover only handles misses. · Immediate feedback; same totals.
+- 2026-12-02 · S1 · Unticking reverses XP but never de-levels. · Matches the prototype's `loseXP`; avoids taking back stat points.
+- 2026-12-02 · S1 · Monarch: a missed Daily Quest still uses a shield / breaks the streak, but never opens the Penalty Zone. · "Daily Quest becomes optional, streaks keep counting."
+- 2026-12-02 · S1 · ~4% of loot boxes add an Instance Dungeon Key as an extra drop (not in the weighted table). · system.json table sums to 100 without a key entry.
+- 2026-12-02 · S1 · A hot/swollen joint flag also swaps the Daily Quest legs item to glute bridges. · G4 locks squat/lunge for 3 days; health guardrails win.
+- 2026-12-02 · S2 · Risen shadows pay base XP +50% when ticked. · "+50% of their XP passively when ticked (autopilot reward)" is ambiguous; this reads as a bonus.
+- 2026-12-02 · S2 · Main-boss gold 100/200/300/400/500/800 (from the prototype); side bosses pay gold = XP ÷ 2. · bosses.json has no gold values.
+- 2026-12-02 · S2 · Main bosses are rescaled to each user's start→goal; side waist bosses shift by the user's start waist. · Every user is their own protagonist.
+- 2026-12-02 · S2 · G6 running weight = start − 21.5% of the journey (= 80 kg for Muiz). · Generalises "7-day avg ≤ 80 kg".
+- 2026-12-02 · S2 · Base-stat test = one benchmark exercise per tree; start at the benchmark step, one easier (< 50% of its unlock target) or one harder (≥ target). · Docs don't define the test; Phase 1 is "learn form, don't chase intensity".
+- 2026-12-02 · S2 · Rank waist thresholds use the journey formula (C 95.2, B 90.2, A 85, S 80 cm for Muiz) rather than the table's rounded 96/90. · MULTIPLAYER.md §3 makes the formula canonical.
+- 2026-12-02 · S2 · Job Change passes when at least 3 of the 5 base-stat tests improve on the last test. · No phase targets are defined in the docs.
+- 2026-12-02 · S2 · Protein range = 1.6–1.9 g/kg of goal weight rounded to 5 g (95–110 g at 58 kg). · Matches the guardrail's stated range.
