@@ -23,3 +23,5 @@ One line each: date · step · decision · reason.
 - 2026-12-02 · S3 · Added Dexie tables `kv` (misc state: joint-flag days, supplements, base tests, feed) and `syncQueue` in schema version 2. · Keeps DATA_MODEL v1 tables intact; cloud sync needs a queue.
 - 2026-12-02 · S3 · Fasting stage XP is idempotent via `fast.stagesAwarded` (fasts cross days), other XP via `day.xpAwarded` keys. · Matches the data model.
 - 2026-12-02 · S3 · Seeded profile assumes Muiz's health flags (gout, knee, nerve) on; onboarding lets him change them. · Seed is his; guardrails must be on from day 1.
+- 2026-12-02 · S4 · Prototype CSS ported into `globals.css` (class names kept) with Tailwind for layout utilities. · Fastest route to visual parity; Tailwind theme still reads the same CSS variables.
+- 2026-12-02 · S4 · Motion uses CSS keyframes (disabled under prefers-reduced-motion) instead of framer-motion. · Smaller bundle; same effects as the prototype.

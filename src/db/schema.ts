@@ -40,7 +40,7 @@ export class HunterDB extends Dexie {
 export let db = new HunterDB();
 
 /** Tests swap in a fresh database. */
-export function useDatabase(next: HunterDB) {
+export function setDatabase(next: HunterDB) {
   db = next;
 }
 

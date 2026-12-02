@@ -9,7 +9,7 @@ Each step's commit hash is recorded in the following step's commit (a commit can
 | S1 Engine core | ☑ | 65 | e8435c6 | time (04:00 / Sat week), xp, dailyQuest, loot (seeded), buffs, streak, penalty, shadows, rollover |
 | S2 Engine: vitals, ranks, progression | ☑ | 134 | (next) | hydration, fasting, ranks (journey %), bosses, program, gates, attributes, skillWeb, shop, guardrails G1–G9, nutrition, report |
 | S3 Persistence & stores | ☐ | | | |
-| S4 App shell & components | ☐ | | | |
+| S4 App shell & components | ☑ | 147 | (next) | Header, BottomNav (cream pill), SystemWindow/HudHeader/Tab (blue+red), PortalRing, QuestRow, Stepper, Button, Sheet, Segmented, Toggle, ProgressBar/HpBar, Overlay host (7 kinds + evolve), toasts, path router, 60 s clock + visibility rollover; /dev/components checked at 375 px |
 | S5 Onboarding + Quest tab | ☐ | | | |
 | S6 Vitals tab | ☐ | | | |
 | S7 Gates & session | ☐ | | | |
