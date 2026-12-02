@@ -3,7 +3,7 @@
 Visual reference: `prototype/index.html`. Two layers:
 1. **App chrome = the "Hi" (Drops chat) palette**: slate navy surfaces, soft teal accents, cream active pills. Calm, friendly, everyday.
 2. **System windows = holographic HUD**: every quest/gate/penalty/info panel is a glowing "System window" floating over the slate, as if the System is speaking.
-**Everything is rounded.** No sharp corners or clip-path angles (HUD notches are drawn inside rounded frames).
+**Rounded app chrome, angular System windows.** Cards, buttons and chips stay rounded. System windows (quests, gates, penalty, alerts) use a chamfered frame with glowing light rails (owner request, 2026-12-02); overlays and sheets keep a plain frame because they scroll.
 
 ## 1. Colour tokens (`src/styles/tokens.css`), single committed dark look
 ```css
@@ -43,13 +43,14 @@ body { background: radial-gradient(1000px 520px at 50% -10%, #313a63 0%, var(--b
 Body ≥ 15px. Numbers `tabular-nums`.
 
 ## 3. The System window (core component)
-- Background: vertical gradient `--hud-top → --hud-bot`; border 1.5px `--hud-border`; radius 18px.
-- Glow: `box-shadow: 0 0 22px rgba(0,163,255,.32), inset 0 0 14px rgba(56,189,248,.26)`.
-- Inner frame: `::after` inset 6px, 1px rgba(103,232,249,.22), radius 13px, with **4 corner dots** (`--hud-acc`, 4px).
-- Top notch: `::before` centred bar (left/right 32%), 3px tall, `--hud-acc` with glow.
-- **HUD header box**: centred, max 300px, 1.5px cyan border, radius 10px, radial inner glow; "!" in a 24px ice circle + Play title with cyan text-glow.
-- `[Bracketed subtitle]` in Manrope 700 ice, then a divider (`--hud-div`).
-- **Task rows**: 18px rounded checkbox, name left, `[x/y]` mono right, thin sky progress line; the first unfinished row is highlighted (sky border + royal-blue tint); done rows turn sky with a filled check.
+- Frame: chamfered corners (14px cut). `::before` draws the 1.5px edge (`--w-edge`, cyan; red variant `#ff6b6b`); `::after` draws the fill (`--w-top → --w-bot`, near-black navy) plus three light rails: a left rail, a right rail and a centred top notch (`--w-rail`).
+- Glow: `filter: drop-shadow(0 0 7px var(--w-glow)) drop-shadow(0 0 22px …)`. Overlays and sheets use a plain 1.5px border instead (they scroll).
+- **HUD header**: a 44px box holding the "!" circle, then a title box; Play 700, 16px, letter-spacing 3px, ice text with a cyan glow.
+- `[Bracketed System message]` in Manrope ice, e.g. `[Daily Quest: Preparation to Become Powerful has arrived.]`, then a divider.
+- **GOAL** heading (Play 700, double underline, sky glow) above quest counters.
+- **WARNING line** in the footer: "WARNING" in glowing sky, "penalty" in glowing red, plus the plain Penalty Zone explanation.
+- **Glow text keeps its meaning colour**: counters sky, done green (`--ok`) with a tick, penalty red, gold for gold, each attribute its own colour. Never colour alone.
+- **Task rows**: 18px rounded checkbox, name left, `[x/y]` mono right, thin sky progress line; the first unfinished row is highlighted (sky border + royal-blue tint); done rows turn green (`--ok`) with a filled check.
 - **Footer line**: centred 12px sky text ("Caution: incomplete daily goals trigger the Penalty Zone.").
 - **Red variant** (Penalty Quest, Red Gates): gradient `rgba(58,12,14) → #2a0808`, border `#ef4444`, red glow, red dots/notch, footer `#f87171` ("Warning: rewards stay locked until you return.").
 - Secondary windows use the same frame with a small Play tab label instead of the header box.

@@ -17,7 +17,7 @@
   /* Penalty / Red System */
   --pen-border: #ef4444; --pen-bg: #2a0808; --pen-text: #f87171;
   /* Semantic */
-  --gold: #f7c948; --violet: #a084ff; --teal: #5fd4c4; --red: #ef4444; --cyan: #22d3ee;
+  --gold: #f7c948; --violet: #a084ff; --teal: #5fd4c4; --red: #ef4444; --cyan: #22d3ee; --ok: #4ade80;
   --text: #f0f9ff; --muted: #a9b4d6; --dim: #7480ab;
   /* Radius */
   --r-xs: 8px; --r-sm: 12px; --r-md: 16px; --r-hud: 18px; --r-lg: 22px; --r-pill: 999px;
