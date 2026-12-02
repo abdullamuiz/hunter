@@ -58,3 +58,14 @@ describe('in-app reminders', () => {
     expect(reminderDue(12 * 60, 11 * 60, s, 0, 12)).toBe(false);
   });
 });
+
+describe('buildQuestIcs', () => {
+  it('one daily event with an alarm per alert', async () => {
+    const { buildQuestIcs } = await import('./ics');
+    const { QUEST_ALERTS } = await import('./questAlerts');
+    const ics = buildQuestIcs({ startDate: '2026-12-02', nowMs: 0, alerts: QUEST_ALERTS });
+    expect(ics.match(/BEGIN:VEVENT/g)).toHaveLength(QUEST_ALERTS.length);
+    expect(ics).toContain('DTSTART;TZID=Indian/Maldives:20261202T224500');
+    expect(ics).toContain('RRULE:FREQ=DAILY');
+  });
+});

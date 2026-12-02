@@ -1,6 +1,7 @@
 // A "work" object collects the changes of one action: engine results are applied here, then committed in one go.
 import { describeDrop, type LootDrop } from '@/engine/loot';
 import { addShield } from '@/engine/streak';
+import { sealGold } from '@/engine/marks';
 import { applyXp, removeXp } from '@/engine/xp';
 import type { DayLog, GameState, Habit, InventoryItem, SkillProgress } from '@/engine/types';
 import { SHOP } from '@/data';
@@ -44,9 +45,15 @@ export function reverse(w: Work, key: string): void {
   delete w.today.xpAwarded[key];
 }
 
+/** Credit gold, or seal it in the vault while a Penalty Mark is pending (released when all marks clear). */
+export function creditGold(w: Work, g: number): void {
+  if (g > 0 && (w.game.marks?.count ?? 0) > 0) w.game = { ...w.game, marks: sealGold(w.game.marks!, g, w.today.date) };
+  else w.game.gold += g;
+}
+
 export function addGold(w: Work, amount: number, mult = 1): number {
   const g = Math.round(amount * mult);
-  w.game.gold += g;
+  creditGold(w, g);
   return g;
 }
 
@@ -58,11 +65,11 @@ export function addInventory(w: Work, itemId: string, nowIso: string): void {
 /** Apply loot drops; returns readable lines. */
 export function applyLoot(w: Work, drops: LootDrop[], nowIso: string): string[] {
   for (const d of drops) {
-    if (d.type === 'gold') w.game.gold += d.amount;
+    if (d.type === 'gold') creditGold(w, d.amount);
     else if (d.type === 'shield') {
       const before = w.game.shields;
       w.game.shields = addShield(w.game.shields);
-      if (w.game.shields === before) w.game.gold += 30;
+      if (w.game.shields === before) creditGold(w, 30);
     } else addInventory(w, d.id, nowIso);
   }
   return drops.map(describeDrop);

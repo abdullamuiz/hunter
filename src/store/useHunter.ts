@@ -16,6 +16,7 @@ import { avgs, journey, kneePainNow, rankInputs, type Snapshot } from './selecto
 import { addGold, award, begin, type Work } from './work';
 import { emptyKv, type DataState, type KvState, type Toast } from './types';
 import { questActions, type QuestActions } from './actions/quest';
+import { markActions, type MarkActions } from './actions/marks';
 import { vitalsActions, type VitalsActions } from './actions/vitals';
 import { mealActions, type MealActions } from './actions/meals';
 import { bodyActions, type BodyActions } from './actions/body';
@@ -35,7 +36,7 @@ export interface CoreActions {
   toast: (text: string, tone?: Toast['tone']) => void;
 }
 
-export type HunterState = DataState & CoreActions & QuestActions & VitalsActions & BodyActions & ShopActions & ProfileActions & GateActions & MealActions;
+export type HunterState = DataState & CoreActions & QuestActions & VitalsActions & BodyActions & ShopActions & ProfileActions & GateActions & MealActions & MarkActions;
 
 let toastId = 1;
 const KV_KEY = 'state';
@@ -184,6 +185,12 @@ export const useHunter = create<HunterState>()((set, get) => {
           w.overlays.push({ kind: 'arise', habit: habitName(e.habitId) });
           kv.feed = [{ id: `f${t}${e.habitId}`, text: `Shadow risen: ${habitName(e.habitId)}`, at: t }, ...kv.feed].slice(0, 30);
         }
+        if (e.type === 'mark') w.overlays.push({ kind: 'message', title: 'PENALTY MARK', body: `The Penalty Zone was not survived. Mark ${'I'.repeat(Math.min(3, e.count))} is now pending: XP is halved and new gold is sealed until every mark is cleared. Clear a mark with a 15-min Penalty Quest, 3 claimed Daily Quests in a row, or extra effort (150 % on every Daily Quest item).` });
+        if (e.type === 'redeemed') {
+          if (e.count === 0) w.overlays.push({ kind: 'message', title: 'SEAL BROKEN', body: `Three Daily Quests in a row. Every Penalty Mark is cleared.${e.released ? ` +${e.released} sealed gold released.` : ''} XP is back to normal.` });
+          else w.toasts.push({ text: `Redemption: one Penalty Mark cleared. ${e.count} left.`, tone: 'teal' });
+        }
+        if (e.type === 'sealExpired') w.toasts.push({ text: `${e.lost} sealed gold crumbled (older than 7 days).`, tone: 'red' });
         if (e.type === 'faded') w.toasts.push({ text: `${habitName(e.habitId)} has faded. Build it back, one day at a time.`, tone: 'violet' });
       }
       const clearDays = s.sessions.filter((x) => x.rewarded).map((x) => x.date);
@@ -218,6 +225,7 @@ export const useHunter = create<HunterState>()((set, get) => {
     ...placeholder(),
     ...core,
     ...questActions(get2, set2),
+    ...markActions(get2, set2),
     ...vitalsActions(get2, set2),
     ...mealActions(get2, set2),
     ...bodyActions(get2, set2),

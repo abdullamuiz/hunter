@@ -72,7 +72,7 @@ export function todayCupTarget(s: Pick<Snapshot, 'settings' | 'today' | 'game' |
 
 export function buffCtx(s: Pick<Snapshot, 'game' | 'today' | 'activeFast' | 'now'>): BuffContext {
   return {
-    hydrated: s.today.hydratedBuff, streak: s.game.streak, rank: s.game.rank, penaltyActive: s.today.penalty.active,
+    hydrated: s.today.hydratedBuff, streak: s.game.streak, rank: s.game.rank, penaltyActive: s.today.penalty.active, marks: s.game.marks?.count ?? 0,
     fastHours: s.activeFast && !s.activeFast.endedAt ? fastHours(s.activeFast, s.now) : 0,
   };
 }

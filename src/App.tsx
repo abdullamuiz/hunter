@@ -7,6 +7,7 @@ import { OverlayHost } from './components/Overlay';
 import { ToastHost } from './components/Toast';
 import { Emblem } from './components/Emblem';
 import { ReminderBanner } from './components/ReminderBanner';
+import { QuestAlerts, useZoneTheme } from './components/QuestAlerts';
 import { UpdatePrompt } from './components/UpdatePrompt';
 import { isCloudConfigured } from './cloud/config';
 import { QuestScreen } from './screens/Quest';
@@ -62,6 +63,7 @@ function ScreenFor({ screen, joinCode }: { screen: Screen; joinCode?: string }) 
 
 export function App() {
   useGameClock();
+  useZoneTheme();
   const ready = useHunter((s) => s.ready);
   const onboarded = useHunter((s) => s.profile.onboardingDone);
   const route = useRoute();
@@ -89,6 +91,7 @@ export function App() {
       <Header />
       <main id="main" className="app-main">
         <div className="wrap">
+          <QuestAlerts />
           <ReminderBanner />
           <ScreenFor screen={route.screen} joinCode={route.joinCode} />
         </div>
