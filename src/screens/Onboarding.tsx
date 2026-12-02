@@ -56,7 +56,7 @@ export function OnboardingScreen() {
             <div className="row" style={{ marginTop: 16 }}>
               {step > 0 && <Button style={{ flex: 1 }} onClick={() => setStep(step - 1)}>Back</Button>}
               {last ? (
-                <Button variant="gold" style={{ flex: 2 }} onClick={() => void complete({ ...d, hunterName: d.hunterName.trim() || 'Hunter' })}>Arise</Button>
+                <Button variant="gold" style={{ flex: 2 }} onClick={() => void complete({ ...d, hunterName: d.hunterName.trim() || 'Hunter' })}>Enter the System</Button>
               ) : (
                 <Button variant="primary" style={{ flex: 2 }} disabled={!valid} onClick={next}>Continue</Button>
               )}

@@ -24,7 +24,7 @@ test('full hunter loop', async ({ page }) => {
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
   await shot(page, '02-how-it-works');
-  await page.getByRole('button', { name: 'Arise' }).click();
+  await page.getByRole('button', { name: 'Enter the System' }).click();
 
   // Quest tab: fill the E-Rank Daily Quest and claim.
   await expect(page.getByText('QUEST INFO', { exact: true })).toBeVisible();
