@@ -6,6 +6,7 @@ import { BottomNav } from './components/BottomNav';
 import { OverlayHost } from './components/Overlay';
 import { ToastHost } from './components/Toast';
 import { Emblem } from './components/Emblem';
+import { ReminderBanner } from './components/ReminderBanner';
 import { QuestScreen } from './screens/Quest';
 import { GatesScreen } from './screens/Gates';
 import { VitalsScreen } from './screens/Vitals';
@@ -78,6 +79,7 @@ export function App() {
       <Header />
       <main id="main" className="app-main">
         <div className="wrap">
+          <ReminderBanner />
           <ScreenFor screen={route.screen} joinCode={route.joinCode} />
         </div>
       </main>
