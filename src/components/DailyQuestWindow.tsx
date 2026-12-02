@@ -1,0 +1,51 @@
+import { useHunter } from '@/store/useHunter';
+import { useNow } from '@/lib/hooks';
+import { claimState, dqSetRank, overallPct, stepsFor } from '@/engine/dailyQuest';
+import { formatHms, msToReset } from '@/engine/time';
+import { RANKS } from '@/data';
+import { dqItems } from '@/store/selectors';
+import { SystemWindow } from './SystemWindow';
+import { PortalRing } from './PortalRing';
+import { QuestRow } from './QuestRow';
+import { Button } from './Button';
+
+const CLAIM_LABEL = {
+  incomplete: 'Complete all to claim', claimable: 'Claim rewards', claimed: 'Claimed ✓ — see you after 04:00',
+  locked: 'Locked — survive the Penalty Zone', excused: 'Rest Day Pass used',
+} as const;
+
+export function DailyQuestWindow() {
+  const s = useHunter();
+  const t = useNow(1000);
+  const items = dqItems(s.snapshot());
+  const p = s.today.dailyQuest;
+  const pct = overallPct(p, items);
+  const st = claimState(p, items, s.today.penalty.active);
+  const firstOpen = items.find((i) => p[i.key] < i.target)?.key;
+  const fromC = RANKS.indexOf(s.game.rank) >= RANKS.indexOf('C');
+  const optional = s.game.rank === 'M';
+  return (
+    <SystemWindow header="QUEST INFO" subtitle="Preparation to Become Powerful" footer={optional ? 'The System is no longer needed. The quest is optional; your streak still counts.' : 'Caution: incomplete daily goals trigger the Penalty Zone.'}>
+      <div className="portal">
+        <PortalRing pct={pct} big={`${Math.round(pct * 100)}%`} small={`RESET ${formatHms(msToReset(t))}`} label="Daily Quest progress" />
+        <div className="dq-head">
+          <div className="dq-name">Daily Quest</div>
+          <div className="dq-meta">{dqSetRank(s.game.rank)}-Rank set · counts all day</div>
+          <div className="dq-meta">Reward: Recovery · +3 stat pts · Loot box</div>
+        </div>
+      </div>
+      {items.map((it) => (
+        <QuestRow key={it.key} label={it.label} value={p[it.key]} target={it.target} unit={it.unit} steps={stepsFor(it.unit)} selected={it.key === firstOpen}
+          altNote={it.substituted ? `${it.reason} — same target` : undefined} onAdd={(n) => void s.addCounter(it.key, n)} />
+      ))}
+      <Button variant="gold" full style={{ marginTop: 12 }} disabled={st !== 'claimable'} onClick={() => void s.claimDailyQuest()}>{CLAIM_LABEL[st]}</Button>
+      <div className="hidden-q">
+        {s.game.hiddenQuestDiscovered ? (
+          <span>◈ Hidden quest: push every counter to 200% (once a week{s.today.hiddenQuestDone ? ' — cleared this week' : ''})</span>
+        ) : (
+          <span>🔒 ??? Hidden quest — {fromC ? 'the System is watching' : 'unlocks at C-Rank'}</span>
+        )}
+      </div>
+    </SystemWindow>
+  );
+}

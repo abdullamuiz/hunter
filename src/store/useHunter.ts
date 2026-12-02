@@ -127,6 +127,7 @@ export const useHunter = create<HunterState>()((set, get) => {
       if (!(await repo.getProfile())) await seed();
       set({ ...(await loadAll()), ready: true });
       await get().runRollover();
+      await get().checkFast();
     },
 
     reload: async () => {
