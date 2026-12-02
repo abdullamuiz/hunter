@@ -18,7 +18,7 @@ export function HudHeader({ title, red = false }: { title: string; red?: boolean
 interface Props {
   children: ReactNode;
   red?: boolean;
-  /** Small Michroma tab label (secondary windows). */
+  /** Small Play tab label (secondary windows). */
   tab?: string;
   tabTone?: Tone;
   /** Big HUD header box (primary System windows). */

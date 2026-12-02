@@ -1,6 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import '@fontsource/michroma';
+import '@fontsource/play/400.css';
+import '@fontsource/play/700.css';
 import '@fontsource-variable/manrope';
 import '@fontsource/share-tech-mono';
 import './styles/tokens.css';

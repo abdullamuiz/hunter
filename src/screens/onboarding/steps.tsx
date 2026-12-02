@@ -1,4 +1,4 @@
-import { Camera, Dumbbell, Droplet, ShieldCheck, Target, TrendingUp } from 'lucide-react';
+import { Camera, Dumbbell, WaterDrop, ShieldCheck, Target, TrendingUp } from '@/components/icons';
 import { Emblem } from '@/components/Emblem';
 import { Segmented } from '@/components/Segmented';
 import { Toggle } from '@/components/Toggle';
@@ -126,7 +126,7 @@ export function HowStep() {
   const rows = [
     { Icon: ShieldCheck, t: 'Daily Quest', d: 'Four counters every day. Claim before 04:00 or enter the Penalty Zone.' },
     { Icon: Target, t: 'Gates', d: 'Every workout is a gate across the atolls.' },
-    { Icon: Droplet, t: 'Vitals', d: 'Water and safe fasting (Stealth Mode) earn XP.' },
+    { Icon: WaterDrop, t: 'Vitals', d: 'Water and safe fasting (Stealth Mode) earn XP.' },
     { Icon: TrendingUp, t: 'Rank up for real', d: 'Rank only moves with real results — weight, waist, strength, streak.' },
     { Icon: Dumbbell, t: 'Shop', d: 'Gold buys real rewards. Strength is never for sale.' },
   ];

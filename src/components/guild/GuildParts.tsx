@@ -1,4 +1,4 @@
-import { Share2 } from 'lucide-react';
+import { Share } from '@/components/icons';
 import { SystemWindow, SysLines } from '../SystemWindow';
 import { HpBar, ProgressBar } from '../ProgressBar';
 import { Segmented } from '../Segmented';
@@ -17,7 +17,7 @@ export function GuildHeader({ name, members, gm, code, demo, onShare }: { name: 
       </div>
       <div className="row" style={{ marginTop: 12 }}>
         <div className="code" aria-label={`Invite code ${code}`}>{code}</div>
-        <Button onClick={onShare} aria-label="Share invite"><Share2 size={16} style={{ verticalAlign: -3 }} /> Invite</Button>
+        <Button onClick={onShare} aria-label="Share invite"><Share size={16} style={{ verticalAlign: -3 }} /> Invite</Button>
       </div>
     </SystemWindow>
   );

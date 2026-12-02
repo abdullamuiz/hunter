@@ -37,7 +37,7 @@ body { background: radial-gradient(1000px 520px at 50% -10%, #313a63 0%, var(--b
 ## 2. Typography (self-hosted, all SIL OFL)
 | Role | Font | Use |
 |---|---|---|
-| System / display | **Michroma** | HUD headers (QUEST INFO, PENALTY QUEST, GATE · E-RANK), rank letters, level number, big stats, section labels (9–14px, letter-spacing 1.5–2.4px — it is wide, keep it small) |
+| System / display | **Play** (400/700, Google Fonts) | HUD headers (QUEST INFO, PENALTY QUEST, GATE · E-RANK), rank letters, level number, big stats, section labels, **big headings (h2) and item names** in quest/gate/shop/counter lists. Labels 10–14px with letter-spacing 1.5–2.4px; headings 16–20px bold |
 | Body / UI | **Manrope** 500–800 | quest names, buttons, descriptions, headings h2 (800) |
 | Data | **Share Tech Mono** | counters `[30/40]`, timers, XP labels, System message lines |
 Body ≥ 15px. Numbers `tabular-nums`.
@@ -47,12 +47,12 @@ Body ≥ 15px. Numbers `tabular-nums`.
 - Glow: `box-shadow: 0 0 22px rgba(0,163,255,.32), inset 0 0 14px rgba(56,189,248,.26)`.
 - Inner frame: `::after` inset 6px, 1px rgba(103,232,249,.22), radius 13px, with **4 corner dots** (`--hud-acc`, 4px).
 - Top notch: `::before` centred bar (left/right 32%), 3px tall, `--hud-acc` with glow.
-- **HUD header box**: centred, max 300px, 1.5px cyan border, radius 10px, radial inner glow; "!" in a 24px ice circle + Michroma title with cyan text-glow.
+- **HUD header box**: centred, max 300px, 1.5px cyan border, radius 10px, radial inner glow; "!" in a 24px ice circle + Play title with cyan text-glow.
 - `[Bracketed subtitle]` in Manrope 700 ice, then a divider (`--hud-div`).
 - **Task rows**: 18px rounded checkbox, name left, `[x/y]` mono right, thin sky progress line; the first unfinished row is highlighted (sky border + royal-blue tint); done rows turn sky with a filled check.
 - **Footer line**: centred 12px sky text ("Caution: incomplete daily goals trigger the Penalty Zone.").
 - **Red variant** (Penalty Quest, Red Gates): gradient `rgba(58,12,14) → #2a0808`, border `#ef4444`, red glow, red dots/notch, footer `#f87171` ("Warning: rewards stay locked until you return.").
-- Secondary windows use the same frame with a small Michroma tab label instead of the header box.
+- Secondary windows use the same frame with a small Play tab label instead of the header box.
 
 ## 3b. Other signature elements
 - **Emblem**: crescent moon + gold wave SVG (header 46px rounded square with rank badge; license 96px conic ring).
@@ -69,7 +69,7 @@ Body ≥ 15px. Numbers `tabular-nums`.
 ## 5. Motion
 - Tick: 150ms scale 0.96 → 1 + check draw.
 - XP gain: floating "+20 XP" gold text rising 24px, fade 600ms.
-- Level up: full-screen overlay, rounded panel scale-in, cyan glow pulse, "LEVEL UP" Michroma 28px.
+- Level up: full-screen overlay, rounded panel scale-in, cyan glow pulse, "LEVEL UP" Play 28px.
 - Boss defeated: HP bar drains, panel shake 200ms, gold loot card slides up.
 - All motion disabled/reduced under `prefers-reduced-motion`.
 

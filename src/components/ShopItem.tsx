@@ -1,9 +1,9 @@
-import { Bed, Gem, Moon, Shield, Sparkles, Star, Tag, Gift } from 'lucide-react';
+import { Bed, Diamond, Moon, Shield, Sparkles, Star, Tag, Gift, type IconComponent } from '@/components/icons';
 import { RARITY_LABEL } from '@/engine/shop';
 import type { Rarity } from '@/data';
 import { Button } from './Button';
 
-const ICONS: Record<string, typeof Bed> = { bed: Bed, shield: Shield, tag: Tag, moon: Moon, gem: Gem, sparkles: Sparkles };
+const ICONS: Record<string, IconComponent> = { bed: Bed, shield: Shield, tag: Tag, moon: Moon, gem: Diamond, sparkles: Sparkles };
 
 export function ShopItem({ name, desc, price, rarity, icon, canBuy, reason, onBuy, onRemove }: {
   name: string; desc?: string; price: number; rarity: Rarity; icon?: string; canBuy: boolean; reason?: string; onBuy: () => void; onRemove?: () => void;

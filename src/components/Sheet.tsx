@@ -1,5 +1,5 @@
 import { useEffect, type ReactNode } from 'react';
-import { X } from 'lucide-react';
+import { Close } from '@/components/icons';
 
 /** Bottom sheet (System window) with Escape/overlay close. */
 export function Sheet({ open, onClose, title, children, red }: { open: boolean; onClose: () => void; title: string; children: ReactNode; red?: boolean }) {
@@ -15,7 +15,7 @@ export function Sheet({ open, onClose, title, children, red }: { open: boolean; 
       <div className={`win sheet ${red ? 'red' : ''}`} role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, marginBottom: 8 }}>
           <span className="tab" style={{ margin: 0 }}>◆ {title}</span>
-          <button type="button" className="stp" aria-label="Close" onClick={onClose}><X size={18} /></button>
+          <button type="button" className="stp" aria-label="Close" onClick={onClose}><Close size={18} /></button>
         </div>
         {children}
       </div>

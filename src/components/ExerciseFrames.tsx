@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { PersonStanding } from 'lucide-react';
+import { Person } from '@/components/icons';
 import { EXERCISES } from '@/data';
 import { usePrefersReducedMotion } from '@/lib/hooks';
 
@@ -18,7 +18,7 @@ export function ExerciseFrames({ stepId, name, size = 220 }: { stepId: string; n
   if (!slug)
     return (
       <div className="frames" style={{ maxWidth: size }} role="img" aria-label={`${name}: no pose frames — follow the written cues`}>
-        <PersonStanding size={64} color="#3d4773" />
+        <Person size={64} color="#3d4773" />
       </div>
     );
   const frame = reduced ? 2 : f;
