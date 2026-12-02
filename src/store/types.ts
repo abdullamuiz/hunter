@@ -1,0 +1,51 @@
+import type { Rank } from '@/data';
+import type {
+  BodyEntry, CustomReward, DayLog, Fast, GameState, Habit, InventoryItem, JournalEntry, Profile, SessionLog, Settings, SkillProgress,
+} from '@/engine/types';
+
+export type Overlay =
+  | { kind: 'levelUp'; level: number }
+  | { kind: 'questComplete'; lines: string[]; loot: string[]; hidden?: boolean }
+  | { kind: 'bossDefeated'; name: string; xp: number; gold: number }
+  | { kind: 'reassessment'; rank: Rank }
+  | { kind: 'arise'; habit: string }
+  | { kind: 'penaltyCleared'; loot: string[] }
+  | { kind: 'gateCleared'; name: string; xp: number; gold: number; red?: boolean }
+  | { kind: 'evolve'; treeId: string; from: string; to: string }
+  | { kind: 'message'; title: string; body: string };
+
+export interface Toast { id: number; text: string; tone?: 'gold' | 'teal' | 'red' | 'cyan' | 'violet' }
+
+export interface KvState {
+  jointFlagDays: string[];
+  supplements: string[];
+  lastFoodAt?: number;
+  baseTests: Record<string, number>;
+  dungeonBreaks: number;
+  raidHealed: number;
+  feed: { id: string; text: string; at: number }[];
+}
+
+export const emptyKv = (): KvState => ({ jointFlagDays: [], supplements: [], baseTests: {}, dungeonBreaks: 0, raidHealed: 0, feed: [] });
+
+export interface DataState {
+  ready: boolean;
+  now: number;
+  profile: Profile;
+  settings: Settings;
+  game: GameState;
+  today: DayLog;
+  recentDays: DayLog[];
+  habits: Habit[];
+  skills: SkillProgress[];
+  fasts: Fast[]; // newest first
+  activeFast?: Fast;
+  body: BodyEntry[];
+  journals: JournalEntry[];
+  sessions: SessionLog[];
+  inventory: InventoryItem[];
+  rewards: CustomReward[];
+  kv: KvState;
+  overlays: Overlay[];
+  toasts: Toast[];
+}

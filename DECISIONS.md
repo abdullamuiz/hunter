@@ -20,3 +20,6 @@ One line each: date · step · decision · reason.
 - 2026-12-02 · S2 · Rank waist thresholds use the journey formula (C 95.2, B 90.2, A 85, S 80 cm for Muiz) rather than the table's rounded 96/90. · MULTIPLAYER.md §3 makes the formula canonical.
 - 2026-12-02 · S2 · Job Change passes when at least 3 of the 5 base-stat tests improve on the last test. · No phase targets are defined in the docs.
 - 2026-12-02 · S2 · Protein range = 1.6–1.9 g/kg of goal weight rounded to 5 g (95–110 g at 58 kg). · Matches the guardrail's stated range.
+- 2026-12-02 · S3 · Added Dexie tables `kv` (misc state: joint-flag days, supplements, base tests, feed) and `syncQueue` in schema version 2. · Keeps DATA_MODEL v1 tables intact; cloud sync needs a queue.
+- 2026-12-02 · S3 · Fasting stage XP is idempotent via `fast.stagesAwarded` (fasts cross days), other XP via `day.xpAwarded` keys. · Matches the data model.
+- 2026-12-02 · S3 · Seeded profile assumes Muiz's health flags (gout, knee, nerve) on; onboarding lets him change them. · Seed is his; guardrails must be on from day 1.
