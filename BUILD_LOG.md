@@ -1,12 +1,13 @@
 # Build Log
 
 Claude Code updates this file as it works. A new session resumes from the first unticked step.
+Each step's commit hash is recorded in the following step's commit (a commit can't contain its own hash).
 
 | Step | Status | Tests | Commit | Notes |
 |---|---|---|---|---|
-| S0 Repo & scaffold | ☐ | | | |
-| S1 Engine core | ☐ | | | |
-| S2 Engine: vitals, ranks, progression | ☐ | | | |
+| S0 Repo & scaffold | ☑ | 11 | 74f11af | Vite 8 + React 18 + TS 5.9 strict, Tailwind 3 on CSS vars, fonts, typed data + sanity test |
+| S1 Engine core | ☑ | 65 | e8435c6 | time (04:00 / Sat week), xp, dailyQuest, loot (seeded), buffs, streak, penalty, shadows, rollover |
+| S2 Engine: vitals, ranks, progression | ☑ | 134 | (next) | hydration, fasting, ranks (journey %), bosses, program, gates, attributes, skillWeb, shop, guardrails G1–G9, nutrition, report |
 | S3 Persistence & stores | ☐ | | | |
 | S4 App shell & components | ☐ | | | |
 | S5 Onboarding + Quest tab | ☐ | | | |
@@ -17,3 +18,5 @@ Claude Code updates this file as it works. A new session resumes from the first 
 | S10 Firebase layer (flagged) | ☐ | | | |
 | S11 Guilds | ☐ | | | |
 | S12 PWA, polish, verification | ☐ | | | |
+
+Quality gate per step: `npm run typecheck` · `npm run lint` · `npm test` · `npm run build`.
