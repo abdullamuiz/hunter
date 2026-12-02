@@ -7,8 +7,9 @@ import questsJson from './quests.json';
 import bossesJson from './bosses.json';
 import shopJson from './shop.json';
 import profileSeedJson from './profile.seed.json';
+import foodsJson from './foods.json';
 import type {
-  BossesData, DailyQuestData, ExercisesData, GatesData, ProfileSeed, ProgramData, QuestsData, ShopData, SystemData,
+  BossesData, DailyQuestData, FoodsData, ExercisesData, GatesData, ProfileSeed, ProgramData, QuestsData, ShopData, SystemData,
   ExerciseStep, SkillTree, DayTemplate,
 } from './types';
 
@@ -28,6 +29,7 @@ export const QUESTS = questsJson as unknown as QuestsData;
 export const BOSSES = bossesJson as unknown as BossesData;
 export const SHOP = shopJson as unknown as ShopData;
 export const PROFILE_SEED = profileSeedJson as unknown as ProfileSeed;
+export const FOODS = foodsJson as unknown as FoodsData;
 
 export function findTree(id: string): SkillTree | undefined {
   return EXERCISES.trees.find((t) => t.id === id);

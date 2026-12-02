@@ -165,5 +165,15 @@ Daily quest 40 + loot ~100 avg · gate 60–400 · boss 100–800. A disciplined
 - Rival Duel (7 days, one effort metric): winner +500 gold, both +100 XP on completion, ties = both win.
 - Guild activity never bypasses guardrails (e.g. no duel on fasting hours or weight).
 
+## 13c. Meal plan (Vitals tab) — `data/foods.json`
+- Build dishes from five groups: **protein** (≥ 1), **volume** foods (≥ 1), exactly **one measured fat serving**, an optional **measured carb** (≤ 1: 150 g cooked rice, 1 roti or 1 roshi) and free extras. A **flexible (treat)** dish has no food rules.
+- Starter plates (one tap): tandoori chicken plate, tandoori chicken without rice, dal + sabzi bowl, chicken/potato/broccoli, fish curry + roshi, egg-white veg omelette.
+- Plan a dish for today: **+10 XP** (reversed if removed). Eat a planned meal: **+25 XP**. Flexible meals: 0 XP, kind note instead.
+- Up to **3 planned meals a day** (no snacking between meals).
+- **19 of 21:** **2 flexible meals a week** (Sat–Fri) are always part of the plan (family dinner, takeaway, dessert). They never get taken away, not even by the Penalty Zone.
+- **Reward Meal:** a week with **≥ 5 on-plan days** earns 1 Reward Meal token (bank max 2), checked once when the next week starts. Once both flexible meals are used, planning another treat dish spends a token (refunded if removed). Eating it as planned: **+40 XP**.
+- **On plan +30 XP**: honest self-check, once per day, after every planned meal is eaten: "nothing else was eaten outside the plan". Also counts one nutrition day. Undoing an eaten meal takes it back.
+- Never rewards skipping meals or eating less; there is no XP for an empty plan. Year view from the desi framework: ~300 good days, ~65 for weddings, festivals and holidays.
+
 ## 14. XP balance (strong training day, E-Rank)
 Daily Quest ~60 + side quests ~85 + hydration ~110 + stealth ~100 + gate 100 + journal 25 ≈ **480 XP** (≈ one level/day early, slowing later). Fasting + water ≈ 40% of the day; gate + quest remain the biggest single wins.

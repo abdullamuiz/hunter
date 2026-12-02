@@ -1,7 +1,7 @@
 import type { Rank } from '@/data';
 import type { RunState } from '@/lib/gateRun';
 import type {
-  BodyEntry, CustomReward, DayLog, Fast, GameState, Habit, InventoryItem, JournalEntry, Profile, SessionLog, Settings, SkillProgress,
+  BodyEntry, CustomReward, DayLog, Dish, Fast, GameState, Habit, InventoryItem, JournalEntry, Profile, SessionLog, Settings, SkillProgress,
 } from '@/engine/types';
 
 export type Overlay =
@@ -26,6 +26,9 @@ export interface KvState {
   raidHealed: number;
   feed: { id: string; text: string; at: number }[];
   blood?: Record<string, string>;
+  dishes?: Dish[];
+  /** Reward Meal tokens (banked) and the last week checked for them. */
+  rewardMeals?: { tokens: number; checkedWeek?: string };
 }
 
 export const emptyKv = (): KvState => ({ jointFlagDays: [], supplements: [], baseTests: {}, dungeonBreaks: 0, raidHealed: 0, feed: [] });

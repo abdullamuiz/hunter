@@ -44,8 +44,14 @@ interface DayLog {
   hydratedBuff: boolean;
   jointHotSwollen: boolean;
   mealTags: string[];
+  meals?: PlannedMeal[];                   // today's meal plan (max 3)
+  onPlan?: boolean;                        // "I ate only what I planned" claimed
   xpAwarded: Record<string, number>;       // idempotency per source key
 }
+
+// Dish book lives in KV state (kv.dishes). Foods come from data/foods.json.
+interface Dish { id: string; name: string; foods: string[]; treat?: boolean; createdAt: string; eatenCount: number }
+interface PlannedMeal { id: string; dishId: string; name: string; foods: string[]; treat?: boolean; plannedAt: number; eatenAt?: number }
 
 interface Fast {                            // separate table: fasts can cross day boundaries
   id?: number; startedAt: number; endedAt?: number;
