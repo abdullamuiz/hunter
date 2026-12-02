@@ -1,0 +1,6 @@
+dist
+coverage
+prototype
+data
+public/exercises
+package-lock.json

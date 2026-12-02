@@ -1,0 +1,169 @@
+# Game Rules: the System (v2)
+
+All rules live as pure functions in `src/engine/` with unit tests. Defaults below; constants in `src/engine/constants.ts` and `data/system.json`.
+**Health guardrails (`HEALTH_GUARDRAILS.md`) override every rule here.**
+
+The fantasy: the user starts as the weakest hunter. Every other hunter is locked at their awakening rank; only he levels, because he has the System. Ranks move with **real** results. The System is training wheels. At Monarch tier it "steps back".
+
+---
+
+## 1. Progress tracks
+| Track | Earned by | Grindable? | Purpose |
+|---|---|---|---|
+| **XP → Level** | quests, gates, vitals, journal | Yes, via consistency | Daily dopamine |
+| **Gold** | Daily Quest claim, gates, bosses, loot | Yes | Spend on real rewards in the Shop |
+| **Rank E→S→National Level→Monarch** | weight (7-day avg), waist, strength, streak, skills | **No** | Honest transformation |
+| **Attributes** | real logs (base) + stat points (focus) | Base no / focus yes | Character sheet |
+
+Levels: `xpToNext(level) = 400 + 100 × level`. Each level-up: +2 stat points. XP multiplier from buffs applies to all gains (see §8).
+
+## 2. Ranks (user: 160 cm, start 86 kg, waist 102.7 cm, VFL 13)
+| Rank | Title | Requirements (ALL) |
+|---|---|---|
+| E | Awakened | Finish onboarding |
+| D | Gate Walker | 7-day avg ≤ 81 kg · 14-day streak · Phase 1 complete |
+| C | Dungeon Raider | ≤ 76 kg · waist ≤ 96 cm · push tree at "Push-up" |
+| B | Raid Leader | ≤ 70 kg · waist ≤ 90 cm · 60-day streak once · squat tree at "Split squat" (**"the wall"**) |
+| A | Shadow Elite | ≤ 64 kg · waist ≤ 85 cm (or scan VFL ≤ 8) · hollow hold 30 s |
+| S | S-Rank Hunter | ≤ 58 kg · waist ≤ 80 cm · frog stand 15 s **or** chair L-sit 10 s · **S Daily Quest completed once** |
+| N | National Level | Hold S requirements 6 months (monthly reassessment) · a second skill · 5 km continuous run |
+| M | Monarch | 12 months at S or above. UI: "The System is no longer needed." Daily Quest becomes optional, streaks keep counting |
+
+- **Multi-user generalisation:** the kg values above are Muiz's. In code, weight thresholds = start − p × (start − goal) with p = D 0.15 · C 0.33 · B 0.55 · A 0.78 · S 1.0; waist thresholds scale the same way toward goal waist (default height cm × 0.5). `recomp` users skip weight requirements. See `MULTIPLAYER.md §3`.
+- A rank once earned is never removed. Regain triggers a guardrail message and a "Reassessment warning" but not demotion.
+- **Reassessment** (monthly, 1st Saturday): weight, waist, photos, base-stat test → rank-up check → full-screen "RE-ASSESSMENT · RANK X" overlay.
+
+## 3. Daily Quest: "Preparation to Become Powerful"
+Arrives every game day (reset **04:00 local**, Indian/Maldives). Cannot be declined. **Fixed per rank**; it never scales inside a rank, so it gets visibly easier as he gets stronger (habit becomes automatic). Steps up only on rank-up. Table in `data/daily_quest.json`:
+
+| Rank | Push | Core | Legs | Engine |
+|---|---|---|---|---|
+| E | 30 incline push-ups | 180 s plank / dead bug | 40 sit-to-stands | 3 km walk |
+| D | 50 incline push-ups | 240 s | 60 squats | 5 km walk |
+| C | 50 push-ups | 300 s plank / hollow | 80 squats | 6 km brisk walk |
+| B | 75 push-ups | 75 sit-ups* | 100 squats | 5 km run-walk |
+| A | 100 push-ups | 100 sit-ups* | 100 squats | 8 km run |
+| S | **100 push-ups** | **100 sit-ups** | **100 squats** | **10 km run** |
+\* sit-ups only if thigh tingling ≤ 2 for 14 days; otherwise plank seconds substitute (G5).
+
+**Counters** are cumulative across the day (+1/+5 reps, +10/+30 s, +0.5/+1 km). Walk km from gates/finishers and step imports also count. Guardrail swaps (knee, joint) replace an item with a safe alternative for the day; it still counts.
+
+**Claim**: when all four reach 100%, the claim button unlocks. Rewards are only granted on **manual claim before reset** (habit moment):
+1. **Status Recovery** → +1 streak shield (max 2). If full: +30 gold.
+2. **+3 stat points**
+3. **+60 XP, +40 gold**
+4. **Random loot box** (`data/system.json → lootTable`): 70% gold 50–200 · 15% Rest Day Pass · 10% XP Potion (+100 XP) · 5% bonus shield.
+
+**Hidden Quest** (from C-Rank): all four counters ≥ 200% the same day → rare loot (500 gold + rare cosmetic title). Max once per week. Disabled on legs if knee pain ≥ 3. The UI shows "??? Hidden quest" until unlocked; it never says what triggers it until first discovered (after discovery, show it).
+
+## 4. Streak, shields, Penalty Zone
+- A day **counts** if the Daily Quest was claimed **or** a Rest Day Pass was used.
+- On rollover, if the day did not count:
+  - If shields > 0 → consume 1 shield, streak frozen.
+  - Else → streak resets to 0 ("Dungeon break").
+  - Either way, **Penalty Zone** activates for the new day.
+- Two consecutive misses always break the streak, even with shields (shield can't cover back-to-back days).
+- **Penalty Zone:** Home turns red. Penalty Quest = **survive 15 min brisk walking** (timer; button enables at 00:00). Knee pain ≥ 4 or joint flag → **10 min seated mobility** instead. While active: Daily Quest claim is locked. On survival: +3 stat points + loot box + 40 XP, **no recovery** (no shield). Never food restriction, never extra-hard training, never shaming copy.
+
+## 5. Gates (workouts) — `data/gates.json`
+Every training session is a **gate**, ranked by threat E→S and named after Maldivian places (Artificial Beach → Villimalé → Maafushi/Thoddoo → Dhiffushi → Hanifaru → Vaadhoo "Sea of Stars"). Gates above the user's rank are **sealed**.
+
+| Type | Rule |
+|---|---|
+| **Normal Gate** | Opens on training days, open 48 h. Leave anytime, progress kept. Window missed → **Dungeon Break**: gate closes, no reward, guild raid boss heals 15 HP. Streak unaffected. |
+| **Red Gate** (B+) | Fuvahmulah (B), Addu (A). Seals on entry: no pause/leave, rests enforced, ×2 XP + gold, max 1/week. **Emergency exit (pain or safety) always available**, ending the run with no reward and no penalty. |
+| **Instance Dungeon** | Invisible until an Instance Dungeon Key is held (≈4% of loot boxes, guaranteed from the Hidden Quest). Sinamalé Bridge Run (E), Kuda Bandos (D), Banana Reef (C). Solo bonus, 2× gold, key consumed. |
+| **Double Dungeon** (C+) | 10% chance after clearing a normal gate: "The Hidden Lagoon" secret chamber with one optional bonus mission and rare loot. Never offered when knee pain ≥ 3 or a joint flag is active. |
+| **Job Change Quest** | "Kandu Trial" at the end of each phase: re-test base stats; pass → next phase gates + Re-Assessment overlay; miss → repeat last 2 weeks (no penalty). |
+| **Safe Zone** | "Hulhumalé Central Park": the deload gate every 8th week. |
+
+Inside a gate: HUD header ("GATE · E-RANK" / "RED GATE · B-RANK"), `[gate name]`, mission x of n, big timer (WORK "GO" / REST countdown), set dots, rep stepper, Log set / Skip rest (disabled in Red Gates), guide (setup/cues/safety + pose frames), mission list, finisher, leave or emergency exit. All sets done → "GATE CLEARED" → XP + gold (× rank-reward buff).
+
+## 6. Bosses — `data/bosses.json`
+- **Main boss** = weight milestone; HP in kg; damage = drop of 7-day average. Weight up = "boss regenerated" (no shame copy).
+- **Side boss** rotates: streak (days), waist (cm), strength (reps/seconds).
+- Defeat → overlay "BOSS DEFEATED" + XP + gold. Real rewards are bought with gold in the Shop (no direct loot pick anymore).
+
+## 7. Vitals XP
+### Hydration
+| Action | XP |
+|---|---|
+| Each 250 ml cup up to daily target | +5 |
+| 500 ml on waking (tick) | +10 |
+| Lemon water (tick) | +5 |
+| Target hit (12 cups training day / 10 rest day) | +30 |
+| Target hit **before 17:00** | **HYDRATED** buff: +10% XP for the rest of the game day |
+Cups above target earn 0 XP. Hard cap logging at target + 8 with a gentle "that's plenty" message.
+
+### Stealth Mode (fasting)
+- Fast starts on **"Last bite"**, or auto at the 20:00 cut-off if no meal logged after it. Ends on **"Break fast"** or **"Hunger SOS"**.
+- Stage XP, awarded once per fast:
+
+| Hours | Stage | XP |
+|---|---|---|
+| 12 | Stealth I | +20 |
+| 16 | Stealth II | +40 |
+| 18 | Stealth III | +60 |
+| 20 | Stealth Max | +80 |
+| Break inside eating window (12:30–14:00) after ≥ 12 h | | +20 |
+- **XP stops at 20 h.** At 24 h → System message "Break your fast now"; no XP or quest ever rewards > 24 h.
+- **Stage XP only unlocks once ≥ 4 cups were logged during the fast** (gout: dry fasting raises uric acid). Pending stages pay out the moment the 4th cup is logged.
+- **Hunger SOS** (1 date or 1 boiled egg + water) ends the fast with no penalty; earned XP is kept.
+- Eating after 20:00 → timer resets, Stealth XP for that night lost.
+- A fast ≥ 16 h with water condition met counts as a "clean fast" (feeds SEN attribute + Stealth skill).
+
+## 8. Buffs (shown on Hunter License)
+| Buff | Trigger | Effect |
+|---|---|---|
+| HYDRATED | water target before 17:00 | +10% XP today |
+| STEALTH | fast ≥ 12 h active | cosmetic, shows hours |
+| ON FIRE | streak ≥ 7 | +5% gold |
+| RANK REWARD | rank ≥ C | gate XP ×1.10 (C) / ×1.15 (B+) |
+| PENALTY | penalty active | debuff: claim locked |
+Multipliers stack multiplicatively, total cap ×1.3.
+
+## 9. Attributes
+`value = 10 + base(real) + focus(points)`
+| Attr | Base from real data | Focus effect of allocated points (applied next program week) |
+|---|---|---|
+| STR Strength | +2 per gate cleared, +5 per push/pull skill evolution | every 3 pts → +1 set on push/pull missions |
+| AGI Agility | +1 per 3 km walked/run | every 3 pts → +5 min walk finisher |
+| VIT Vitality | +2 per day hydration target hit, +1 per night lights-out ≤ 23:30 | every 3 pts → +1 cup daily target |
+| INT Intelligence | +2 per journal saved | 3 pts → weekly report auto-generated |
+| SEN Sense | +2 per clean fast, +1 per full nutrition side-quest day | every 3 pts → one extra nutrition side quest |
+Stat points come from: Daily Quest claim (+3), Penalty survival (+3), level-up (+2).
+
+## 10. Skill Web (hex graph, 7 nodes, levels 0–5) — `data/system.json`
+| Node | Levels from |
+|---|---|
+| Shadow Extraction | number of shadows risen (habits kept 30 days) |
+| Persistence | streak ÷ 7 |
+| Dash | cardio tree step / km walked ÷ 15 |
+| Quicksilver | run unlocks (locked until B-Rank + G6) |
+| Stealth | clean fasts ÷ 6 |
+| Iron Body | gates cleared ÷ 6 + strength evolutions |
+| Ruler's Authority (centre) | display skills: frog stand, L-sit, hollow hold (locked until A) |
+Tapping a node opens its real-world meaning and next level requirement.
+
+## 11. Shadow Army (habit extraction)
+- Side quests are habits: zero rotis, nothing after 20:00, protein first, post-meal walk, phone off 23:00, supplement stack.
+- A habit done on **30 consecutive days** → "ARISE" overlay → becomes a **shadow** (purple glow). Risen shadows still show daily but give +50% of their XP passively when ticked (autopilot reward) and level Shadow Extraction.
+- Missing a habit day resets its counter to 0 unless already risen; a risen shadow that is missed 3 days in a row "fades" (back to 0) with a calm message.
+
+## 12. Shop (gold) — `data/shop.json`
+- Utility: Rest Day Pass 800 (excuse one Daily Quest: streak kept, no rewards; max 1/week), Streak Shield 600 (max 2 held).
+- Cosmetic: titles, license frames, emblem colours.
+- **Real rewards** (user-defined, gold price set by user). Bought items land in Inventory; real rewards are marked "claimed in real life" with date.
+- **Never** sold: XP, stat points, ranks, attribute boosts.
+
+## 13. Gold economy (rough targets)
+Daily quest 40 + loot ~100 avg · gate 60–400 · boss 100–800. A disciplined month at E/D ≈ 5,000–6,500 gold → one big real reward per month.
+
+## 13b. Guild play (see `MULTIPLAYER.md §4`)
+- Weekly leaderboards: XP, streak, gates, Daily Quests claimed. Never body metrics.
+- Guild Raid: HP 300 × members; damage Daily Quest 10 · gate 15 · clean fast 5 · hydration target 5 · penalty survived 5. Defeat → +300 gold to members with ≥ 30 damage.
+- Rival Duel (7 days, one effort metric): winner +500 gold, both +100 XP on completion, ties = both win.
+- Guild activity never bypasses guardrails (e.g. no duel on fasting hours or weight).
+
+## 14. XP balance (strong training day, E-Rank)
+Daily Quest ~60 + side quests ~85 + hydration ~110 + stealth ~100 + gate 100 + journal 25 ≈ **480 XP** (≈ one level/day early, slowing later). Fasting + water ≈ 40% of the day; gate + quest remain the biggest single wins.

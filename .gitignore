@@ -1,0 +1,10 @@
+node_modules
+dist
+dev-dist
+.env.local
+coverage
+.firebase
+*.log
+test-results
+playwright-report
+.DS_Store

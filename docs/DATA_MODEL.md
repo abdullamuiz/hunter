@@ -1,0 +1,86 @@
+# Data Model (v2)
+
+Dexie (IndexedDB) database `hunter-protocol`. Game-day keys `YYYY-MM-DD` with boundary **04:00** Indian/Maldives.
+
+```ts
+type Rank = 'E'|'D'|'C'|'B'|'A'|'S'|'N'|'M';
+type AttrId = 'STR'|'AGI'|'VIT'|'INT'|'SEN';
+type Equipment = 'pullup_bar'|'park_bar'|'table'|'chair'|'backpack'|'band';
+
+interface Profile {
+  id: 'me'; hunterName: string; age: number; sex: 'male'|'female';
+  heightCm: number; startWeightKg: number; goalWeightKg: number; startWaistCm: number;
+  activityFactor: number; frame: 'V'|'H'|'A'; equipment: Equipment[];
+  why: string; badEnding: string; onboardingDone: boolean; createdAt: string;
+}
+
+interface Settings {
+  id: 'settings'; trainingDays: number[]; trainingTime: string;
+  eatWindow: { start: string; end: string }; cutoff: string; phoneOff: string;
+  hydroTargetTraining: number; hydroTargetRest: number;
+  hydroReminderEveryMin: number; hydroReminderWindow: { start: string; end: string };
+}
+
+interface GameState {
+  id: 'game';
+  level: number; xp: number; totalXp: number; gold: number;
+  rank: Rank; rankHistory: { rank: Rank; date: string }[];
+  statPoints: number; focus: Record<AttrId, number>;
+  streak: number; bestStreak: number; shields: number;           // max 2
+  lastRestPassWeek?: string;
+  bossIndex: number; sideBossId: string; defeatedBosses: { id: string; date: string }[];
+  hiddenQuestDiscovered: boolean; lastHiddenQuestWeek?: string;
+  programStartDate: string;
+  counters: { gates: number; km: number; hydroDays: number; journals: number; cleanFasts: number; lightsOutNights: number; nutritionDays: number };
+  prs: Record<string, { reps?: number; seconds?: number; date: string }>;
+}
+
+interface DayLog {
+  date: string;
+  dailyQuest: { push: number; core: number; legs: number; walk: number; claimed: boolean; excused: boolean; substitutions: string[] };
+  penalty: { active: boolean; startedAt?: number; done: boolean; mode: 'walk'|'mobility' };
+  cups: number; trainingDay: boolean;
+  ticks: Record<string, boolean>;          // quests.json ids + shadow habit ids
+  hydratedBuff: boolean;
+  jointHotSwollen: boolean;
+  mealTags: string[];
+  xpAwarded: Record<string, number>;       // idempotency per source key
+}
+
+interface Fast {                            // separate table: fasts can cross day boundaries
+  id?: number; startedAt: number; endedAt?: number;
+  cupsDuring: number; stagesAwarded: number[];   // [12,16,18,20]
+  endedBy?: 'break'|'sos'|'late_food'; inWindowBonus: boolean; clean: boolean;
+}
+
+interface Habit { id: string; streakDays: number; risen: boolean; risenAt?: string; missedInRow: number }
+
+interface BodyEntry { id?: number; date: string; weightKg?: number; waistCm?: number; scan?: { bodyFatPct?: number; vfl?: number; smmKg?: number } }
+
+interface JournalEntry { date: string; energy: number; mood: number; kneePain: number; thighTingling: number; win: string; tomorrow: string; lightsOut?: string; claudeReply?: string }
+
+interface SessionLog {               // a gate run
+  id?: number; date: string; gateId: string; startedAt: number; finishedAt?: number;
+  missions: { exerciseId: string; sets: { reps?: number; seconds?: number }[] }[];
+  rewarded: boolean;
+}
+
+interface SkillProgress { treeId: string; track?: 'bar'|'no_bar'; currentStepId: string; mastered: string[]; unlockHits: number }
+
+interface InventoryItem { id?: number; itemId: string; name: string; boughtAt: string; usedAt?: string; realLifeClaimedAt?: string }
+interface CustomReward { id: string; name: string; price: number }
+```
+
+```ts
+db.version(1).stores({
+  profile: 'id', settings: 'id', game: 'id',
+  days: 'date', fasts: '++id, startedAt', habits: 'id',
+  body: '++id, date', journal: 'date', sessions: '++id, date, gateId',
+  skills: 'treeId', inventory: '++id, itemId', rewards: 'id',
+  photos: '++id, date, pose'
+});
+```
+
+**Rollover job** (`engine/rollover.ts`, run on app open + every minute): finalise previous day (streak/shield/penalty, habit counters, hydration day counter), create new DayLog, apply guardrail-driven dynamic quests.
+
+**Backup**: export/import JSON of all tables (photos optional, base64), `schemaVersion: 2`, in-page confirm before overwrite.

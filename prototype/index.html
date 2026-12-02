@@ -1,0 +1,1046 @@
+<title>Hunter Protocol</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=Manrope:wght@400;500;600;700;800&family=Share+Tech+Mono&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0b1633;--bg2:#0f1d42;--card:#13244f;--card2:#182c5e;--card3:#1e3670;
+  --border:#26407d;--glow:#3557a3;
+  --cyan:#3fd0ff;--cyan-s:rgba(63,208,255,.15);
+  --violet:#a084ff;--violet-s:rgba(160,132,255,.14);
+  --gold:#f7c948;--gold-s:rgba(247,201,72,.14);
+  --red:#ff6b7a;--red-s:rgba(255,107,122,.14);
+  --teal:#2fe0c0;--teal-s:rgba(47,224,192,.14);
+  --text:#e6edff;--muted:#93a5d6;--dim:#5c71a8;
+  --r-xs:8px;--r-sm:12px;--r-md:16px;--r-lg:22px;--pill:999px;
+  --f-d:'Michroma','Eurostile',system-ui,sans-serif;--f-b:'Manrope',system-ui,sans-serif;--f-m:'Share Tech Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--text)}
+body{font-family:var(--f-b);font-size:16px;line-height:1.35;min-height:100vh;
+  background:radial-gradient(1100px 560px at 50% -12%,#1a2f66 0%,var(--bg) 62%) fixed,var(--bg);
+  padding-left:max(0px,env(safe-area-inset-left,0px));padding-right:max(0px,env(safe-area-inset-right,0px));-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg2)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--text)}
+.mono{font-family:var(--f-m)}
+.disp{font-family:var(--f-d)}
+
+/* header */
+.hdr{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(15,29,66,.92);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);border-radius:0 0 var(--r-lg) var(--r-lg);
+  padding:10px max(16px,env(safe-area-inset-left,0px)) 12px max(16px,env(safe-area-inset-right,0px))}
+.hdr-in{max-width:560px;margin:0 auto;display:flex;gap:12px;align-items:center}
+.emblem{width:46px;height:46px;border-radius:14px;flex-shrink:0;display:grid;place-items:center;position:relative;
+  background:linear-gradient(145deg,#1b3478,#0f1d42);border:2px solid var(--gold);box-shadow:0 0 16px rgba(247,201,72,.35)}
+.emblem b{position:absolute;right:-6px;bottom:-6px;background:var(--gold);color:#1a1300;font-family:var(--f-d);font-weight:800;font-size:11px;
+  border-radius:7px;padding:1px 5px;border:2px solid var(--bg2)}
+.h-info{flex:1;min-width:0}
+.h-name{font-family:var(--f-d);font-weight:800;font-size:15px;letter-spacing:.8px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.h-title{font-family:var(--f-m);font-size:10.5px;color:var(--cyan);letter-spacing:1.6px;text-transform:uppercase}
+.bar{height:6px;background:var(--border);border-radius:var(--pill);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;width:0;border-radius:var(--pill);background:linear-gradient(90deg,var(--violet),var(--cyan));box-shadow:0 0 10px rgba(63,208,255,.6);transition:width .5s}
+.h-meta{display:flex;justify-content:space-between;font-family:var(--f-m);font-size:10px;color:var(--muted);margin-top:3px}
+.h-right{text-align:right;flex-shrink:0}
+.lv{font-family:var(--f-d);font-weight:800;font-size:28px;line-height:1;color:var(--cyan);text-shadow:0 0 18px rgba(63,208,255,.6)}
+.lv-l{font-family:var(--f-m);font-size:9px;color:var(--muted);letter-spacing:2px}
+.chips{display:flex;gap:6px;justify-content:flex-end;margin-top:4px}
+.chip{font-family:var(--f-m);font-size:10.5px;padding:2px 7px;border-radius:var(--pill);background:var(--card);border:1px solid var(--border);white-space:nowrap}
+.chip.g{color:var(--gold)} .chip.s{color:#ffa35c}
+
+/* layout */
+main{padding:16px max(16px,env(safe-area-inset-left,0px)) calc(96px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.view{display:none}.view.on{display:flex;flex-direction:column;gap:14px}
+.lbl{font-family:var(--f-m);font-size:10.5px;letter-spacing:2.6px;text-transform:uppercase;color:var(--muted);display:flex;gap:8px;align-items:center;margin:4px 2px -4px}
+.lbl::after{content:"";flex:1;height:1px;background:var(--border);border-radius:1px}
+
+/* System window */
+.win{position:relative;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--border);border-radius:18px;
+  box-shadow:inset 0 0 0 1px rgba(63,208,255,.07),0 8px 28px rgba(3,8,25,.5);padding:16px;overflow:hidden}
+.win::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(63,208,255,.55),transparent)}
+.tab{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-m);font-size:10.5px;letter-spacing:2px;color:var(--cyan);
+  background:var(--cyan-s);border:1px solid rgba(63,208,255,.35);border-radius:var(--pill);padding:3px 10px;margin-bottom:10px}
+.tab.v{color:var(--violet);background:var(--violet-s);border-color:rgba(160,132,255,.35)}
+.tab.r{color:var(--red);background:var(--red-s);border-color:rgba(255,107,122,.4)}
+.tab.g{color:var(--gold);background:var(--gold-s);border-color:rgba(247,201,72,.4)}
+.win.red{border-color:rgba(255,107,122,.55);background:linear-gradient(180deg,#3a1630,#2a1230);box-shadow:0 0 0 1px rgba(255,107,122,.15),0 0 30px rgba(255,107,122,.18)}
+.sys{font-family:var(--f-m);font-size:12.5px;color:#c9bbff;line-height:1.6}
+.sys p{display:flex;gap:8px}.sys p span{opacity:.55;flex-shrink:0}
+h2{font-family:var(--f-d);font-weight:800;font-size:19px;letter-spacing:.4px}
+.sub{color:var(--muted);font-size:13.5px}
+
+/* portal ring */
+.portal{display:flex;gap:16px;align-items:center}
+.ring{--p:0;width:118px;height:118px;border-radius:50%;flex-shrink:0;position:relative;display:grid;place-items:center;
+  background:conic-gradient(var(--cyan) calc(var(--p)*1%),rgba(63,208,255,.12) 0);box-shadow:0 0 30px rgba(63,208,255,.25)}
+.ring::before{content:"";position:absolute;inset:9px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#1d3a80,#0e1b3e 70%);
+  box-shadow:inset 0 0 20px rgba(63,208,255,.35)}
+.ring>div{position:relative;text-align:center}
+.ring .pct{font-family:var(--f-d);font-weight:800;font-size:26px}
+.ring .cd{font-family:var(--f-m);font-size:10px;color:var(--muted);letter-spacing:1px}
+.ring.v{background:conic-gradient(var(--violet) calc(var(--p)*1%),rgba(160,132,255,.12) 0);box-shadow:0 0 30px rgba(160,132,255,.22)}
+.dq-head{flex:1;min-width:0}
+.dq-name{font-family:var(--f-d);font-weight:700;font-size:16px;line-height:1.2}
+.dq-meta{font-family:var(--f-m);font-size:11px;color:var(--muted);margin-top:4px}
+.counter{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:var(--r-sm);background:rgba(11,22,51,.45);border:1px solid var(--border);margin-top:8px}
+.counter.done{border-color:rgba(47,224,192,.5);background:var(--teal-s)}
+.c-l{flex:1;min-width:0}.c-n{font-weight:700;font-size:15px}.c-v{font-family:var(--f-m);font-size:12px;color:var(--muted)}
+.counter.done .c-v{color:var(--teal)}
+.mini{height:4px;border-radius:var(--pill);background:var(--border);margin-top:5px;overflow:hidden}.mini i{display:block;height:100%;background:var(--cyan);border-radius:var(--pill);transition:width .3s}
+.counter.done .mini i{background:var(--teal)}
+.stp{min-width:44px;height:38px;border-radius:10px;border:1px solid rgba(63,208,255,.4);color:var(--cyan);background:var(--cyan-s);font-family:var(--f-m);font-size:13px;padding:0 8px}
+.stp:active{transform:scale(.95)}
+.btn{min-height:46px;border-radius:var(--r-sm);border:1px solid var(--glow);padding:0 16px;font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:14px;background:var(--card3)}
+.btn.p{border-color:var(--cyan);color:#041228;background:linear-gradient(180deg,#6fe0ff,#2ab8f0);box-shadow:0 0 18px rgba(63,208,255,.4)}
+.btn.g{border-color:var(--gold);color:#1a1300;background:linear-gradient(180deg,#ffe08a,#f2b92c);box-shadow:0 0 18px rgba(247,201,72,.4)}
+.btn.r{border-color:var(--red);color:var(--red);background:var(--red-s)}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.4;box-shadow:none;cursor:not-allowed}
+.btn.full{width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.hidden-q{margin-top:10px;font-family:var(--f-m);font-size:11.5px;color:var(--dim);display:flex;gap:6px;align-items:center}
+
+/* list items */
+.item{display:flex;align-items:center;gap:12px;padding:11px 10px;border-radius:var(--r-sm);cursor:pointer}
+.item+.item{border-top:1px solid rgba(38,64,125,.6)}
+.item:active{background:var(--card3)}
+.ck{width:24px;height:24px;border-radius:var(--r-xs);border:1.5px solid var(--glow);display:grid;place-items:center;flex-shrink:0;transition:.15s}
+.item.on .ck{background:var(--cyan);border-color:var(--cyan);box-shadow:0 0 10px rgba(63,208,255,.5)}
+.item.on .ck::after{content:"";width:6px;height:11px;border:solid #041228;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.it-t{flex:1;min-width:0}.it-n{font-weight:600;font-size:15px}.it-d{font-size:12.5px;color:var(--muted)}
+.item.on .it-n{color:var(--muted)}
+.xp{font-family:var(--f-m);font-size:11.5px;color:var(--gold);flex-shrink:0}
+
+/* stat grid */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tile{background:var(--card);border:1px solid var(--border);border-radius:var(--r-md);padding:11px 10px;min-width:0}
+.t-l{font-family:var(--f-m);font-size:9.5px;letter-spacing:1.6px;color:var(--muted);text-transform:uppercase}
+.t-v{font-family:var(--f-d);font-weight:800;font-size:21px;margin-top:3px}.t-v small{font-size:11px;opacity:.7}
+.t-s{font-size:11.5px;color:var(--muted)}
+.red{color:var(--red)}.gold{color:var(--gold)}.teal{color:var(--teal)}.cyan{color:var(--cyan)}.vio{color:var(--violet)}
+
+/* boss */
+.hp{height:12px;border-radius:var(--pill);background:rgba(255,107,122,.15);overflow:hidden;margin:8px 0 6px;border:1px solid rgba(255,107,122,.35)}
+.hp i{display:block;height:100%;border-radius:var(--pill);background:linear-gradient(90deg,var(--red),var(--gold));transition:width .6s}
+.inp{background:rgba(11,22,51,.6);border:1px solid var(--border);border-radius:var(--r-sm);height:44px;padding:0 12px;min-width:0;flex:1}
+.inp:focus{outline:2px solid var(--cyan);outline-offset:1px}
+
+/* stealth */
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+.stg{text-align:center;padding:8px 2px;border-radius:var(--r-sm);border:1px solid var(--border);font-family:var(--f-m);font-size:10.5px;color:var(--dim)}
+.stg b{display:block;font-family:var(--f-d);font-size:15px}
+.stg.on{border-color:rgba(160,132,255,.6);background:var(--violet-s);color:var(--violet)}
+
+/* cups */
+.cups{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.cup{width:36px;height:44px;border-radius:9px 9px 15px 15px;border:1.5px solid var(--glow);position:relative;overflow:hidden;cursor:pointer;background:rgba(11,22,51,.4)}
+.cup.on{border-color:var(--cyan)}
+.cup.on::after{content:"";position:absolute;inset:28% 0 0;background:linear-gradient(180deg,rgba(63,208,255,.45),rgba(63,208,255,.85))}
+
+/* gates */
+.gate{display:flex;gap:12px;align-items:center;padding:14px;border-radius:var(--r-md);background:var(--card);border:1px solid var(--border);position:relative;overflow:hidden}
+.gate .orb{width:52px;height:52px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;font-family:var(--f-d);font-weight:800;font-size:18px;
+  background:radial-gradient(circle at 50% 45%,rgba(63,208,255,.55),rgba(63,208,255,.08) 62%,transparent 70%);border:2px solid rgba(63,208,255,.6);box-shadow:0 0 20px rgba(63,208,255,.35)}
+.gate.lock{opacity:.5}.gate.lock .orb{filter:grayscale(1);box-shadow:none}
+.g-t{flex:1;min-width:0}.g-n{font-family:var(--f-d);font-weight:700;font-size:15.5px}.g-d{font-size:12.5px;color:var(--muted)}
+.g-r{font-family:var(--f-m);font-size:11px;color:var(--gold);margin-top:3px}
+.timer{font-family:var(--f-m);font-size:54px;text-align:center;color:var(--cyan);text-shadow:0 0 24px rgba(63,208,255,.55);letter-spacing:3px;line-height:1.1;font-variant-numeric:tabular-nums}
+.timer.rest{color:var(--gold);text-shadow:0 0 24px rgba(247,201,72,.5)}
+.dots{display:flex;gap:8px;justify-content:center;margin:8px 0}
+.dot{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--glow)}.dot.on{background:var(--cyan);border-color:var(--cyan);box-shadow:0 0 10px rgba(63,208,255,.6)}
+.ex{padding:12px;border-radius:var(--r-sm);border:1px solid var(--border);background:rgba(11,22,51,.35);display:flex;gap:10px;align-items:center;cursor:pointer}
+.ex+.ex{margin-top:8px}.ex.cur{border-color:var(--cyan);background:var(--cyan-s)}.ex.done{opacity:.55}
+.ex .n{font-family:var(--f-m);font-size:11px;color:var(--dim);width:20px}
+.guide{font-size:13.5px;color:var(--muted);margin-top:8px;line-height:1.5}
+.guide b{color:var(--text)}
+.repbox{display:flex;align-items:center;gap:10px;justify-content:center;margin:10px 0}
+.repbox .v{font-family:var(--f-d);font-weight:800;font-size:34px;min-width:56px;text-align:center}
+
+/* hunter */
+.lic{text-align:center;padding:22px 16px}
+.lic .av{width:96px;height:96px;margin:0 auto 10px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,var(--cyan),var(--violet),var(--gold),var(--cyan))}
+.lic .av>div{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 35%,#1f3c86,#0b1633);display:grid;place-items:center}
+.lic .nm{font-family:var(--f-d);font-weight:800;font-size:22px}
+.lic .cl{font-family:var(--f-m);font-size:11px;letter-spacing:2px;color:var(--muted);margin-top:2px}
+.lic .rk{font-family:var(--f-d);font-weight:800;font-size:15px;color:var(--gold);margin-top:6px;letter-spacing:2px}
+.lic .grid3{margin-top:14px}
+.buffs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.buff{font-size:12.5px;padding:5px 10px;border-radius:var(--pill);border:1px solid rgba(47,224,192,.45);background:var(--teal-s);color:var(--teal)}
+.buff.off{border-color:var(--border);background:transparent;color:var(--dim)}
+.attr{display:flex;align-items:center;gap:10px;padding:8px 0}
+.attr .a-n{width:96px;font-weight:700;letter-spacing:1px;font-size:14px}
+.attr .bar{flex:1;margin:0;height:8px}
+.attr .a-v{font-family:var(--f-d);font-weight:800;width:34px;text-align:right}
+.attr .plus{width:34px;height:34px;border-radius:10px;border:1px solid rgba(247,201,72,.5);color:var(--gold);background:var(--gold-s);font-size:18px}
+.attr .plus:disabled{opacity:.25}
+.web{width:100%;max-width:340px;display:block;margin:4px auto 0}
+.web text{font-family:var(--f-b);font-weight:700;fill:var(--text);font-size:11px;text-anchor:middle;letter-spacing:.5px}
+.web .lvl{font-family:var(--f-m);font-size:9.5px;fill:var(--muted);font-weight:400}
+.ranks{display:flex;flex-direction:column;gap:6px}
+.rk-row{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:var(--r-sm);border:1px solid var(--border);background:rgba(11,22,51,.35)}
+.rk-b{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-family:var(--f-d);font-weight:800;border:1.5px solid var(--glow);color:var(--dim);flex-shrink:0;font-size:13px}
+.rk-row.cur{border-color:var(--gold);background:var(--gold-s)}.rk-row.cur .rk-b{border-color:var(--gold);color:var(--gold);box-shadow:0 0 12px rgba(247,201,72,.4)}
+.rk-row.done .rk-b{border-color:var(--violet);color:var(--violet);background:var(--violet-s)}
+.rk-t{flex:1;min-width:0}.rk-n{font-weight:700;font-size:14.5px}.rk-d{font-size:12px;color:var(--muted)}
+.shadow{display:flex;gap:10px;align-items:center;padding:9px 0}
+.shadow+.shadow{border-top:1px solid rgba(38,64,125,.6)}
+.sh-i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(160,132,255,.12);border:1px solid rgba(160,132,255,.35);flex-shrink:0}
+.shadow.risen .sh-i{background:linear-gradient(145deg,#4b2fa8,#1c1450);box-shadow:0 0 16px rgba(160,132,255,.6)}
+
+/* shop */
+.shop-it{display:flex;gap:12px;align-items:center;padding:12px;border-radius:var(--r-md);border:1px solid var(--border);background:var(--card)}
+.shop-it .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:rgba(11,22,51,.6);flex-shrink:0}
+.rar{font-family:var(--f-m);font-size:9.5px;letter-spacing:1px;padding:2px 7px;border-radius:var(--pill);border:1px solid}
+.rar.c{color:var(--muted);border-color:var(--border)}.rar.r{color:var(--cyan);border-color:rgba(63,208,255,.5)}.rar.l{color:var(--gold);border-color:rgba(247,201,72,.5)}.rar.u{color:var(--teal);border-color:rgba(47,224,192,.5)}
+.price{font-family:var(--f-m);color:var(--gold);font-size:13px}
+
+
+/* guild */
+.g-hd{display:flex;gap:12px;align-items:center}
+.g-em{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,#145a7a,#0f1d42);border:2px solid var(--teal);box-shadow:0 0 16px rgba(47,224,192,.35);flex-shrink:0}
+.code{font-family:var(--f-m);font-size:18px;letter-spacing:4px;color:var(--teal);background:rgba(11,22,51,.6);border:1px dashed rgba(47,224,192,.5);border-radius:var(--r-sm);padding:8px 12px;flex:1;text-align:center}
+.lb{display:flex;align-items:center;gap:10px;padding:10px;border-radius:var(--r-sm)}
+.lb+.lb{border-top:1px solid rgba(38,64,125,.6)}
+.lb.me{background:var(--cyan-s);border:1px solid rgba(63,208,255,.4)}
+.lb .pos{font-family:var(--f-d);font-weight:800;width:22px;text-align:center;color:var(--muted)}
+.lb .pos.p1{color:var(--gold)}
+.lb .rb{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-family:var(--f-d);font-weight:800;font-size:12px;border:1.5px solid var(--gold);color:var(--gold);flex-shrink:0}
+.lb .val{font-family:var(--f-d);font-weight:800}
+.claimdot{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 6px var(--teal);display:inline-block;margin-left:6px}
+.claimdot.no{background:var(--dim);box-shadow:none}
+.post{padding:10px 4px}.post+.post{border-top:1px solid rgba(38,64,125,.6)}
+.post .pt{font-size:14px}.post .pm{font-family:var(--f-m);font-size:10.5px;color:var(--dim)}
+.reacts{display:flex;gap:6px;margin-top:6px}
+.reacts button{border:1px solid var(--border);border-radius:var(--pill);padding:3px 9px;font-size:12.5px}
+.reacts button.on{border-color:var(--cyan);background:var(--cyan-s)}
+.duel{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;text-align:center}
+.duel .vs{font-family:var(--f-d);font-weight:800;color:var(--red)}
+.duel .sc{font-family:var(--f-d);font-weight:800;font-size:30px}
+/* nav */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(15,29,66,.95);backdrop-filter:blur(14px);border-top:1px solid var(--border);
+  border-radius:var(--r-lg) var(--r-lg) 0 0;padding:6px max(8px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-right,0px))}
+.nav-in{max-width:560px;margin:0 auto;display:flex;gap:4px}
+.nb{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;border-radius:var(--r-md);color:var(--dim);font-size:10.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;min-height:52px}
+.nb svg{width:22px;height:22px}
+.nb.on{color:var(--cyan);background:var(--cyan-s)}
+
+/* overlays */
+.ov{position:fixed;inset:0;z-index:100;background:rgba(5,10,28,.82);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px max(16px,env(safe-area-inset-left,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-right,0px))}
+.ov[hidden]{display:none!important}
+.ov .win{width:100%;max-width:460px;max-height:88vh;overflow:auto;animation:pop .28s ease}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
+.big{font-family:var(--f-d);font-weight:800;font-size:42px;text-align:center;color:var(--cyan);text-shadow:0 0 30px rgba(63,208,255,.7);letter-spacing:2px}
+.center{text-align:center}
+.toast{position:fixed;left:50%;top:calc(90px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:120;font-family:var(--f-m);font-size:13px;
+  background:var(--card2);border:1px solid var(--gold);color:var(--gold);border-radius:var(--pill);padding:7px 14px;box-shadow:0 0 18px rgba(247,201,72,.3);
+  animation:rise 1.4s ease forwards;pointer-events:none;white-space:nowrap}
+@keyframes rise{0%{opacity:0;transform:translate(-50%,10px)}15%{opacity:1;transform:translate(-50%,0)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-18px)}}
+.fld{display:flex;flex-direction:column;gap:5px;margin-top:10px}
+.fld label{font-family:var(--f-m);font-size:10.5px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase}
+textarea.inp{height:auto;min-height:64px;padding:10px 12px;resize:vertical}
+.seg{display:flex;gap:6px}.seg button{flex:1;height:38px;border-radius:10px;border:1px solid var(--border);font-family:var(--f-m)}
+.seg button.on{border-color:var(--cyan);color:var(--cyan);background:var(--cyan-s)}
+.how{display:flex;gap:12px;align-items:center;padding:12px;border-radius:var(--r-md);border:1px solid var(--border);background:rgba(11,22,51,.4);margin-top:8px;text-align:left}
+.how .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--cyan-s);font-size:20px;flex-shrink:0}
+.note{font-size:11.5px;color:var(--dim);text-align:center;margin-top:6px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== v3 · HUD SYSTEM WINDOWS + Hi palette ===== */
+[hidden]{display:none!important}
+:root{
+  --bg:#232a47;--bg2:#1c2240;--card:#2b3355;--card2:#323b62;--card3:#3a4470;--border:#3d4773;--glow:#4f5b8f;
+  --cyan:#22d3ee;--cyan-s:rgba(34,211,238,.14);--sky:#38bdf8;--ice:#f0f9ff;--cream:#f2ede4;--hi-teal:#6db3bf;
+  --red:#ef4444;--red-s:rgba(239,68,68,.15);--teal:#5fd4c4;--teal-s:rgba(95,212,196,.15);
+  --text:#f0f9ff;--muted:#a9b4d6;--dim:#7480ab;
+  --hud-top:rgba(12,36,71,.93);--hud-bot:rgba(5,13,28,.93);--hud-border:#22d3ee;--hud-acc:#67e8f9;--hud-div:rgba(29,78,216,.55);
+}
+body{background:radial-gradient(1000px 520px at 50% -10%,#313a63 0%,var(--bg) 60%) fixed,var(--bg);font-size:15.5px}
+.hdr{background:rgba(28,34,64,.94);border-color:rgba(109,179,191,.25)}
+.nav{background:rgba(28,34,64,.96);border-color:rgba(109,179,191,.25)}
+.nb{color:#8e98c2;font-family:var(--f-b);font-weight:700;letter-spacing:.6px;font-size:10.5px}
+.nb.on{background:var(--cream);color:#232a47}
+.h-name{font-family:var(--f-d);font-size:13px;letter-spacing:1.5px}
+.h-title{color:var(--hi-teal)}
+.lv{font-size:22px;color:var(--cyan);text-shadow:0 0 16px rgba(34,211,238,.6)}
+.chip{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}
+button.chip{cursor:pointer}
+h2{font-family:var(--f-b);font-weight:800;font-size:18px;letter-spacing:.2px}
+.lbl{font-family:var(--f-d);font-size:9px;letter-spacing:2.4px;color:var(--hi-teal)}
+/* the System window */
+.win{background:linear-gradient(180deg,var(--hud-top),var(--hud-bot));border:1.5px solid rgba(34,211,238,.85);border-radius:18px;
+  box-shadow:0 0 22px rgba(0,163,255,.32),inset 0 0 14px rgba(56,189,248,.26);padding:18px 16px}
+.win::before{inset:auto;top:0;left:32%;right:32%;height:3px;border-radius:0 0 4px 4px;background:var(--hud-acc);box-shadow:0 0 12px var(--hud-acc)}
+.win::after{content:"";position:absolute;inset:6px;border:1px solid rgba(103,232,249,.22);border-radius:13px;pointer-events:none;
+  background:radial-gradient(circle,var(--hud-acc) 0 2px,transparent 2.5px) 0 0/8px 8px no-repeat,radial-gradient(circle,var(--hud-acc) 0 2px,transparent 2.5px) 100% 0/8px 8px no-repeat,
+  radial-gradient(circle,var(--hud-acc) 0 2px,transparent 2.5px) 0 100%/8px 8px no-repeat,radial-gradient(circle,var(--hud-acc) 0 2px,transparent 2.5px) 100% 100%/8px 8px no-repeat}
+.win>*{position:relative;z-index:1}
+.win.red{background:linear-gradient(180deg,rgba(58,12,14,.95),rgba(42,8,8,.95));border-color:#ef4444;box-shadow:0 0 24px rgba(239,68,68,.35),inset 0 0 14px rgba(248,113,113,.22)}
+.win.red::before{background:#f87171;box-shadow:0 0 12px #f87171}
+.win.red::after{border-color:rgba(248,113,113,.25);background:radial-gradient(circle,#f87171 0 2px,transparent 2.5px) 0 0/8px 8px no-repeat,radial-gradient(circle,#f87171 0 2px,transparent 2.5px) 100% 0/8px 8px no-repeat,radial-gradient(circle,#f87171 0 2px,transparent 2.5px) 0 100%/8px 8px no-repeat,radial-gradient(circle,#f87171 0 2px,transparent 2.5px) 100% 100%/8px 8px no-repeat}
+.tab{font-family:var(--f-d);font-size:8.5px;letter-spacing:1.6px;color:var(--sky);background:rgba(56,189,248,.08);border-color:rgba(56,189,248,.3)}
+.tab.v{color:#c4b5fd;background:rgba(160,132,255,.1);border-color:rgba(160,132,255,.3)}
+.tab.g{color:var(--gold);background:var(--gold-s);border-color:rgba(247,201,72,.35)}
+.tab.r{color:#fca5a5;background:var(--red-s);border-color:rgba(239,68,68,.4)}
+.sys{color:#cfe8ff;font-size:12.5px}.sys p span{color:var(--sky);opacity:.85}
+/* HUD header box */
+.hud-h{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 12px;max-width:300px;padding:13px 16px;border:1.5px solid rgba(34,211,238,.8);border-radius:10px;
+  background:radial-gradient(ellipse at 50% 50%,rgba(56,189,248,.2),rgba(12,36,71,.55) 70%);box-shadow:0 0 16px rgba(0,163,255,.3),inset 0 0 10px rgba(56,189,248,.2)}
+.hud-h .ex{width:24px;height:24px;line-height:1;padding-top:1px;border-radius:50%;border:1.5px solid var(--ice);display:grid;place-items:center;font-family:var(--f-b);font-weight:800;font-size:13px;flex-shrink:0}
+.hud-h .tt{font-family:var(--f-d);font-size:13px;letter-spacing:1.5px;color:var(--ice);text-shadow:0 0 10px rgba(56,189,248,.7)}
+.hud-h.red{border-color:#ef4444;background:radial-gradient(ellipse at 50% 50%,rgba(239,68,68,.22),rgba(42,8,8,.6) 70%);box-shadow:0 0 16px rgba(239,68,68,.35)}
+.hud-h.red .tt{text-shadow:0 0 10px rgba(248,113,113,.7)}
+.hud-sub{text-align:center;font-weight:700;font-size:14.5px;color:var(--ice)}
+.hud-div{height:1px;background:var(--hud-div);margin:12px 6%}
+.win.red .hud-div{background:rgba(239,68,68,.45)}
+.hud-foot{text-align:center;font-size:12px;color:var(--sky);margin-top:14px}
+.win.red .hud-foot{color:#f87171}
+/* quest rows like the System */
+.counter{background:transparent;border:1px solid transparent;padding:9px 10px;gap:10px;margin-top:4px}
+.counter.sel{border-color:rgba(56,189,248,.55);background:rgba(29,78,216,.18)}
+.counter.done{background:transparent;border-color:transparent}
+.cbx{width:18px;height:18px;border-radius:5px;border:1.5px solid rgba(240,249,255,.75);display:grid;place-items:center;font-size:11px;flex-shrink:0;color:#04121f}
+.counter.done .cbx{background:var(--sky);border-color:var(--sky)}
+.c-l{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:8px}
+.c-n{font-weight:600;font-size:14.5px}.counter.sel .c-n{font-weight:800}
+.c-v{font-family:var(--f-m);font-size:13px;color:var(--ice)}
+.counter.done .c-n,.counter.done .c-v{color:var(--sky)}
+.mini{grid-column:1/-1;height:3px}.mini i{background:var(--sky)}
+.stp{min-width:40px;height:34px;border-radius:9px;border-color:rgba(56,189,248,.45);color:var(--sky);background:rgba(56,189,248,.1)}
+.ring{width:96px;height:96px;background:conic-gradient(var(--cyan) calc(var(--p)*1%),rgba(34,211,238,.12) 0)}
+.ring .pct{font-family:var(--f-d);font-size:17px}.ring .cd{font-size:9px}
+.dq-name{font-family:var(--f-b);font-weight:800}
+.btn{font-family:var(--f-b);font-weight:800;letter-spacing:.8px;background:rgba(255,255,255,.06);border-color:var(--glow)}
+.btn.p{background:linear-gradient(180deg,#67e8f9,#22d3ee);border-color:#67e8f9;color:#04121f;box-shadow:0 0 16px rgba(34,211,238,.45)}
+.btn.r{color:#fca5a5;border-color:#ef4444;background:var(--red-s)}
+.t-v{font-family:var(--f-d);font-size:16px}.big{font-family:var(--f-d);font-size:28px;letter-spacing:1px}
+.timer{color:var(--cyan)}
+.lic .nm{font-family:var(--f-d);font-size:17px;letter-spacing:1px}.lic .rk{font-family:var(--f-d);font-size:12px}
+.g-n{font-family:var(--f-b);font-weight:800;font-size:16px}
+.rk-b{font-family:var(--f-d);font-size:11px}.lb .rb{font-family:var(--f-d);font-size:10px}
+.duel .sc{font-family:var(--f-d);font-size:24px}
+.disp{font-family:var(--f-d)}
+.stg b{font-family:var(--f-d);font-size:12px}
+/* gates v3 */
+.gate{background:linear-gradient(180deg,rgba(12,36,71,.85),rgba(5,13,28,.85));border:1px solid rgba(34,211,238,.45);box-shadow:0 0 14px rgba(0,163,255,.18)}
+.gate .orb{font-family:var(--f-d);font-size:15px;background:radial-gradient(circle at 50% 45%,rgba(34,211,238,.6),rgba(34,211,238,.08) 62%,transparent 70%);border-color:rgba(34,211,238,.7)}
+.gate.redg{border-color:rgba(239,68,68,.6);background:linear-gradient(180deg,rgba(58,12,14,.9),rgba(42,8,8,.9));box-shadow:0 0 14px rgba(239,68,68,.22)}
+.gate.redg .orb{background:radial-gradient(circle at 50% 45%,rgba(239,68,68,.65),rgba(239,68,68,.08) 62%,transparent 70%);border-color:rgba(239,68,68,.8);box-shadow:0 0 20px rgba(239,68,68,.4)}
+.gate.inst .orb{background:radial-gradient(circle at 50% 45%,rgba(160,132,255,.6),rgba(160,132,255,.08) 62%,transparent 70%);border-color:rgba(160,132,255,.8);box-shadow:0 0 20px rgba(160,132,255,.35)}
+.gate.inst{border-color:rgba(160,132,255,.5)}
+.gate.spec .orb{background:radial-gradient(circle at 50% 45%,rgba(247,201,72,.55),rgba(247,201,72,.08) 62%,transparent 70%);border-color:rgba(247,201,72,.8);box-shadow:0 0 18px rgba(247,201,72,.3)}
+.gate.spec{border-color:rgba(247,201,72,.45)}
+.g-ty{font-family:var(--f-d);font-size:8.5px;letter-spacing:1.4px;margin-bottom:3px}
+.g-ty.cyan{color:var(--sky)}.g-ty.red{color:#f87171}.g-ty.vio{color:#c4b5fd}.g-ty.gold{color:var(--gold)}
+.g-lore{font-size:12px;color:var(--dim);font-style:italic;margin-top:2px}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.legend div{padding:10px;border-radius:12px;border:1px solid var(--border);background:rgba(255,255,255,.03);font-size:12.5px;color:var(--muted)}
+.legend b{display:block;font-family:var(--f-d);font-size:9px;letter-spacing:1.3px;margin-bottom:4px}
+</style>
+
+<!-- HEADER -->
+<header class="hdr">
+  <div class="hdr-in">
+    <div class="emblem" id="hEmb" aria-hidden="true"></div>
+    <div class="h-info">
+      <div class="h-name" id="hName">Muiz</div>
+      <div class="h-title" id="hTitle">Shadow Hunter · Rank E</div>
+      <div class="bar"><i id="hXpBar"></i></div>
+      <div class="h-meta"><span id="hXp">0 / 500 XP</span><span id="hNext">Next: D</span></div>
+    </div>
+    <div class="h-right">
+      <div class="lv" id="hLv">1</div><div class="lv-l">LEVEL</div>
+      <div class="chips"><button class="chip g" id="hGold" aria-label="Open shop">◈ 0</button><span class="chip s" id="hStreak">🔥 0</span></div>
+    </div>
+  </div>
+</header>
+
+<main><div class="wrap">
+
+<!-- HOME -->
+<section class="view on" id="v-home">
+  <div class="win" id="sysWin"><span class="tab v">◆ SYSTEM</span><div class="sys" id="sysMsgs"></div></div>
+
+  <div class="win red" id="penaltyWin" hidden>
+    <div class="hud-h red"><span class="ex">!</span><span class="tt">PENALTY QUEST</span></div>
+    <div class="hud-sub">[Survive the Penalty Zone]</div>
+    <div class="hud-div"></div>
+    <p class="sub center" style="margin:0 0 6px" id="penDesc">Yesterday's Daily Quest was not cleared. Survive 15 minutes of brisk walking.</p>
+    <div class="timer rest" id="penTimer" style="color:var(--red);text-shadow:0 0 24px rgba(255,107,122,.5)">15:00</div>
+    <div class="row" style="margin-top:10px"><button class="btn r full" id="penBtn">Enter the Penalty Zone</button></div>
+    <div class="hud-foot">Warning: rewards stay locked until you return. Surviving grants +3 stat points and a loot box — no recovery.</div>
+  </div>
+
+  <div class="win">
+    <div class="hud-h"><span class="ex">!</span><span class="tt">QUEST INFO</span></div>
+    <div class="hud-sub">[Preparation to Become Powerful]</div>
+    <div class="hud-div"></div>
+    <div class="portal">
+      <div class="ring" id="dqRing"><div><div class="pct" id="dqPct">0%</div><div class="cd" id="dqCd">RESET 00:00:00</div></div></div>
+      <div class="dq-head">
+        <div class="dq-name">Daily Quest</div>
+        <div class="dq-meta" id="dqRankNote">E-Rank set · counts all day</div>
+        <div class="dq-meta">Reward: Recovery · +3 stat pts · Loot box</div>
+      </div>
+    </div>
+    <div id="dqList"></div>
+    <button class="btn g full" id="claimBtn" style="margin-top:12px" disabled>Complete all to claim</button>
+    <div class="hidden-q" id="hiddenQ">🔒 <span>??? Hidden quest — unlocks at C-Rank</span></div>
+    <div class="hud-foot">Caution: incomplete daily goals trigger the Penalty Zone.</div>
+  </div>
+
+  <div class="win">
+    <span class="tab v">◆ STEALTH MODE · FASTING</span>
+    <div class="portal">
+      <div class="ring v" id="fRing"><div><div class="pct" id="fHrs">0.0h</div><div class="cd" id="fState">NOT FASTING</div></div></div>
+      <div class="dq-head">
+        <div class="dq-name" id="fTitle">Fast not started</div>
+        <div class="dq-meta" id="fMeta">Auto-starts at 20:00 cut-off</div>
+        <div class="dq-meta" id="fWater">Water during fast: 0 / 4 cups</div>
+      </div>
+    </div>
+    <div class="stages" id="fStages"></div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn" style="flex:1" id="fStart">Last bite</button>
+      <button class="btn p" style="flex:1" id="fBreak">Break fast</button>
+    </div>
+    <button class="btn ghost full" style="margin-top:8px" id="fSos">Hunger SOS · 1 date or 1 egg (no penalty)</button>
+  </div>
+
+  <div class="win">
+    <span class="tab r">◆ BOSS</span>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+      <h2 id="bName">The First Kilo</h2><span class="mono gold" style="font-size:12px" id="bXp">+150 XP</span>
+    </div>
+    <p class="sub" id="bLore"></p>
+    <div class="hp"><i id="bHp"></i></div>
+    <div class="h-meta"><span id="bHpTxt">HP 1.0 / 1.0 kg</span><span id="bAvg">7-day avg 86.0 kg</span></div>
+    <div class="row" style="margin-top:10px">
+      <input class="inp" id="wIn" type="number" inputmode="decimal" step="0.1" placeholder="Today's weight (kg)" aria-label="Today's weight in kg">
+      <button class="btn p" id="wBtn">Log</button>
+    </div>
+  </div>
+
+  <div class="lbl">Side quests · build your shadows</div>
+  <div class="win" style="padding:8px" id="sideList"></div>
+
+  <div class="win">
+    <span class="tab g">◆ NIGHTLY REPORT</span>
+    <h2>Report to the System</h2>
+    <p class="sub" style="margin:4px 0 12px">Journal your day (+25 XP), then copy the report for Claude's nightly check.</p>
+    <button class="btn p full" id="jOpen">Open journal</button>
+  </div>
+</section>
+
+<!-- GATES -->
+<section class="view" id="v-gates">
+  <div class="win"><span class="tab v">◆ SYSTEM</span><div class="sys"><p><span>[GATES]</span>Every workout is a gate, ranked by threat from E to S across the atolls.</p><p><span>[RULE]</span>Gates above your rank stay sealed. Red Gates seal on entry.</p></div></div>
+  <div id="gateList" style="display:flex;flex-direction:column;gap:10px"></div>
+  <div id="session" hidden></div>
+</section>
+
+<!-- VITALS -->
+<section class="view" id="v-vitals">
+  <div class="win">
+    <span class="tab">◆ HYDRATION</span>
+    <div style="display:flex;align-items:flex-end;gap:12px">
+      <div><div class="disp cyan" style="font-size:44px;font-weight:800;line-height:1" id="cupN">0</div><div class="sub" id="cupT">/ 12 cups · 3.0 L</div></div>
+      <div style="flex:1"><div class="bar" style="height:9px"><i id="cupBar"></i></div><div class="mono" style="font-size:11px;color:var(--muted);margin-top:5px" id="cupS">DEHYDRATED — DRINK NOW</div></div>
+    </div>
+    <div class="cups" id="cups"></div>
+    <div class="row"><button class="btn p" style="flex:1" id="cupAdd">+ Cup (250 ml)</button><button class="btn" id="cupRem">−</button></div>
+    <div class="seg" style="margin-top:10px" role="group" aria-label="Day type"><button id="dtT" class="on">Training day · 12</button><button id="dtR">Rest day · 10</button></div>
+  </div>
+  <div class="win" style="padding:8px">
+    <div class="item" data-h="morning"><div class="ck"></div><div class="it-t"><div class="it-n">500 ml on waking</div><div class="it-d">First thing, before coffee</div></div><div class="xp">+10</div></div>
+    <div class="item" data-h="lemon"><div class="ck"></div><div class="it-t"><div class="it-n">One glass of lemon water</div><div class="it-d">Helps keep uric acid down</div></div><div class="xp">+5</div></div>
+  </div>
+  <div class="win">
+    <span class="tab v">◆ XP RULES</span>
+    <div class="sys">
+      <p><span>[WATER]</span>+5 XP per cup up to target · +30 at target</p>
+      <p><span>[BUFF]</span>Target before 17:00 → HYDRATED: +10% XP all day</p>
+      <p><span>[FAST]</span>12h +20 · 16h +40 · 18h +60 · 20h +80 (max)</p>
+      <p><span>[GUARD]</span>Fast XP needs ≥ 4 cups during the fast. Break any fast at 24h.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HUNTER -->
+<section class="view" id="v-hunter">
+  <div class="win lic">
+    <span class="tab g">◆ HUNTER LICENSE</span>
+    <div class="av"><div id="licEmb"></div></div>
+    <div class="nm" id="licName">Muiz</div>
+    <div class="cl">LV <span id="licLv">1</span> · SHADOW HUNTER</div>
+    <div class="rk" id="licRank">RANK: E</div>
+    <div class="grid3">
+      <div class="tile"><div class="t-l">Gold</div><div class="t-v gold" id="licGold">0</div></div>
+      <div class="tile"><div class="t-l">Streak</div><div class="t-v" id="licStreak">0</div></div>
+      <div class="tile"><div class="t-l">Shields</div><div class="t-v teal" id="licSh">1</div></div>
+    </div>
+    <div class="lbl" style="margin-top:14px">Active buffs</div>
+    <div class="buffs" id="buffs"></div>
+    <button class="btn g full" style="margin-top:14px" id="licShop">Open Hunter's Shop</button>
+  </div>
+
+  <div class="win">
+    <span class="tab">◆ ATTRIBUTES</span>
+    <div style="display:flex;justify-content:space-between;align-items:center"><p class="sub">Base = real progress. Points = training focus.</p><span class="chip g" id="spts">0 pts</span></div>
+    <div id="attrs" style="margin-top:6px"></div>
+  </div>
+
+  <div class="win">
+    <span class="tab v">◆ SKILL WEB</span>
+    <svg class="web" id="web" viewBox="0 0 320 328" role="img" aria-label="Skill web"></svg>
+  </div>
+
+  <div class="win">
+    <span class="tab v">◆ SHADOW ARMY</span>
+    <p class="sub">A habit kept 30 days rises as a shadow, and runs on autopilot.</p>
+    <div id="shadows" style="margin-top:6px"></div>
+  </div>
+
+  <div class="win">
+    <span class="tab g">◆ RANK PATH</span>
+    <div class="ranks" id="ranks"></div>
+  </div>
+
+  <div class="win">
+    <span class="tab">◆ BODY SCAN · MAY 2026</span>
+    <div class="grid3">
+      <div class="tile"><div class="t-l">Weight</div><div class="t-v red" id="scW">86<small>kg</small></div><div class="t-s">Goal 58</div></div>
+      <div class="tile"><div class="t-l">Visc. fat</div><div class="t-v red">13</div><div class="t-s">Target &lt; 8</div></div>
+      <div class="tile"><div class="t-l">Waist</div><div class="t-v gold">102.7</div><div class="t-s">Target 80</div></div>
+    </div>
+  </div>
+
+  <div class="win">
+    <span class="tab">◆ DEMO CONTROLS</span>
+    <p class="sub" style="margin-bottom:10px">Prototype only — test the System's reactions.</p>
+    <div class="row"><button class="btn" id="dMiss">Simulate missed day</button><button class="btn" id="dFill">Fill daily quest</button><button class="btn" id="dXp">+400 XP</button><button class="btn r" id="dReset">Reset data</button></div>
+  </div>
+</section>
+
+<!-- GUILD -->
+<section class="view" id="v-guild">
+  <div class="win"><span class="tab v">◆ SYSTEM</span><div class="sys"><p><span>[GUILD]</span>Hunters grow faster together. Effort is shared — your body stays private.</p><p><span>[DEMO]</span>Sample friends below. Real guilds use Google sign-in (Firebase).</p></div></div>
+  <div class="win">
+    <span class="tab" style="color:var(--teal);background:var(--teal-s);border-color:rgba(47,224,192,.4)">◆ GUILD</span>
+    <div class="g-hd"><div class="g-em"><span style="font-size:24px">🌊</span></div><div style="flex:1;min-width:0"><h2>Reef Raiders</h2><div class="sub">5 / 12 hunters · Guild Master: <span id="gGm">Muiz</span></div></div></div>
+    <div class="row" style="margin-top:12px"><div class="code">REEF7Q</div><button class="btn" id="gCopy">Invite</button></div>
+  </div>
+  <div class="win">
+    <span class="tab r">◆ GUILD RAID · WEEKLY</span>
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><h2>Rannamaari · Sea Demon</h2><span class="mono" style="font-size:11px;color:var(--muted)" id="gRaidT">resets Sat 04:00</span></div>
+    <p class="sub">Daily Quest 10 · Gate 15 · Clean fast 5 · Water target 5 · Penalty survived 5</p>
+    <div class="hp"><i id="gRaidHp"></i></div>
+    <div class="h-meta"><span id="gRaidTxt">HP</span><span id="gRaidMe">Your damage 0</span></div>
+    <div class="sys" style="margin-top:10px" id="gTop"></div>
+  </div>
+  <div class="win">
+    <span class="tab g">◆ LEADERBOARD · THIS WEEK</span>
+    <div class="seg" id="gSeg" style="margin-bottom:10px"><button class="on" data-m="xp">XP</button><button data-m="streak">Streak</button><button data-m="gates">Gates</button><button data-m="quests">Quests</button></div>
+    <div id="gBoard"></div>
+    <p class="note" style="text-align:left">● = Daily Quest claimed today. No weight boards — ever.</p>
+  </div>
+  <div class="win">
+    <span class="tab r">◆ RIVAL DUEL · 7 DAYS</span>
+    <p class="sub" style="margin-bottom:10px">Metric: Daily Quests claimed · Winner +500 gold · both +100 XP</p>
+    <div class="duel"><div><div class="sc cyan" id="dMe">0</div><div class="mono" style="font-size:11px" id="dMeN">YOU</div></div><div class="vs">VS</div><div><div class="sc gold">3</div><div class="mono" style="font-size:11px">NASH</div></div></div>
+    <div class="bar" style="margin-top:12px"><i style="width:43%"></i></div><p class="note">Day 3 of 7</p>
+  </div>
+  <div class="win">
+    <span class="tab v">◆ HUNTER FEED</span>
+    <div id="gFeed"></div>
+  </div>
+</section>
+
+<!-- SHOP -->
+<section class="view" id="v-shop">
+  <div class="win"><span class="tab g">◆ HUNTER'S SHOP</span><div style="display:flex;justify-content:space-between;align-items:center"><p class="sub">Spend gold on real rewards. No stats for sale — strength is earned.</p><span class="chip g" id="shopGold" style="font-size:14px">◈ 0</span></div></div>
+  <div id="shopList" style="display:flex;flex-direction:column;gap:10px"></div>
+  <div class="win">
+    <span class="tab">◆ ADD YOUR OWN REWARD</span>
+    <div class="row"><input class="inp" id="rwName" placeholder="e.g. New gym shorts" aria-label="Reward name"><input class="inp" id="rwCost" type="number" inputmode="numeric" placeholder="Gold" style="max-width:96px" aria-label="Gold cost"><button class="btn p" id="rwAdd">Add</button></div>
+  </div>
+  <div class="lbl">Inventory</div>
+  <div class="win" style="padding:8px" id="inv"></div>
+</section>
+
+</div></main>
+
+<nav class="nav"><div class="nav-in" id="nav">
+  <button class="nb on" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v6c0 5 4 8 9 9 5-1 9-4 9-9V7z"/><path d="m9 12 2 2 4-4"/></svg>Quest</button>
+  <button class="nb" data-v="gates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>Gates</button>
+  <button class="nb" data-v="vitals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7S5 10 5 15a7 7 0 0 0 14 0c0-5-7-12.3-7-12.3z"/></svg>Vitals</button>
+  <button class="nb" data-v="hunter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 17c.8-1.8 2-2.6 3.5-2.6s2.7.8 3.5 2.6M15 10h3M15 14h3"/></svg>Hunter</button>
+  <button class="nb" data-v="guild"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3.5 19c.8-3 3-4.6 5.5-4.6s4.7 1.6 5.5 4.6M14.5 14.6c.8-.4 1.6-.6 2.5-.6 2 0 3.6 1.2 4.2 3.6"/></svg>Guild</button>
+</div></nav>
+
+<!-- OVERLAYS -->
+<div class="ov" id="onb" hidden><div class="win center" id="onbBody"></div></div>
+<div class="ov" id="modal" hidden><div class="win" id="modalBody"></div></div>
+
+<script>
+/* ========= DATA ========= */
+const RANKS=['E','D','C','B','A','S','N','M'];
+const RANK_INFO={
+ E:{t:'Awakened',d:'Day 1 · 86 kg · the weakest hunter',kg:86},
+ D:{t:'Gate Walker',d:'≤ 81 kg · 14-day streak · Phase 1 done',kg:81},
+ C:{t:'Dungeon Raider',d:'≤ 76 kg · waist ≤ 96 cm · full push-ups',kg:76},
+ B:{t:'Raid Leader',d:'≤ 70 kg · waist ≤ 90 · 60-day streak — the wall',kg:70},
+ A:{t:'Shadow Elite',d:'≤ 64 kg · waist ≤ 85 · 30 s hollow hold',kg:64},
+ S:{t:'S-Rank Hunter',d:'≤ 58 kg · waist ≤ 80 · frog stand / L-sit',kg:58},
+ N:{t:'National Level',d:'Hold S for 6 months · 2nd skill · 5 km run',kg:58},
+ M:{t:'Monarch',d:'1 year at S — the System is no longer needed',kg:58}
+};
+const DQ={
+ E:{push:[30,'Incline push-ups','reps'],core:[180,'Plank / dead bug','sec'],legs:[40,'Sit-to-stands','reps'],walk:[3,'Walk','km']},
+ D:{push:[50,'Incline push-ups','reps'],core:[240,'Plank / dead bug','sec'],legs:[60,'Squats','reps'],walk:[5,'Walk','km']},
+ C:{push:[50,'Push-ups','reps'],core:[300,'Plank / hollow','sec'],legs:[80,'Squats','reps'],walk:[6,'Brisk walk','km']},
+ B:{push:[75,'Push-ups','reps'],core:[75,'Sit-ups','reps'],legs:[100,'Squats','reps'],walk:[5,'Run-walk','km']},
+ A:{push:[100,'Push-ups','reps'],core:[100,'Sit-ups','reps'],legs:[100,'Squats','reps'],walk:[8,'Run','km']},
+ S:{push:[100,'Push-ups','reps'],core:[100,'Sit-ups','reps'],legs:[100,'Squats','reps'],walk:[10,'Run','km']}
+};
+const STEP={reps:[1,5],sec:[10,30],km:[.5,1]};
+const BOSSES=[
+ {n:'The First Kilo',from:86,to:85,xp:150,g:100,l:'Every gate opens with one step.'},
+ {n:'Roti Golem',from:85,to:81,xp:300,g:200,l:'Built from midnight flatbread. Weak to vegetables.'},
+ {n:'Midnight Snack Wraith',from:81,to:76,xp:400,g:300,l:'Feeds after 20:00. Starves when the kitchen closes.'},
+ {n:'Visceral Hydra',from:76,to:70,xp:600,g:400,l:'Coils around the organs. Each head falls to walking.'},
+ {n:'Insulin Knight',from:70,to:64,xp:800,g:500,l:'Armour of sugar. Muscle pierces it.'},
+ {n:'Guardian of the Last Gate',from:64,to:58,xp:1200,g:800,l:'The final six. Patience is the weapon.'}
+];
+const GATES=[
+ {r:'E',t:'normal',n:'Artificial Beach Gate',place:'Malé',d:'Full Body A · 5 missions · ~35 min',lore:'Every Malé hunter takes the first step here.',xp:100,g:60},
+ {r:'D',t:'normal',n:'Villimalé Gate',place:'Villimalé',d:'Full Body B · 6 missions + stair intervals',lore:'Quiet lanes, steep progress.',xp:150,g:90},
+ {r:'C',t:'normal',n:'Maafushi Gate',place:'Kaafu Atoll',d:'Upper raid · beyond-failure sets',lore:'Where the raids get serious.',xp:220,g:130},
+ {r:'C',t:'normal',n:'Thoddoo Gate',place:'Alif Alif Atoll',d:'Lower raid · stair finisher',lore:'Farm-island legs, built slowly.',xp:220,g:130},
+ {r:'B',t:'normal',n:'Dhiffushi Gate',place:'Kaafu Atoll',d:'Skill + strength · run-walk unlocked',lore:'The wall. Most hunters stop before this shore.',xp:300,g:180},
+ {r:'B',t:'red',n:'Fuvahmulah Red Gate',place:'Gnaviyani',d:'Seals on entry · no pause · ×2 rewards',lore:'Tiger-shark waters. You leave when it is done.',xp:600,g:360},
+ {r:'A',t:'normal',n:'Hanifaru Gate',place:'Baa Atoll',d:'Unilateral power · tempo · holds',lore:'Where the mantas gather — and the elite train.',xp:400,g:250},
+ {r:'A',t:'red',n:'Addu Red Gate',place:'Seenu Atoll',d:'Seals on entry · the southern trial · ×2',lore:'The far south does not forgive pauses.',xp:800,g:500},
+ {r:'S',t:'normal',n:'Vaadhoo — Sea of Stars',place:'Raa Atoll',d:'The original 100 · 100 · 100 · 10 km',lore:'The shore that glows. Only S-Rank hunters see it.',xp:600,g:400}
+];
+const SPECIAL=[
+ {ic:'⚜',n:'Kandu Trial — Job Change',ty:'JOB CHANGE QUEST',d:'End of each phase: re-test your base stats. Pass to unlock the next gates.',st:'Phase 1 · week 1 of 4'},
+ {ic:'⛱',n:'Hulhumalé Central Park',ty:'SAFE ZONE · DELOAD',d:'Every 8th week: 2 sets, stop 3 reps early, extra walking.',st:'Opens week 8'},
+ {ic:'◎',n:'The Hidden Lagoon',ty:'DOUBLE DUNGEON',d:'From C-Rank, a secret chamber may appear after clearing a gate (10%). Optional bonus mission, rare loot.',st:'Unlocks at C-Rank'}
+];
+const INSTANCES=[
+ {r:'E',n:'Sinamalé Bridge Run',d:'Bridge walk intervals · 2× gold',lore:'Opened only with a System key.'},
+ {r:'D',n:'Kuda Bandos Instance',d:'Beach circuit · 2× gold'},
+ {r:'C',n:'Banana Reef Instance',d:'Stair + hold gauntlet · 2× gold'}
+];
+const MISSIONS=[
+ {n:'Sit-to-Stand (chair)',sets:2,rx:'2 × 10–15',def:12,rest:90,setup:'Stand in front of a chair, feet shoulder width.',cues:'Hips back, sit slowly (3 s), touch — don\'t flop. Stand by pushing the floor away.',safe:'Knee pain must stay ≤ 2/10.'},
+ {n:'Incline Push-up (table)',sets:2,rx:'2 × 8–15',def:10,rest:90,setup:'Hands on a sturdy counter/table edge, body straight.',cues:'Chest to the edge, elbows 45°, squeeze glutes.',safe:'Make sure the surface cannot slide.'},
+ {n:'Table Row',sets:2,rx:'2 × 8–12',def:8,rest:90,setup:'Lie under a STURDY table, grip the edge, knees bent.',cues:'Pull chest to the edge, elbows toward hips, no shrugging.',safe:'Test the table first. A low park bar is safer.'},
+ {n:'Glute Bridge',sets:2,rx:'2 × 12–20',def:15,rest:60,setup:'On your back, knees bent, feet close to glutes.',cues:'Push through heels, hips up, squeeze 2 s. Ribs down.',safe:'Very safe for knees and the thigh nerve.'},
+ {n:'Dead Bug',sets:2,rx:'2 × 6–10 each side',def:8,rest:60,setup:'On your back, arms up, knees at 90° over hips.',cues:'Lower back stays pressed down. Extend opposite arm + leg slowly.',safe:'Thigh-nerve friendly core.'}
+];
+const SIDE=[
+ {id:'roti',n:'Zero rotis today',d:'Swap for extra vegetables',xp:20,ic:'🫓'},
+ {id:'cutoff',n:'Nothing after 20:00',d:'Water, black tea, magnesium only',xp:15,ic:'🌙'},
+ {id:'protein',n:'Protein first in the meal',d:'Chicken thighs / eggs / fish first',xp:10,ic:'🍗'},
+ {id:'pmwalk',n:'Post-meal walk 10–15 min',d:'Blunts the blood-sugar spike',xp:15,ic:'🚶'},
+ {id:'phone',n:'Phone off by 23:00',d:'Recovery happens in deep sleep',xp:15,ic:'📵'},
+ {id:'supps',n:'Supplement stack',d:'B-complex AM · D3 with meal · Mg at night',xp:10,ic:'💊'}
+];
+const SHOP=[
+ {id:'rest',n:'Rest Day Pass',d:'Excuse one Daily Quest — streak kept, no rewards',p:800,r:'u',ic:'🛌',use:true},
+ {id:'shield',n:'Streak Shield',d:'+1 shield (max 2)',p:600,r:'r',ic:'🛡️',use:true},
+ {id:'t_gate',n:'Title: Gate Walker',d:'Cosmetic license title',p:300,r:'c',ic:'🏷️'},
+ {id:'frame',n:'Abyssal license frame',d:'Cosmetic license ring',p:1000,r:'r',ic:'💠'},
+ {id:'manga',n:'New anime / manga volume',d:'Real reward',p:1200,r:'r',ic:'📘'},
+ {id:'family',n:'Family day out',d:'Real reward · protein-first order',p:3000,r:'l',ic:'🏝️'},
+ {id:'shoes',n:'New running shoes',d:'Real reward · for the 10 km days',p:5000,r:'l',ic:'👟'}
+];
+
+/* ========= STATE ========= */
+const KEY='hunterProtocol.v2';
+const fresh=()=>({onb:false,name:'Muiz',level:1,xp:0,gold:0,rank:'E',pts:0,focus:{STR:0,AGI:0,VIT:0,INT:0,SEN:0},
+ shields:1,streak:0,best:0,day:null,dq:{push:0,core:0,legs:0,walk:0,claimed:false,excused:false},
+ cups:0,trainDay:true,h:{morning:false,lemon:false},cupXp:0,targetXp:false,buffHyd:false,
+ fast:{start:null,awarded:[],cups:0},pen:{active:false,start:null,done:false},
+ weights:[86],boss:0,side:{},habits:{roti:0,cutoff:0,protein:0,pmwalk:0,phone:0,supps:0},
+ st:{gates:0,km:0,hydro:0,journals:0,fasts:0},inv:[],custom:[],journal:null,sess:null});
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){S=fresh()}
+S=Object.assign(fresh(),S);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ========= HELPERS ========= */
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const gameDay=(d=new Date())=>{const x=new Date(d.getTime()-4*3600e3);return x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate())};
+const xpNeed=l=>400+100*l;
+const rankIdx=()=>RANKS.indexOf(S.rank);
+const dqCfg=()=>DQ[RANKS[Math.min(rankIdx(),5)]];
+const cupTarget=()=>S.trainDay?12:10;
+function toast(t,c){const el=document.createElement('div');el.className='toast';el.textContent=t;if(c)el.style.borderColor=el.style.color=c;document.body.appendChild(el);setTimeout(()=>el.remove(),1450)}
+function gainXP(a,src){
+  if(!a)return;const mult=S.buffHyd?1.1:1;a=Math.round(a*mult);
+  S.xp+=a;toast('+'+a+' XP'+(src?' · '+src:''));
+  while(S.xp>=xpNeed(S.level)){S.xp-=xpNeed(S.level);S.level++;S.pts+=2;levelUp()}
+  save();renderHeader();
+}
+function loseXP(a){S.xp=Math.max(0,S.xp-Math.round(a));save();renderHeader()}
+function gainGold(g){S.gold+=g;save();renderHeader()}
+function openModal(html){$('modalBody').innerHTML=html;$('modal').hidden=false}
+function closeModal(){$('modal').hidden=true}
+$('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+function levelUp(){setTimeout(()=>openModal(`<div class="center"><span class="tab">◆ SYSTEM</span><div class="big">LEVEL UP</div>
+ <p class="mono gold" style="letter-spacing:3px;margin:6px 0 14px">LEVEL ${S.level} REACHED</p><p class="sub">+2 stat points added. Allocate them on your Hunter license.</p>
+ <button class="btn p full" style="margin-top:16px" onclick="closeModal()">Continue</button></div>`),350)}
+
+/* ========= DAY ROLLOVER ========= */
+function rollover(){
+  const k=gameDay();if(!S.day){S.day=k;save();return}
+  if(S.day===k)return;
+  // finalise previous day
+  const ok=S.dq.claimed||S.dq.excused;
+  if(ok){S.streak++;S.best=Math.max(S.best,S.streak)}
+  else{S.pen={active:true,start:null,done:false};if(S.shields>0){S.shields--}else{S.streak=0}}
+  if(S.cups>=cupTarget())S.st.hydro++;
+  SIDE.forEach(q=>{S.habits[q.id]=S.side[q.id]?S.habits[q.id]+1:0});
+  S.day=k;S.dq={push:0,core:0,legs:0,walk:0,claimed:false,excused:false};S.cups=0;S.cupXp=0;S.targetXp=false;S.buffHyd=false;
+  S.h={morning:false,lemon:false};S.side={};S.journal=null;save();
+}
+
+/* ========= HEADER ========= */
+function emblemSVG(size){return `<svg width="${size}" height="${size}" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="eg${size}" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#6fe0ff"/><stop offset="1" stop-color="#a084ff"/></linearGradient></defs>
+ <path d="M30 8a16 16 0 1 0 10 28A13 13 0 1 1 30 8z" fill="url(#eg${size})"/><path d="M8 33c4-3 8-3 12 0s8 3 12 0 8-3 9-1" stroke="#f7c948" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>`}
+function renderHeader(){
+  const r=S.rank,ri=rankIdx();
+  $('hEmb').innerHTML=emblemSVG(30)+`<b>${r}</b>`;
+  $('hName').textContent=S.name;
+  $('hTitle').textContent='Shadow Hunter · Rank '+(r==='N'?'National Level':r==='M'?'Monarch':r);
+  $('hXpBar').style.width=(S.xp/xpNeed(S.level)*100)+'%';
+  $('hXp').textContent=S.xp+' / '+xpNeed(S.level)+' XP';
+  $('hNext').textContent=ri<7?'Next: '+RANK_INFO[RANKS[ri+1]].t:'Beyond rank';
+  $('hLv').textContent=S.level;$('hGold').textContent='◈ '+S.gold.toLocaleString();$('hStreak').textContent='🔥 '+S.streak;
+}
+
+/* ========= HOME ========= */
+function sysMsgs(){
+  const m=[];const h=new Date().getHours();
+  if(S.pen.active&&!S.pen.done)m.push(['ALERT','Penalty Zone active. Survive it to unlock rewards.']);
+  else m.push(['SYSTEM','The Daily Quest has arrived. It cannot be declined.']);
+  if(h>=17&&S.cups<cupTarget()/2)m.push(['WATER','Uric acid clears with water. Drink 2 cups now.']);
+  if(S.fast.start&&(Date.now()-S.fast.start)/36e5>=24)m.push(['GUARD','24 hours reached. Break your fast now.']);
+  if(S.buffHyd)m.push(['BUFF','HYDRATED active: +10% XP today.']);
+  if(m.length<3)m.push(['RANK','Next rank: '+(rankIdx()<7?RANK_INFO[RANKS[rankIdx()+1]].d:'—')]);
+  $('sysMsgs').innerHTML=m.map(x=>`<p><span>[${x[0]}]</span>${x[1]}</p>`).join('');
+}
+function dqPct(){const c=dqCfg();return ['push','core','legs','walk'].reduce((a,k)=>a+Math.min(1,S.dq[k]/c[k][0]),0)/4}
+function renderDQ(){
+  const c=dqCfg();const rk=RANKS[Math.min(rankIdx(),5)];const firstOpen=['push','core','legs','walk'].find(k=>S.dq[k]<c[k][0]);
+  $('dqRankNote').textContent=rk+'-Rank set · counts all day';
+  $('dqList').innerHTML=['push','core','legs','walk'].map(k=>{const [t,n,u]=c[k];const v=S.dq[k];const d=v>=t;const [a,b]=STEP[u];
+   const fmt=x=>u==='km'?x.toFixed(1):x;
+   return `<div class="counter ${d?'done':''} ${k===firstOpen?'sel':''}"><span class="cbx">${d?'✓':''}</span><div class="c-l"><div class="c-n">${n}</div><div class="c-v">[${fmt(v)}/${fmt(t)}${u==='km'?' km':u==='sec'?' s':''}]</div><div class="mini"><i style="width:${Math.min(100,v/t*100)}%"></i></div></div>
+   <button class="stp" data-k="${k}" data-a="${a}" aria-label="Add ${a} ${u}">+${a}</button><button class="stp" data-k="${k}" data-a="${b}" aria-label="Add ${b} ${u}">+${b}</button></div>`}).join('');
+  const p=dqPct();$('dqRing').style.setProperty('--p',p*100);$('dqPct').textContent=Math.round(p*100)+'%';
+  const cb=$('claimBtn');const locked=S.pen.active&&!S.pen.done;
+  if(S.dq.claimed){cb.disabled=true;cb.textContent='Claimed ✓ — see you tomorrow'}
+  else if(S.dq.excused){cb.disabled=true;cb.textContent='Rest Day Pass used ✓'}
+  else if(locked){cb.disabled=true;cb.textContent='Locked — clear the Penalty Zone'}
+  else if(p>=1){cb.disabled=false;cb.textContent='Claim rewards'}
+  else{cb.disabled=true;cb.textContent='Complete all to claim'}
+  const hq=$('hiddenQ');
+  if(rankIdx()>=2){const dbl=['push','core','legs','walk'].every(k=>S.dq[k]>=c[k][0]*2);hq.innerHTML=dbl?'✨ <span class="gold">Hidden quest cleared: rare loot on claim</span>':'❔ <span>Hidden quest active — something happens at 200%</span>'}
+}
+$('dqList').addEventListener('click',e=>{const b=e.target.closest('.stp');if(!b||S.dq.claimed)return;const k=b.dataset.k;S.dq[k]=Math.round((S.dq[k]+ +b.dataset.a)*10)/10;
+ if(k==='walk')S.st.km+= +b.dataset.a;save();renderDQ()});
+$('claimBtn').addEventListener('click',()=>{
+  if(dqPct()<1)return;S.dq.claimed=true;
+  const c=dqCfg();const dbl=rankIdx()>=2&&['push','core','legs','walk'].every(k=>S.dq[k]>=c[k][0]*2);
+  const sh=S.shields<2;if(sh)S.shields++;S.pts+=3;
+  const loot=rollLoot(dbl);save();
+  openModal(`<div class="center"><span class="tab g">◆ QUEST COMPLETE</span><h2 style="font-size:22px">Preparation to Become Powerful</h2>
+  <div class="sys" style="text-align:left;margin:14px 0"><p><span>[1]</span>${sh?'Status recovery: +1 streak shield':'Status recovery: shields already full'}</p><p><span>[2]</span>+3 stat points</p><p><span>[3]</span>+60 XP · +40 gold</p></div>
+  <div class="win" style="background:var(--gold-s);border-color:rgba(247,201,72,.5)"><div style="font-size:34px">🎁</div><div class="disp gold" style="font-weight:800;font-size:17px">${loot}</div><div class="note">${dbl?'Rare box from the hidden quest':'Random loot box'}</div></div>
+  <button class="btn p full" style="margin-top:14px" onclick="closeModal()">Accept</button></div>`);
+  gainXP(60,'Daily Quest');gainGold(40);renderAll();
+});
+function rollLoot(rare){const x=Math.random();
+  if(rare){gainGold(500);return '◈ 500 gold + Rare title'}
+  if(x<.7){const g=50+Math.floor(Math.random()*16)*10;gainGold(g);return '◈ '+g+' gold'}
+  if(x<.85){S.inv.push({id:'rest',n:'Rest Day Pass',ic:'🛌',use:true});return 'Rest Day Pass'}
+  if(x<.92){S.inv.push({id:'xp2',n:'XP Potion (+100 XP)',ic:'🧪',use:true});return 'XP Potion'}
+  if(x<.96){S.inv.push({id:'key',n:'Instance Dungeon Key',ic:'🗝️'});return 'Instance Dungeon Key'}
+  S.shields=Math.min(2,S.shields+1);return 'Bonus Shield'}
+
+/* penalty */
+let penInt=null;
+function renderPenalty(){
+  const w=$('penaltyWin');const on=S.pen.active&&!S.pen.done;w.hidden=!on;if(!on)return;
+  const kneeMode=false;const dur=15*60;
+  if(!S.pen.start){$('penTimer').textContent='15:00';$('penBtn').textContent='Enter the Penalty Zone';$('penBtn').disabled=false;return}
+  const left=Math.max(0,dur-Math.floor((Date.now()-S.pen.start)/1000));
+  $('penTimer').textContent=pad(Math.floor(left/60))+':'+pad(left%60);
+  if(left===0){$('penBtn').textContent='I survived — return';$('penBtn').disabled=false}else{$('penBtn').textContent='Walking… keep moving';$('penBtn').disabled=true}
+}
+$('penBtn').addEventListener('click',()=>{
+  if(!S.pen.start){S.pen.start=Date.now();save();renderPenalty();return}
+  if((Date.now()-S.pen.start)/1000>=900){S.pen.done=true;S.pts+=3;const l=rollLoot(false);save();
+   openModal(`<div class="center"><span class="tab r">◆ PENALTY QUEST CLEARED</span><h2>You survived.</h2><p class="sub" style="margin:8px 0">+3 stat points · loot: <b class="gold">${l}</b><br>No recovery granted. Do not miss two days.</p><button class="btn p full" onclick="closeModal()">Return</button></div>`);
+   gainXP(40,'Survived');renderAll()}
+});
+
+/* fasting */
+const FST=[[12,20,'I'],[16,40,'II'],[18,60,'III'],[20,80,'MAX']];
+function fastHrs(){return S.fast.start?(Date.now()-S.fast.start)/36e5:0}
+function autoFast(){const n=new Date();if(!S.fast.start&&(n.getHours()>=20||n.getHours()<4)&&!S.side.__ate){const t=new Date(n);if(n.getHours()<4)t.setDate(t.getDate()-1);t.setHours(20,0,0,0);S.fast={start:t.getTime(),awarded:[],cups:0};save()}}
+function checkFastXP(){if(!S.fast.start)return;const h=fastHrs();if(S.fast.cups<4)return;
+  FST.forEach(([hr,xp,nm])=>{if(h>=hr&&!S.fast.awarded.includes(hr)){S.fast.awarded.push(hr);gainXP(xp,'Stealth '+nm)}})}
+function renderFast(){
+  const h=fastHrs();const on=!!S.fast.start;
+  $('fRing').style.setProperty('--p',Math.min(100,h/20*100));$('fHrs').textContent=h.toFixed(1)+'h';
+  $('fState').textContent=on?(h>=24?'BREAK NOW':'STEALTH ACTIVE'):'NOT FASTING';
+  const next=FST.find(x=>h<x[0]);
+  $('fTitle').textContent=on?(next?'Next: Stealth '+next[2]+' at '+next[0]+'h':'Stealth Max reached'):'Fast not started';
+  $('fMeta').textContent=on?'Started '+new Date(S.fast.start).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+' · window 12:30–14:00':'Auto-starts at 20:00 cut-off';
+  $('fWater').innerHTML='Water during fast: <span class="'+(S.fast.cups>=4?'teal':'gold')+'">'+S.fast.cups+' / 4 cups</span>'+(on&&S.fast.cups<4?' — XP waits for water':'');
+  $('fStages').innerHTML=FST.map(([hr,xp,nm])=>`<div class="stg ${h>=hr?'on':''}"><b>${hr}h</b>+${xp}</div>`).join('');
+  $('fStart').disabled=on;$('fBreak').disabled=!on;$('fSos').disabled=!on;
+}
+$('fStart').addEventListener('click',()=>{S.fast={start:Date.now(),awarded:[],cups:0};save();renderFast();toast('Stealth Mode engaged')});
+function endFast(sos){const h=fastHrs();const n=new Date();const mins=n.getHours()*60+n.getMinutes();
+  if(!sos&&mins>=750&&mins<=840&&h>=12){gainXP(20,'Broke fast in window')}
+  if(h>=16&&S.fast.cups>=4)S.st.fasts++;
+  S.fast={start:null,awarded:[],cups:0};S.side.__ate=true;save();renderFast();
+  if(sos)toast('SOS logged — no penalty. Fast XP kept.','#2fe0c0')}
+$('fBreak').addEventListener('click',()=>endFast(false));
+$('fSos').addEventListener('click',()=>endFast(true));
+
+/* boss */
+function avg7(){const w=S.weights.slice(-7);return w.reduce((a,b)=>a+b,0)/w.length}
+function renderBoss(){
+  const b=BOSSES[Math.min(S.boss,BOSSES.length-1)];const a=avg7();const hp=b.from-b.to;const left=Math.max(0,Math.min(hp,a-b.to));
+  $('bName').textContent=b.n;$('bLore').textContent=b.l;$('bXp').textContent='+'+b.xp+' XP · ◈'+b.g;
+  $('bHp').style.width=(left/hp*100)+'%';$('bHpTxt').textContent='HP '+left.toFixed(1)+' / '+hp.toFixed(1)+' kg';$('bAvg').textContent='7-day avg '+a.toFixed(1)+' kg';
+  $('scW').innerHTML=S.weights[S.weights.length-1]+'<small>kg</small>';
+}
+$('wBtn').addEventListener('click',()=>{const v=parseFloat($('wIn').value);if(!(v>30&&v<250))return;S.weights.push(v);$('wIn').value='';
+  const b=BOSSES[S.boss];if(b&&avg7()<=b.to){S.boss++;save();gainXP(b.xp,'Boss');gainGold(b.g);
+   openModal(`<div class="center"><span class="tab r">◆ BOSS DEFEATED</span><div class="big" style="color:var(--gold);text-shadow:0 0 30px rgba(247,201,72,.6);font-size:32px">${b.n}</div><p class="sub" style="margin:10px 0">+${b.xp} XP · ◈ ${b.g} gold. Claim a real reward in the Shop.</p><button class="btn g full" onclick="closeModal()">Arise</button></div>`)}
+  // rank by weight (simplified for prototype)
+  const a=avg7();let nr=S.rank;['D','C','B','A','S'].forEach(r=>{if(a<=RANK_INFO[r].kg&&RANKS.indexOf(r)>RANKS.indexOf(nr))nr=r});
+  if(nr!==S.rank){S.rank=nr;setTimeout(()=>openModal(`<div class="center"><span class="tab g">◆ RE-ASSESSMENT</span><div class="big" style="color:var(--gold)">RANK ${nr}</div><p class="sub" style="margin:10px 0">${RANK_INFO[nr].t}. Your Daily Quest and gates have evolved.</p><button class="btn g full" onclick="closeModal()">Continue</button></div>`),600)}
+  save();renderAll()});
+
+/* side quests */
+function renderSide(){$('sideList').innerHTML=SIDE.map(q=>`<div class="item ${S.side[q.id]?'on':''}" data-s="${q.id}"><div class="ck"></div><div class="it-t"><div class="it-n">${q.n}</div><div class="it-d">${q.d}</div></div><div class="xp">+${q.xp}</div></div>`).join('')}
+$('sideList').addEventListener('click',e=>{const it=e.target.closest('.item');if(!it)return;const q=SIDE.find(x=>x.id===it.dataset.s);
+  S.side[q.id]=!S.side[q.id];S.side[q.id]?gainXP(q.xp):loseXP(q.xp);save();renderSide();renderShadows()});
+
+/* journal */
+$('jOpen').addEventListener('click',()=>{const j=S.journal||{energy:3,mood:3,knee:0,thigh:0,win:'',tom:''};
+ const seg=(id,v)=>`<div class="seg" data-f="${id}">${[1,2,3,4,5].map(n=>`<button type="button" class="${n==v?'on':''}" data-n="${n}">${n}</button>`).join('')}</div>`;
+ openModal(`<span class="tab g">◆ NIGHTLY JOURNAL</span><h2>How did the hunt go?</h2>
+ <div class="fld"><label>Energy</label>${seg('energy',j.energy)}</div><div class="fld"><label>Mood</label>${seg('mood',j.mood)}</div>
+ <div class="row"><div class="fld" style="flex:1"><label for="jK">Knee pain 0–10</label><input class="inp" id="jK" type="number" min="0" max="10" value="${j.knee}"></div><div class="fld" style="flex:1"><label for="jT">Thigh tingling 0–10</label><input class="inp" id="jT" type="number" min="0" max="10" value="${j.thigh}"></div></div>
+ <div class="fld"><label for="jW">One 1% win</label><textarea class="inp" id="jW">${j.win}</textarea></div>
+ <div class="fld"><label for="jM">What would future me do tomorrow?</label><textarea class="inp" id="jM">${j.tom}</textarea></div>
+ <div class="row" style="margin-top:14px"><button class="btn p" style="flex:1" id="jSave">Save (+25 XP)</button><button class="btn" style="flex:1" id="jCopy">Copy report</button></div>
+ <textarea class="inp" id="jOut" hidden readonly style="margin-top:10px;min-height:160px;font-family:var(--f-m);font-size:11px"></textarea>`);
+ document.querySelectorAll('#modalBody .seg').forEach(s=>s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;s.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))}));
+ const read=()=>({energy:+document.querySelector('[data-f=energy] .on').dataset.n,mood:+document.querySelector('[data-f=mood] .on').dataset.n,knee:+$('jK').value,thigh:+$('jT').value,win:$('jW').value,tom:$('jM').value});
+ $('jSave').onclick=()=>{const first=!S.journal;S.journal=read();if(first){S.st.journals++;gainXP(25,'Journal')}save();toast('Journal saved','#2fe0c0')};
+ $('jCopy').onclick=async()=>{const j=read();const c=dqCfg();
+  const r=`# HUNTER REPORT — ${S.day}\nRank ${S.rank} · Lv ${S.level} (${S.xp}/${xpNeed(S.level)} XP) · Streak ${S.streak} · Shields ${S.shields} · Gold ${S.gold}\n\n## Body\nLatest ${S.weights[S.weights.length-1]} kg · 7-day avg ${avg7().toFixed(1)} kg · Goal 58 kg\n\n## Daily Quest (${Math.round(dqPct()*100)}%${S.dq.claimed?' · CLAIMED':''})\n`+['push','core','legs','walk'].map(k=>`- ${c[k][1]}: ${S.dq[k]}/${c[k][0]} ${c[k][2]}`).join('\n')+
+  `\nPenalty Zone: ${S.pen.active?(S.pen.done?'survived':'ACTIVE'):'none'}\n\n## Vitals\nWater ${S.cups}/${cupTarget()} cups · Fasting ${fastHrs().toFixed(1)} h (water during fast ${S.fast.cups})\nSide quests: ${SIDE.filter(q=>S.side[q.id]).map(q=>q.n).join(', ')||'none'}\n\n## Journal\nEnergy ${j.energy}/5 · Mood ${j.mood}/5 · Knee ${j.knee}/10 · Thigh tingling ${j.thigh}/10\n1% win: ${j.win}\nTomorrow: ${j.tom}`;
+  try{await navigator.clipboard.writeText(r);toast('Report copied — paste into Claude','#2fe0c0')}catch(e){const o=$('jOut');o.hidden=false;o.value=r;o.select();toast('Select & copy the text below','#2fe0c0')}};
+});
+
+/* ========= GATES ========= */
+let restInt=null;
+function renderGates(){
+  const ri=Math.min(rankIdx(),5);
+  if(S.sess){$('gateList').hidden=true;$('session').hidden=false;renderSession();return}
+  $('gateList').hidden=false;$('session').hidden=true;
+  const ty={normal:['NORMAL GATE','cyan'],red:['RED GATE','red']};
+  const card=(g,i)=>{const lock=RANKS.indexOf(g.r)>ri;const t=ty[g.t];return `<div class="gate ${lock?'lock':''} ${g.t==='red'?'redg':''}"><div class="orb">${g.r}</div><div class="g-t"><div class="g-ty ${t[1]}">${t[0]} · ${g.place.toUpperCase()}</div><div class="g-n">${g.n}</div><div class="g-d">${g.d}</div><div class="g-lore">${g.lore}</div><div class="g-r">+${g.xp} XP · ◈ ${g.g}</div></div>
+  ${lock?'<span class="mono" style="font-size:11px;color:var(--dim)">SEALED</span>':`<button class="btn ${g.t==='red'?'r':'p'}" data-g="${i}">Enter</button>`}</div>`};
+  const hasKey=S.inv.some(x=>x.id==='key');
+  $('gateList').innerHTML='<div class="lbl">Gates · ranked by threat</div>'+GATES.map(card).join('')+
+   '<div class="lbl">Special gates</div>'+SPECIAL.map(x=>`<div class="gate spec"><div class="orb" style="font-size:18px">${x.ic}</div><div class="g-t"><div class="g-ty gold">${x.ty}</div><div class="g-n">${x.n}</div><div class="g-d">${x.d}</div><div class="g-r">${x.st}</div></div></div>`).join('')+
+   '<div class="lbl">Instance dungeons · System key only</div>'+INSTANCES.map(x=>{const lock=!hasKey||RANKS.indexOf(x.r)>ri;return `<div class="gate inst ${lock?'lock':''}"><div class="orb">${x.r}</div><div class="g-t"><div class="g-ty vio">INSTANCE DUNGEON</div><div class="g-n">${x.n}</div><div class="g-d">${x.d}</div></div><span class="mono" style="font-size:10.5px;color:var(--dim)">${lock?'KEY REQUIRED':'READY'}</span></div>`}).join('')+
+   `<div class="win"><span class="tab">◆ GATE TYPES</span><div class="legend">
+    <div><b class="cyan">NORMAL GATE</b>Opens on training days, stays open 48 h. Leave anytime, progress kept. Missed window = Dungeon Break (no reward, guild boss heals).</div>
+    <div><b style="color:#f87171">RED GATE · B+</b>Seals on entry: no pause, rests enforced, ×2 rewards. Emergency exit always allowed for pain — no reward.</div>
+    <div><b class="vio">INSTANCE DUNGEON</b>Invisible until you hold a System key from loot. Solo bonus run, 2× gold.</div>
+    <div><b class="gold">DOUBLE DUNGEON</b>A hidden chamber inside a cleared gate. Optional, rare loot, skipped if knee pain ≥ 3.</div></div></div>`;
+}
+$('gateList').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;S.sess={g:+b.dataset.g,cur:0,sets:MISSIONS.map(()=>[]),reps:MISSIONS[0].def,rest:0,restEnd:null};save();renderGates()});
+function renderSession(){
+  const s=S.sess,g=GATES[s.g],m=MISSIONS[s.cur];const allDone=s.sets.every((x,i)=>x.length>=MISSIONS[i].sets);
+  const resting=s.restEnd&&s.restEnd>Date.now();const left=resting?Math.ceil((s.restEnd-Date.now())/1000):0;
+  $('session').innerHTML=`<div class="win ${g.t==='red'?'red':''}"><div class="hud-h ${g.t==='red'?'red':''}"><span class="ex">!</span><span class="tt">${g.t==='red'?'RED GATE':'GATE'} · ${g.r}-RANK</span></div><div class="hud-sub">[${g.n}]</div><div class="hud-div"></div><p class="sub center">${allDone?'All missions cleared.':'Mission '+(s.cur+1)+' of '+MISSIONS.length}</p>
+  ${allDone?`<div class="big" style="font-size:30px;margin:16px 0">GATE CLEARED</div><button class="btn g full" id="gClaim">Collect +${g.xp} XP · ◈ ${g.g}</button>`:
+  `<div class="timer ${resting?'rest':''}" id="gTimer" style="margin-top:12px">${resting?pad(Math.floor(left/60))+':'+pad(left%60):'GO'}</div>
+   <div class="mono center" style="font-size:11px;color:var(--muted);letter-spacing:2px">${resting?'REST — BREATHE':'WORK — '+m.rx}</div>
+   <div class="dots">${Array.from({length:m.sets},(_,i)=>`<div class="dot ${i<s.sets[s.cur].length?'on':''}"></div>`).join('')}</div>
+   <div class="center disp" style="font-weight:700;font-size:18px">${m.n}</div>
+   <div class="repbox"><button class="stp" id="rM" aria-label="Fewer reps">−</button><div class="v" id="rV">${s.reps}</div><button class="stp" id="rP" aria-label="More reps">+</button></div>
+   <div class="row"><button class="btn p" style="flex:2" id="logSet" ${resting?'disabled':''}>Log set</button><button class="btn" style="flex:1" id="skipRest" ${resting?'':'disabled'}>Skip rest</button></div>
+   <div class="guide"><b>Setup:</b> ${m.setup}<br><b>Cues:</b> ${m.cues}<br><b>Safety:</b> ${m.safe}</div>`}
+  </div>
+  <div class="win" style="padding:10px">${MISSIONS.map((x,i)=>{const d=s.sets[i].length>=x.sets;return `<div class="ex ${i===s.cur&&!allDone?'cur':''} ${d?'done':''}" data-m="${i}"><span class="n">0${i+1}</span><div style="flex:1"><div style="font-weight:700">${x.n}</div><div class="it-d">${x.rx}</div></div><span class="mono ${d?'teal':''}" style="font-size:12px">${s.sets[i].length}/${x.sets}${d?' ✓':''}</span></div>`}).join('')}
+  <div class="ex" style="opacity:.75"><span class="n">+</span><div style="flex:1"><div style="font-weight:700">Finisher: brisk walk 15 min</div><div class="it-d">Counts toward today's Daily Quest walk</div></div></div></div>
+  ${g.t==='red'?'<button class="btn r full" id="gLeave">Emergency exit (pain or safety) — no reward</button>':'<button class="btn ghost full" id="gLeave">Leave gate (progress kept)</button>'}`;
+  const q=id=>document.getElementById(id);
+  if(q('rM')){q('rM').onclick=()=>{s.reps=Math.max(0,s.reps-1);save();renderSession()};q('rP').onclick=()=>{s.reps++;save();renderSession()};
+   q('logSet').onclick=()=>{s.sets[s.cur].push(s.reps);if(s.sets[s.cur].length>=m.sets){const nx=MISSIONS.findIndex((x,i)=>s.sets[i].length<x.sets);if(nx>=0){s.cur=nx;s.reps=MISSIONS[nx].def}}
+     else{s.restEnd=Date.now()+m.rest*1000}save();renderSession()};
+   q('skipRest').onclick=()=>{s.restEnd=null;save();renderSession()}}
+  if(q('gClaim'))q('gClaim').onclick=()=>{S.st.gates++;S.sess=null;save();gainXP(g.xp,'Gate');gainGold(g.g);renderGates();renderAll()};
+  q('gLeave').onclick=()=>{S.sess=null;save();renderGates()};
+  document.querySelectorAll('#session .ex[data-m]').forEach(el=>el.onclick=()=>{s.cur=+el.dataset.m;s.reps=MISSIONS[s.cur].def;save();renderSession()});
+}
+
+/* ========= VITALS ========= */
+function renderVitals(){
+  const t=cupTarget();$('cupN').textContent=S.cups;$('cupT').textContent='/ '+t+' cups · '+(t*.25).toFixed(1)+' L';
+  $('cupBar').style.width=Math.min(100,S.cups/t*100)+'%';
+  const p=S.cups/t;$('cupS').textContent=p>=1?'✓ TARGET HIT':p>=.7?'GOOD — KEEP GOING':p>=.4?'MODERATE — DRINK MORE':'DEHYDRATED — DRINK NOW';
+  $('cups').innerHTML=Array.from({length:Math.max(t,S.cups)},(_,i)=>`<div class="cup ${i<S.cups?'on':''}" data-c="${i}" role="button" aria-label="Cup ${i+1}"></div>`).join('');
+  $('dtT').classList.toggle('on',S.trainDay);$('dtR').classList.toggle('on',!S.trainDay);
+  document.querySelectorAll('#v-vitals .item').forEach(it=>it.classList.toggle('on',!!S.h[it.dataset.h]));
+}
+function addCup(){S.cups++;if(S.fast.start)S.fast.cups++;
+  if(S.cups<=cupTarget()){S.cupXp+=5;gainXP(5,'Water')}
+  if(S.cups>=cupTarget()&&!S.targetXp){S.targetXp=true;gainXP(30,'Target');if(new Date().getHours()<17){S.buffHyd=true;toast('HYDRATED buff: +10% XP','#2fe0c0')}}
+  if(S.cups===6)toast('Daily floor water reached','#2fe0c0');
+  save();checkFastXP();renderAll()}
+$('cupAdd').onclick=addCup;
+$('cupRem').onclick=()=>{if(!S.cups)return;if(S.cups<=cupTarget())loseXP(5);S.cups--;if(S.fast.start&&S.fast.cups>0)S.fast.cups--;save();renderAll()};
+$('cups').addEventListener('click',e=>{const c=e.target.closest('.cup');if(!c)return;const i=+c.dataset.c;if(i>=S.cups)addCup();});
+$('dtT').onclick=()=>{S.trainDay=true;save();renderAll()};$('dtR').onclick=()=>{S.trainDay=false;save();renderAll()};
+document.querySelectorAll('#v-vitals .item').forEach(it=>it.addEventListener('click',()=>{const k=it.dataset.h;S.h[k]=!S.h[k];const x=k==='morning'?10:5;S.h[k]?gainXP(x):loseXP(x);save();renderVitals()}));
+
+/* ========= HUNTER ========= */
+const ATTR=[['STR','Strength','#ff6b7a'],['AGI','Agility','#2fe0c0'],['VIT','Vitality','#f7c948'],['INT','Intelligence','#3fd0ff'],['SEN','Sense','#a084ff']];
+function baseAttr(k){const s=S.st;return 10+({STR:s.gates*2,AGI:Math.floor(s.km/3),VIT:s.hydro*2,INT:s.journals*2,SEN:s.fasts*2}[k])}
+function renderHunter(){
+  $('licEmb').innerHTML=emblemSVG(56);$('licName').textContent=S.name;$('licLv').textContent=S.level;
+  $('licRank').textContent='RANK: '+(S.rank==='N'?'NATIONAL LEVEL':S.rank==='M'?'MONARCH':S.rank)+' · '+RANK_INFO[S.rank].t.toUpperCase();
+  $('licGold').textContent=S.gold.toLocaleString();$('licStreak').textContent=S.streak;$('licSh').textContent=S.shields;
+  const buffs=[['HYDRATED +10% XP',S.buffHyd],['STEALTH '+fastHrs().toFixed(0)+'h',!!S.fast.start],['STREAK '+S.streak+'d',S.streak>=3],['PENALTY',S.pen.active&&!S.pen.done]];
+  $('buffs').innerHTML=buffs.map(([n,on])=>`<span class="buff ${on?'':'off'}" ${n==='PENALTY'&&on?'style="color:var(--red);border-color:rgba(255,107,122,.5);background:var(--red-s)"':''}>${n}</span>`).join('');
+  $('spts').textContent=S.pts+' pts';
+  $('attrs').innerHTML=ATTR.map(([k,n,c])=>{const b=baseAttr(k),f=S.focus[k],v=b+f;return `<div class="attr"><span class="a-n" style="color:${c}">${n.toUpperCase()}</span><div class="bar"><i style="width:${Math.min(100,v)}%;background:${c};box-shadow:0 0 8px ${c}"></i></div><span class="a-v" style="color:${c}">${v}</span><button class="plus" data-a="${k}" ${S.pts?'':'disabled'} aria-label="Add point to ${n}">+</button></div>`}).join('')+
+   `<p class="note" style="text-align:left">Focus: ${ATTR.filter(a=>S.focus[a[0]]).map(a=>a[1]+' +'+S.focus[a[0]]).join(' · ')||'none yet'} — STR adds a set to push/pull next week · AGI adds walk minutes · VIT +1 cup target · INT unlocks weekly report · SEN tightens nutrition quests.</p>`;
+  renderWeb();renderShadows();renderRanks();
+}
+$('attrs').addEventListener('click',e=>{const b=e.target.closest('.plus');if(!b||!S.pts)return;S.focus[b.dataset.a]++;S.pts--;save();renderHunter()});
+function renderWeb(){
+  const s=S.st,risen=Object.values(S.habits).filter(v=>v>=30).length;
+  const L=v=>Math.max(0,Math.min(5,v));
+  const nodes=[
+   {n:'SHADOW EXTRACTION',x:160,y:46,l:L(risen),ic:'👻',c:'#a084ff'},
+   {n:'PERSISTENCE',x:268,y:108,l:L(Math.floor(S.streak/7)),ic:'🛡️',c:'#f7c948'},
+   {n:'DASH',x:268,y:212,l:L(Math.floor(s.km/15)),ic:'🌊',c:'#2fe0c0'},
+   {n:'QUICKSILVER',x:160,y:262,l:rankIdx()>=3?1:0,ic:'⚡',c:'#3fd0ff',lock:rankIdx()<3},
+   {n:'STEALTH',x:52,y:212,l:L(Math.floor(s.fasts/6)),ic:'🌙',c:'#a084ff'},
+   {n:'IRON BODY',x:52,y:108,l:L(Math.floor(s.gates/6)),ic:'⚔️',c:'#ff6b7a'},
+   {n:"RULER'S AUTHORITY",x:160,y:160,l:0,ic:'👑',c:'#f7c948',lock:rankIdx()<4}
+  ];
+  const c=nodes[6];
+  let h=nodes.slice(0,6).map((a,i)=>{const b=nodes[(i+1)%6];return `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#3557a3" stroke-width="2" stroke-linecap="round"/><line x1="${a.x}" y1="${a.y}" x2="${c.x}" y2="${c.y}" stroke="#26407d" stroke-width="1.5" stroke-linecap="round"/>`}).join('');
+  h+=nodes.map(nd=>{const act=nd.l>0;return `<g opacity="${nd.lock?.45:1}"><circle cx="${nd.x}" cy="${nd.y}" r="24" fill="#0f1d42" stroke="${act?nd.c:'#3557a3'}" stroke-width="${act?3:1.5}" ${act?`style="filter:drop-shadow(0 0 8px ${nd.c})"`:''}/>
+   <text x="${nd.x}" y="${nd.y+6}" style="font-size:17px">${nd.lock?'🔒':nd.ic}</text><text x="${nd.x}" y="${nd.y+40}">${nd.n}</text><text class="lvl" x="${nd.x}" y="${nd.y+52}">LVL ${nd.l}/5</text></g>`}).join('');
+  $('web').innerHTML=h;
+}
+function renderShadows(){
+  $('shadows').innerHTML=SIDE.map(q=>{const d=S.habits[q.id]+(S.side[q.id]?1:0);const r=d>=30;return `<div class="shadow ${r?'risen':''}"><div class="sh-i">${q.ic}</div><div style="flex:1;min-width:0"><div style="font-weight:700">${q.n}</div><div class="mini" style="margin-top:6px"><i style="width:${Math.min(100,d/30*100)}%;background:var(--violet)"></i></div></div><span class="mono ${r?'vio':''}" style="font-size:12px">${r?'ARISEN':d+'/30'}</span></div>`}).join('');
+}
+function renderRanks(){const ri=rankIdx();
+  $('ranks').innerHTML=RANKS.map((r,i)=>`<div class="rk-row ${i<ri?'done':i===ri?'cur':''}"><div class="rk-b">${r==='N'?'NL':r}</div><div class="rk-t"><div class="rk-n">${r==='N'?'National Level':r==='M'?'Monarch':r+'-Rank'} · ${RANK_INFO[r].t}</div><div class="rk-d">${RANK_INFO[r].d}</div></div>${i===ri?'<span class="mono gold" style="font-size:11px">YOU</span>':''}</div>`).join('')}
+
+/* demo */
+$('dMiss').onclick=()=>{S.day='2000-01-01';rollover();save();renderAll();toast('A day passed without the quest…','#ff6b7a')};
+$('dFill').onclick=()=>{const c=dqCfg();['push','core','legs','walk'].forEach(k=>S.dq[k]=c[k][0]);save();renderAll();switchTo('home')};
+$('dXp').onclick=()=>gainXP(400,'Demo');
+$('dReset').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}S=fresh();save();renderAll();showOnb(0)};
+
+/* ========= SHOP ========= */
+function renderShop(){
+  $('shopGold').textContent='◈ '+S.gold.toLocaleString();
+  const all=SHOP.concat(S.custom.map(c=>({...c,r:'l',ic:'⭐',d:'Your reward'})));
+  const lbl={c:'COMMON',r:'RARE',l:'LEGENDARY',u:'UTILITY'};
+  $('shopList').innerHTML=all.map(it=>`<div class="shop-it"><div class="ic">${it.ic}</div><div style="flex:1;min-width:0"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b>${it.n}</b><span class="rar ${it.r}">${lbl[it.r]}</span></div><div class="it-d">${it.d}</div><div class="price">◈ ${it.p.toLocaleString()}</div></div><button class="btn ${S.gold>=it.p?'g':''}" data-buy="${it.id}" ${S.gold>=it.p?'':'disabled'}>Buy</button></div>`).join('');
+  $('inv').innerHTML=S.inv.length?S.inv.map((it,i)=>`<div class="item" style="cursor:default"><div class="ic" style="font-size:20px">${it.ic}</div><div class="it-t"><div class="it-n">${it.n}</div></div>${it.use?`<button class="btn" data-use="${i}">Use</button>`:'<span class="mono teal" style="font-size:11px">OWNED</span>'}</div>`).join(''):'<p class="sub" style="padding:10px">Empty. Clear quests and gates to earn gold.</p>';
+}
+$('shopList').addEventListener('click',e=>{const b=e.target.closest('[data-buy]');if(!b)return;const all=SHOP.concat(S.custom);const it=all.find(x=>x.id===b.dataset.buy);if(!it||S.gold<it.p)return;
+  S.gold-=it.p;S.inv.push({id:it.id,n:it.n,ic:it.ic||'⭐',use:!!it.use});save();toast('Purchased: '+it.n,'#f7c948');renderAll()});
+$('inv').addEventListener('click',e=>{const b=e.target.closest('[data-use]');if(!b)return;const i=+b.dataset.use;const it=S.inv[i];
+  if(it.id==='rest'){if(S.dq.claimed||S.dq.excused){toast('Today is already cleared');return}S.dq.excused=true;toast('Rest Day Pass used — streak safe','#2fe0c0')}
+  else if(it.id==='shield'){if(S.shields>=2){toast('Shields full');return}S.shields++}
+  else if(it.id==='xp2'){gainXP(100,'Potion')}
+  S.inv.splice(i,1);save();renderAll()});
+$('rwAdd').onclick=()=>{const n=$('rwName').value.trim(),p=parseInt($('rwCost').value);if(!n||!(p>0))return;S.custom.push({id:'c'+Date.now(),n,p});$('rwName').value='';$('rwCost').value='';save();renderShop()};
+
+
+/* ========= GUILD (demo data) ========= */
+const FRIENDS=[{n:'Nash',r:'D',lv:9,xp:2140,streak:16,gates:3,quests:6,claimed:true},{n:'Ali',r:'D',lv:7,xp:1820,streak:9,gates:3,quests:5,claimed:false},{n:'Shafa',r:'E',lv:4,xp:1290,streak:5,gates:2,quests:5,claimed:true},{n:'Ibu',r:'E',lv:3,xp:640,streak:1,gates:1,quests:2,claimed:false}];
+let gMetric='xp';const reacts={};
+function myCard(){return {n:S.name,r:S.rank,lv:S.level,xp:S.xp+(S.level-1)*450,streak:S.streak,gates:S.st.gates,quests:Math.min(7,S.streak+(S.dq.claimed?1:0)),claimed:S.dq.claimed,me:true}}
+function renderGuild(){
+  $('gGm').textContent=S.name;
+  const all=FRIENDS.concat([myCard()]).sort((a,b)=>b[gMetric]-a[gMetric]);
+  const unit={xp:' XP',streak:' d',gates:'',quests:'/7'}[gMetric];
+  $('gBoard').innerHTML=all.map((h,i)=>`<div class="lb ${h.me?'me':''}"><span class="pos ${i===0?'p1':''}">${i+1}</span><span class="rb">${h.r}</span><div style="flex:1;min-width:0"><div style="font-weight:700">${h.n}${h.me?' <span class="mono cyan" style="font-size:10px">YOU</span>':''}<span class="claimdot ${h.claimed?'':'no'}" title="${h.claimed?'Claimed today':'Not yet claimed'}"></span></div><div class="it-d">Lv ${h.lv}</div></div><span class="val">${h[gMetric].toLocaleString()}${unit}</span>${!h.me&&!h.claimed?'<button class="stp" style="margin-left:6px" data-nudge="'+h.n+'" aria-label="Nudge '+h.n+'">⚔️</button>':''}</div>`).join('');
+  const myDmg=(S.dq.claimed?10:0)+S.st.gates*15+S.st.fasts*5+S.st.hydro*5;
+  const dmg={Nash:150,Ali:115,Shafa:95,Ibu:40};dmg[S.name]=myDmg;const hp=1500;const tot=Object.values(dmg).reduce((a,b)=>a+b,0);
+  $('gRaidHp').style.width=Math.max(0,(hp-tot)/hp*100)+'%';$('gRaidTxt').textContent='HP '+Math.max(0,hp-tot)+' / '+hp;$('gRaidMe').textContent='Your damage '+myDmg;
+  $('gTop').innerHTML=Object.entries(dmg).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([n,d],i)=>`<p><span>[#${i+1}]</span>${n} — ${d} dmg</p>`).join('');
+  $('dMe').textContent=Math.min(7,S.streak+(S.dq.claimed?1:0));$('dMeN').textContent=S.name.toUpperCase();
+  const feed=[['Nash cleared Reef Gate — First Steps','12 min ago'],['Shafa\'s shadow has risen: Zero rotis','2 h ago'],['Ali reached Rank D · Gate Walker','yesterday'],['Guild Raid: Coral Colossus defeated','last week']];
+  if(S.dq.claimed)feed.unshift([S.name+' claimed the Daily Quest','just now']);
+  $('gFeed').innerHTML=feed.map((f,i)=>`<div class="post"><div class="pt">${f[0]}</div><div class="pm">${f[1]}</div><div class="reacts">${['⚔️','🔥','💪'].map(e=>`<button class="${reacts[i+e]?'on':''}" data-r="${i}${e}">${e} ${(reacts[i+e]?1:0)+(e==='🔥'?2:e==='⚔️'?1:0)}</button>`).join('')}</div></div>`).join('');
+}
+$('gSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;gMetric=b.dataset.m;$('gSeg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));renderGuild()});
+$('gBoard').addEventListener('click',e=>{const b=e.target.closest('[data-nudge]');if(!b)return;b.disabled=true;toast('Nudge sent: "The gate is closing" → '+b.dataset.nudge,'#3fd0ff')});
+$('gFeed').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;reacts[b.dataset.r]=!reacts[b.dataset.r];renderGuild()});
+$('gCopy').onclick=async()=>{const t='Join my Hunter Protocol guild "Reef Raiders" with code REEF7Q';try{await navigator.clipboard.writeText(t);toast('Invite copied','#2fe0c0')}catch(e){toast('Code: REEF7Q','#2fe0c0')}};
+$('hGold').onclick=()=>switchTo('shop');
+$('licShop').onclick=()=>switchTo('shop');
+
+/* ========= NAV ========= */
+function switchTo(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));document.querySelectorAll('.nb').forEach(b=>b.classList.toggle('on',b.dataset.v===v));window.scrollTo(0,0);renderAll()}
+$('nav').addEventListener('click',e=>{const b=e.target.closest('.nb');if(b)switchTo(b.dataset.v)});
+
+/* ========= ONBOARDING ========= */
+function showOnb(step){
+  $('onb').hidden=false;const b=$('onbBody');
+  if(step===0)b.innerHTML=`<span class="tab">◆ SYSTEM ALERT</span><div style="margin:8px auto 12px;width:84px">${emblemSVG(84)}</div><h2 style="font-size:24px">You have been chosen.</h2>
+   <p class="sub" style="margin:10px 0 18px">A new power awakens. The System has selected you to become a Hunter. Complete daily quests, clear gates, and rise from E-Rank.</p><button class="btn p full" id="o1">Continue</button>`;
+  if(step===1)b.innerHTML=`<span class="tab">◆ HUNTER REGISTRATION</span><h2 style="font-size:22px">Enter your Hunter name</h2>
+   <input class="inp" id="oName" style="width:100%;margin:16px 0 6px;text-align:center;font-size:18px;height:52px;border-color:var(--cyan)" value="${S.name}" aria-label="Hunter name"><p class="note">Shown on your Hunter License</p><button class="btn p full" style="margin-top:14px" id="o2">Continue</button>`;
+  if(step===2)b.innerHTML=`<span class="tab">◆ QUEST SYSTEM ACTIVATED</span><h2>How it works</h2>
+   <div class="how"><div class="ic">📜</div><div><b>Daily Quest</b><div class="it-d">Fixed for your rank. Claim before 04:00 or enter the Penalty Zone.</div></div></div>
+   <div class="how"><div class="ic">🌀</div><div><b>Gates</b><div class="it-d">Each workout is a gate. Clear missions for EXP and gold.</div></div></div>
+   <div class="how"><div class="ic">💧</div><div><b>Vitals</b><div class="it-d">Water and Stealth fasting earn XP — inside safe limits.</div></div></div>
+   <div class="how"><div class="ic">⬆️</div><div><b>Rank up for real</b><div class="it-d">E → S, then National Level and Monarch. Earned by your body, not by grinding.</div></div></div>
+   <button class="btn p full" style="margin-top:14px" id="o3">Arise</button><p class="note">Personal tracker, not medical advice.</p>`;
+  const n=$('o1')||$('o2')||$('o3');
+  n.onclick=()=>{if(step===1){S.name=($('oName').value.trim()||'Hunter').slice(0,20)}
+    if(step<2)showOnb(step+1);else{S.onb=true;S.day=gameDay();save();$('onb').hidden=true;renderAll()}};
+}
+
+/* ========= RENDER LOOP ========= */
+function renderAll(){renderHeader();sysMsgs();renderPenalty();renderDQ();renderFast();renderBoss();renderSide();renderGates();renderVitals();renderHunter();renderShop();renderGuild()}
+function tick(){
+  rollover();autoFast();checkFastXP();
+  const n=new Date();const r=new Date(n);r.setHours(4,0,0,0);if(r<=n)r.setDate(r.getDate()+1);const s=Math.floor((r-n)/1000);
+  $('dqCd').textContent='RESET '+pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60);
+  renderFast();renderPenalty();
+  if(S.sess&&S.sess.restEnd&&document.getElementById('gTimer')){const left=Math.ceil((S.sess.restEnd-Date.now())/1000);
+   if(left<=0){S.sess.restEnd=null;save();renderSession();try{navigator.vibrate&&navigator.vibrate([120,60,120])}catch(e){}}else $('gTimer').textContent=pad(Math.floor(left/60))+':'+pad(left%60)}
+}
+rollover();renderAll();tick();setInterval(tick,1000);
+if(!S.onb)showOnb(0);
+</script>

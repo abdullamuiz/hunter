@@ -1,0 +1,130 @@
+{
+  "_readme": "Program week 1 starts the first Saturday after onboarding (or onboarding day if Saturday). Every 8th week is a deload. 'slots' reference skill-tree ids; the engine fills each slot with the user's current step on that tree (respecting equipment + guardrails).",
+  "deloadEvery": 8,
+  "phases": [
+    {
+      "id": 1, "name": "Awakening Arc — Tutorial", "weeks": [1, 4],
+      "goal": "Show up. Build the habit. Learn form. Do NOT chase intensity.",
+      "trainingDaysPerWeek": 3,
+      "rir": 2,
+      "dayTemplates": [
+        {
+          "id": "p1_fullbody", "name": "Full Body A",
+          "slots": [
+            { "tree": "squat", "sets": 2, "restSec": 90 },
+            { "tree": "push", "sets": 2, "restSec": 90 },
+            { "tree": "pull", "sets": 2, "restSec": 90 },
+            { "tree": "hinge", "sets": 2, "restSec": 60 },
+            { "tree": "core", "sets": 2, "restSec": 60 }
+          ],
+          "finisher": { "tree": "cardio", "step": "walk_zone2", "minutes": 15 }
+        }
+      ],
+      "restDay": { "walkMin": 30, "mobility": true },
+      "dailyNonNegotiables": ["walk ≥ 15 min", "post-meal walk"]
+    },
+    {
+      "id": 2, "name": "Gate Arc — Build", "weeks": [5, 7],
+      "goal": "3 sets, near failure (RIR 1), log food tags daily, 10k steps, add shoulders.",
+      "trainingDaysPerWeek": 3,
+      "rir": 1,
+      "dayTemplates": [
+        {
+          "id": "p2_fullbody", "name": "Full Body B",
+          "slots": [
+            { "tree": "squat", "sets": 3, "restSec": 90 },
+            { "tree": "push", "sets": 3, "restSec": 90 },
+            { "tree": "pull", "sets": 3, "restSec": 90 },
+            { "tree": "shoulders", "sets": 2, "restSec": 75 },
+            { "tree": "hinge", "sets": 3, "restSec": 60 },
+            { "tree": "core", "sets": 3, "restSec": 60 }
+          ],
+          "finisher": { "tree": "cardio", "step": "stair_intervals", "rounds": 6 }
+        }
+      ],
+      "restDay": { "walkMin": 40, "mobility": true },
+      "dailyNonNegotiables": ["10k steps or 45 min walking", "upgrade every exercise once in 2 weeks"]
+    },
+    {
+      "id": 3, "name": "Raid Arc — Power Up", "weeks": [9, 15],
+      "goal": "4 days (upper/lower). One beyond-failure technique per workout (rep promise or bodyweight drop set). Upgrade twice per month.",
+      "trainingDaysPerWeek": 4,
+      "rir": 0,
+      "techniques": ["rep_promise", "bw_drop_set", "top_hold"],
+      "dayTemplates": [
+        {
+          "id": "p3_upper", "name": "Upper",
+          "slots": [
+            { "tree": "pull", "sets": 4, "restSec": 90 },
+            { "tree": "push", "sets": 4, "restSec": 90 },
+            { "tree": "shoulders", "sets": 3, "restSec": 75 },
+            { "tree": "core", "sets": 3, "restSec": 60 }
+          ]
+        },
+        {
+          "id": "p3_lower", "name": "Lower",
+          "slots": [
+            { "tree": "squat", "sets": 4, "restSec": 90 },
+            { "tree": "hinge", "sets": 4, "restSec": 75 },
+            { "tree": "core", "sets": 3, "restSec": 60 }
+          ],
+          "finisher": { "tree": "cardio", "step": "stair_intervals", "rounds": 8 }
+        }
+      ],
+      "restDay": { "walkMin": 45, "mobility": true }
+    },
+    {
+      "id": 4, "name": "Final Form Arc — Skills", "weeks": [17, 999],
+      "goal": "Unilateral + skill work first in the session, then basics with techniques, then high-rep finisher.",
+      "trainingDaysPerWeek": 4,
+      "rir": 0,
+      "dayTemplates": [
+        {
+          "id": "p4_upper", "name": "Upper + Skill",
+          "slots": [
+            { "tree": "skills", "sets": 5, "restSec": 60 },
+            { "tree": "pull", "sets": 4, "restSec": 90 },
+            { "tree": "push", "sets": 4, "restSec": 90 },
+            { "tree": "shoulders", "sets": 3, "restSec": 75 }
+          ]
+        },
+        {
+          "id": "p4_lower", "name": "Lower + Engine",
+          "slots": [
+            { "tree": "squat", "sets": 4, "restSec": 90 },
+            { "tree": "hinge", "sets": 4, "restSec": 75 },
+            { "tree": "core", "sets": 3, "restSec": 60 }
+          ],
+          "finisher": { "tree": "cardio", "step": "run_walk", "rounds": 8 }
+        }
+      ]
+    }
+  ],
+  "deloadTemplate": {
+    "id": "deload_fullbody", "name": "Deload — Recovery Week",
+    "note": "Same exercises, 2 sets, stop 3+ reps before failure. Extra walking, mobility, sleep. Week 16 deload = between Phase 3 and 4.",
+    "setsOverride": 2, "rir": 3,
+    "restDay": { "walkMin": 45, "mobility": true }
+  },
+  "specialTemplates": [
+    {
+      "id": "s_original", "name": "Vaadhoo — Sea of Stars (The Original)",
+      "note": "S-Rank only. One session: 100 push-ups, 100 sit-ups, 100 squats (any sets), then 10 km run. Completing it once is an S-Rank requirement.",
+      "slots": [
+        { "fixed": "Push-ups", "totalReps": 100 },
+        { "fixed": "Sit-ups", "totalReps": 100 },
+        { "fixed": "Squats", "totalReps": 100 },
+        { "fixed": "Run", "km": 10 }
+      ]
+    },
+    {
+      "id": "bonus_stairs", "name": "Instant Dungeon — Stair Trial",
+      "slots": [ { "tree": "cardio", "step": "stair_intervals", "rounds": 8 } ]
+    }
+  ],
+  "techniques": {
+    "rep_promise": "Take your max reps, add 2–5. Every set must reach that number — rest 10 s at failure, then continue until you hit it.",
+    "bw_drop_set": "Finish your set, immediately continue with an easier step on the same tree to failure.",
+    "top_hold": "Hold the hardest position of the last rep for 5–10 s."
+  }
+}
