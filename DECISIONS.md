@@ -32,3 +32,4 @@ One line each: date · step · decision · reason.
 - 2026-12-02 · S7 · Exercise "More on this exercise" external link omitted. · DAREBEE may only be linked, never copied; no stable per-exercise URLs exist in the data, so no link rather than a wrong one.
 - 2026-12-02 · S8 · recharts is lazy-loaded inside the Body panel. · Keeps the first load small on a phone.
 - 2026-12-02 · S8 · Blood-work checklist (uric acid, HbA1c, lipids, kidney, liver, vitamin D, B12) is a dated reminder list only. · Spec names the checklist but not its items; the app never interprets results.
+- 2026-12-02 · S9 · Frames kept as PNG (sharp not available); 2.99 MB total. · BUILD_STEPS allows PNG when sharp isn't already installed.
