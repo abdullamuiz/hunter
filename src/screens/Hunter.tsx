@@ -1,4 +1,4 @@
-import { Settings as SettingsIcon, ShieldCheck } from 'lucide-react';
+import { Settings as SettingsIcon, ShieldCheck } from '@/components/icons';
 import { LicenseCard } from '@/components/hunter/LicenseCard';
 import { Attributes } from '@/components/hunter/Attributes';
 import { SkillWeb } from '@/components/hunter/SkillWeb';

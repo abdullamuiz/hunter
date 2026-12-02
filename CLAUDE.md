@@ -18,13 +18,21 @@ User: 35, male, 160 cm (5'3"), Malé, Maldives. Start: 86 kg, ~35.5% body fat, v
 5. **Privacy: effort is public, the body stays private.** Weight, waist, scans, photos, health flags, journal, meal and fasting details live only under `users/{uid}/private` (owner-only rules). Friends see only the public hunter card. Never add a leaderboard on body metrics.
 6. **Every user is their own protagonist.** Guardrails read each user's own health flags; rank weight thresholds are % of each user's journey (see MULTIPLAYER.md §3). Muiz's data is only the seed profile.
 7. **No secrets in the client.** Firebase web config in `.env.local` is fine; an Anthropic API key is never shipped. AI nightly check is copy/paste in v1.
-8. **Original art only.** No Solo Leveling logos, character names, character art or screenshots in the UI. Use the crescent-and-wave emblem, CSS and lucide icons. Gate/boss/raid names are our own (Maldives-themed).
+8. **Original art only.** No Solo Leveling logos, character names, character art or screenshots in the UI. Use the crescent-and-wave emblem, CSS and Material Symbols icons. Gate/boss/raid names are our own (Maldives-themed).
 9. **Kind tone.** The System is firm, never shaming, also in guild feeds (auto System posts only in v1).
 10. **Not medical advice** disclaimer in onboarding + Settings.
 11. **Third-party workout content:** DAREBEE must not be copied into the app (link out only). Exercise pose frames come from `@bryllim/workout-guide` (CC BY-SA 4.0): copy only the frames we use into `public/exercises/`, keep a Credits screen with attribution, never bundle the whole 34 MB package.
 
 ## Stack (approved; anything else only if truly required, logged in DECISIONS.md)
-Vite + React 18 + TypeScript (strict) · Tailwind 3 (theme from CSS variables) · Zustand · Dexie · vite-plugin-pwa · date-fns · framer-motion (respect reduced motion) · lucide-react · recharts · @fontsource/michroma, @fontsource-variable/manrope, @fontsource/share-tech-mono · **firebase** (modular: auth + firestore only) · **@bryllim/workout-guide** (dev-time asset source only) · Vitest + Testing Library + fake-indexeddb + @firebase/rules-unit-testing (emulator) + Playwright (smoke) · ESLint + Prettier · tsx (scripts) · GitHub repo + **Firebase Hosting** deployed by GitHub Actions on push to `main`.
+Vite + React 18 + TypeScript (strict) · Tailwind 3 (theme from CSS variables) · Zustand · Dexie · vite-plugin-pwa · date-fns · framer-motion (respect reduced motion) · **Material Symbols** icons (`@material-symbols/svg-400`, dev-time source only; see Design sources) · recharts · **@fontsource/play**, @fontsource-variable/manrope, @fontsource/share-tech-mono · **firebase** (modular: auth + firestore only) · **@bryllim/workout-guide** (dev-time asset source only) · Vitest + Testing Library + fake-indexeddb + @firebase/rules-unit-testing (emulator) + Playwright (smoke) · ESLint + Prettier · tsx (scripts) · GitHub repo + **Firebase Hosting** deployed by GitHub Actions on push to `main`.
+
+## Design sources (owner's standing choices: use these in every build)
+- **Fonts: Google Fonts** (https://github.com/google/fonts, SIL OFL). Self-host through the matching `@fontsource/*` package, never a Google Fonts `<link>` (the app must work offline and make no third-party requests).
+  - **Play** (https://fonts.google.com/specimen/Play, 400 + 700) for the display role: big headings, HUD titles, rank letters, level numbers, and item names in lists (quests, gates, shop, counters). Token `--f-d`.
+  - Manrope stays for body text and buttons (`--f-b`); Share Tech Mono stays for System messages and numbers (`--f-m`).
+- **Icons: Material Symbols** from https://github.com/google/material-design-icons (Apache 2.0), outlined, weight 400. `npm run icons` copies only the icons we use into `src/components/icons/paths.ts`; import them from `@/components/icons`. Add a new icon to the map in `scripts/make-material-icons.ts`, then re-run. Never bundle the whole set and never use the icon web font.
+- **Emoji:** none in the UI yet. The Noto 3D emoji from Google's design article (https://design.google/library/noto-3d-emoji-design) are not used until an official asset download with a clear licence is confirmed. If emoji are ever needed, use Noto Emoji (github.com/googlefonts/noto-emoji) and copy only the images we use.
+- Keep the Credits screen up to date with every font and icon source.
 
 ## Folder conventions
 ```

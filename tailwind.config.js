@@ -14,7 +14,7 @@ export default {
       },
       borderRadius: { xs: v('r-xs'), sm: v('r-sm'), md: v('r-md'), hud: v('r-hud'), lg: v('r-lg'), pill: v('r-pill') },
       fontFamily: {
-        display: ['Michroma', 'system-ui', 'sans-serif'],
+        display: ['Play', 'system-ui', 'sans-serif'],
         body: ['"Manrope Variable"', 'Manrope', 'system-ui', 'sans-serif'],
         mono: ['"Share Tech Mono"', 'ui-monospace', 'monospace'],
       },

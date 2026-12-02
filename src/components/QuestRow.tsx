@@ -1,4 +1,4 @@
-import { Check } from 'lucide-react';
+import { Check } from '@/components/icons';
 
 interface Props {
   label: string; value: number; target: number; unit: string; steps: [number, number];
@@ -14,7 +14,7 @@ export function QuestRow({ label, value, target, unit, steps, onAdd, selected, a
   const pct = Math.min(1, target ? value / target : 1);
   return (
     <div className={`counter ${done ? 'done' : ''} ${selected && !done ? 'sel' : ''}`}>
-      <span className="cbx" aria-hidden="true">{done && <Check size={12} strokeWidth={3} />}</span>
+      <span className="cbx" aria-hidden="true">{done && <Check size={14} />}</span>
       <div className="c-l">
         <span className="c-n">{label}</span>
         <span className="c-v num" aria-label={`${label}: ${fmt(value, unit)} of ${target} ${unit}${done ? ', complete' : ''}`}>[{fmt(value, unit)}/{target}{unit === 'km' ? ' km' : unit === 'sec' ? 's' : ''}]</span>

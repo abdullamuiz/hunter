@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Crown, Ghost, Moon, Shield, Swords, Waves, Zap, Lock } from 'lucide-react';
+import { Crown, Mask, Moon, Shield, Swords, Waves, Bolt, Lock } from '@/components/icons';
 import { useHunter } from '@/store/useHunter';
 import { skillWebNodes, type WebNode } from '@/engine/skillWeb';
 import { risenCount } from '@/engine/shadows';
@@ -10,7 +10,7 @@ import { Sheet } from '../Sheet';
 
 const POS: Record<string, [number, number]> = { top: [160, 46], 'top-right': [268, 108], 'bottom-right': [268, 212], bottom: [160, 262], 'bottom-left': [52, 212], 'top-left': [52, 108], centre: [160, 160] };
 const ICON: Record<string, [typeof Crown, string]> = {
-  shadow_extraction: [Ghost, '#a084ff'], persistence: [Shield, '#f7c948'], dash: [Waves, '#5fd4c4'], quicksilver: [Zap, '#22d3ee'],
+  shadow_extraction: [Mask, '#a084ff'], persistence: [Shield, '#f7c948'], dash: [Waves, '#5fd4c4'], quicksilver: [Bolt, '#22d3ee'],
   stealth: [Moon, '#a084ff'], iron_body: [Swords, '#ff6b7a'], rulers_authority: [Crown, '#f7c948'],
 };
 

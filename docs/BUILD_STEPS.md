@@ -7,7 +7,7 @@ Each step: do the tasks, pass the **Done when** checks plus the quality gate (`t
 ## S0: Repo & scaffold
 - Unzip if needed (prompt §0). `git init -b main`. Add `.gitignore` (node_modules, dist, .env.local, coverage, .firebase, *.log).
 - Vite + React 18 + TypeScript strict. ESLint (typescript + react-hooks) + Prettier. Scripts: `dev`, `build`, `preview`, `test`, `test:watch`, `typecheck`, `lint`, `format`.
-- Tailwind 3 wired to CSS variables in `src/styles/tokens.css` (copy tokens from `DESIGN_SYSTEM.md §1`). Self-hosted fonts: Michroma, Manrope (variable), Share Tech Mono via @fontsource.
+- Tailwind 3 wired to CSS variables in `src/styles/tokens.css` (copy tokens from `DESIGN_SYSTEM.md §1`). Self-hosted fonts: Play, Manrope (variable), Share Tech Mono via @fontsource.
 - Folder tree from `CLAUDE.md`. Copy `data/*.json` → `src/data/` with TypeScript types (`src/data/types.ts`) and a sanity test that every cross-reference resolves (gate templates → program, side bosses → exercise steps, media map → steps).
 - Create `BUILD_LOG.md` (steps S0–S12 with checkboxes), `DECISIONS.md`, `BLOCKERS.md`.
 - **Done when:** `npm run dev` serves a navy page with the three fonts; data sanity test green.

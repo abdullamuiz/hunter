@@ -21,7 +21,7 @@
   --text: #f0f9ff; --muted: #a9b4d6; --dim: #7480ab;
   /* Radius */
   --r-xs: 8px; --r-sm: 12px; --r-md: 16px; --r-hud: 18px; --r-lg: 22px; --r-pill: 999px;
-  --f-d: 'Michroma', system-ui, sans-serif;
+  --f-d: 'Play', system-ui, sans-serif;
   --f-b: 'Manrope Variable', 'Manrope', system-ui, sans-serif;
   --f-m: 'Share Tech Mono', ui-monospace, monospace;
 }
