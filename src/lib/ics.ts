@@ -66,6 +66,25 @@ export function buildHydrationIcs(o: IcsOpts): string {
   return L.map(foldLine).join('\r\n') + '\r\n';
 }
 
+/** Daily Quest countdown alarms (fixed times; the calendar cannot know if the quest is already claimed). */
+export function buildQuestIcs(o: { startDate: string; nowMs: number; alerts: { id: string; at: string; title: string; body: string }[] }): string {
+  const date = o.startDate.replace(/-/g, '');
+  const L = [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Hunter Protocol//Daily Quest Alarms//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+    'BEGIN:VTIMEZONE', 'TZID:Indian/Maldives', 'BEGIN:STANDARD', 'DTSTART:19700101T000000', 'TZOFFSETFROM:+0500', 'TZOFFSETTO:+0500', 'TZNAME:MVT', 'END:STANDARD', 'END:VTIMEZONE',
+  ];
+  for (const a of o.alerts) {
+    L.push(
+      'BEGIN:VEVENT', `UID:quest-${a.id}@hunter-protocol`, `DTSTAMP:${utcStamp(o.nowMs)}`,
+      `DTSTART;TZID=Indian/Maldives:${date}T${a.at.replace(':', '')}00`, 'DURATION:PT5M', 'RRULE:FREQ=DAILY',
+      `SUMMARY:${escapeText(a.title)}`, `DESCRIPTION:${escapeText(`${a.body} Skip it if the quest is already claimed.`)}`, 'TRANSP:TRANSPARENT',
+      'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${escapeText(a.title)}`, 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT',
+    );
+  }
+  L.push('END:VCALENDAR');
+  return L.map(foldLine).join('\r\n') + '\r\n';
+}
+
 export function downloadText(filename: string, text: string, mime = 'text/calendar') {
   const url = URL.createObjectURL(new Blob([text], { type: `${mime};charset=utf-8` }));
   const a = document.createElement('a');

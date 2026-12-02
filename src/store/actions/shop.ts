@@ -1,3 +1,4 @@
+import { MAX_MARKS } from '@/engine/marks';
 import { repo } from '@/db/repo';
 import { canBuy, canUse, allShopItems } from '@/engine/shop';
 import { stealthLevel } from '@/engine/skillWeb';
@@ -24,6 +25,7 @@ export function shopActions(get: GetFn, set: SetFn): ShopActions {
       const s = get();
       const item = allShopItems(s.rewards).find((i) => i.id === itemId);
       if (!item) return { ok: false, reason: 'Unknown item' };
+      if ((s.game.marks?.count ?? 0) >= MAX_MARKS) return { ok: false, reason: 'Shop closed: three Penalty Marks. Clear one to reopen it.' };
       const check = canBuy(item, { gold: s.game.gold, shields: s.game.shields, inventory: s.inventory, rank: s.game.rank, stealthLevel: stealthLevel(s.game.counters.cleanFasts) });
       if (!check.ok) return check;
       const w = begin(s);

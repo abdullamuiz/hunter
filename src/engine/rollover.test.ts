@@ -144,3 +144,31 @@ describe('shadows', () => {
     expect(habitTickXp('zero_roti', true)).toBe(30);
   });
 });
+
+describe('rollover · penalty marks', () => {
+  const g0 = { ...initialGame('2026-12-02'), streak: 5, bestStreak: 5, shields: 0 };
+
+  it('a Penalty Zone left open at 04:00 becomes a mark; the next day opens the Daily Quest again', () => {
+    const d = day('2026-12-02');
+    d.penalty = activatePenalty(0, false);
+    const r = run(g0, { '2026-12-02': d }, '2026-12-03T05:00:00');
+    expect(r.game.marks?.count).toBe(1);
+    expect(r.events.some((e) => e.type === 'mark')).toBe(true);
+  });
+
+  it('a survived Penalty Zone leaves no mark', () => {
+    const d = day('2026-12-02', { claimed: true });
+    d.penalty = { active: false, done: true, mode: 'walk' };
+    const r = run(g0, { '2026-12-02': d }, '2026-12-03T05:00:00');
+    expect(r.game.marks?.count ?? 0).toBe(0);
+  });
+
+  it('three claimed days redeem a mark and release the sealed gold', () => {
+    const g = { ...g0, gold: 10, marks: { count: 1, redemption: 0, sealed: [{ gold: 90, day: '2026-12-02' }] } };
+    const days = Object.fromEntries(['2026-12-02', '2026-12-03', '2026-12-04'].map((k) => [k, day(k, { claimed: true })]));
+    const r = run(g, days, '2026-12-05T05:00:00');
+    expect(r.game.marks?.count).toBe(0);
+    expect(r.game.gold).toBe(100);
+    expect(r.events.some((e) => e.type === 'redeemed')).toBe(true);
+  });
+});
