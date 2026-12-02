@@ -33,3 +33,6 @@ One line each: date · step · decision · reason.
 - 2026-12-02 · S8 · recharts is lazy-loaded inside the Body panel. · Keeps the first load small on a phone.
 - 2026-12-02 · S8 · Blood-work checklist (uric acid, HbA1c, lipids, kidney, liver, vitamin D, B12) is a dated reminder list only. · Spec names the checklist but not its items; the app never interprets results.
 - 2026-12-02 · S9 · Frames kept as PNG (sharp not available); 2.99 MB total. · BUILD_STEPS allows PNG when sharp isn't already installed.
+- 2026-12-02 · S10 · Private Firestore docs live at `users/{uid}/private/{kind}/entries/{id}` (MULTIPLAYER.md's `users/{uid}/private/days/{date}` has an odd segment count, i.e. a collection, not a document). · Still under the owner-only `users/{uid}/**` rule.
+- 2026-12-02 · S10 · firebase-tools and @firebase/rules-unit-testing@6 installed as local devDependencies (not global). · Same capability, nothing installed outside the project.
+- 2026-12-02 · S10 · New-device pull happens only when the local device has (almost) no history; otherwise the local copy is queued and pushed. · Dexie is the device source of truth.
