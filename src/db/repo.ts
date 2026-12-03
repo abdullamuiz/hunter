@@ -5,9 +5,16 @@ import type {
 } from '@/engine/types';
 import { enqueueSync } from './syncQueue';
 
+/** The uploaded profile photo never leaves the device (friends and the cloud see the hunter portrait). */
+export function profileForCloud(p: Profile): Profile {
+  const out = { ...p };
+  delete out.avatarPhoto;
+  return out;
+}
+
 export const repo = {
   getProfile: () => db.profile.get('me'),
-  putProfile: async (p: Profile) => { await db.profile.put(p); await enqueueSync('profile', p); },
+  putProfile: async (p: Profile) => { await db.profile.put(p); await enqueueSync('profile', profileForCloud(p)); },
   getSettings: () => db.settings.get('settings'),
   putSettings: async (s: Settings) => { await db.settings.put(s); await enqueueSync('settings', s); },
   getGame: () => db.game.get('game'),

@@ -7,6 +7,7 @@ import { OverlayHost } from './components/Overlay';
 import { ToastHost } from './components/Toast';
 import { Emblem } from './components/Emblem';
 import { ReminderBanner } from './components/ReminderBanner';
+import { QuestAlerts, useZoneTheme } from './components/QuestAlerts';
 import { UpdatePrompt } from './components/UpdatePrompt';
 import { isCloudConfigured } from './cloud/config';
 import { QuestScreen } from './screens/Quest';
@@ -22,6 +23,8 @@ import { OnboardingScreen } from './screens/Onboarding';
 import { IntroSplash } from './components/IntroSplash';
 
 const DevComponents = lazy(() => import('./screens/DevComponents'));
+const DevCharacter = lazy(() => import('./screens/DevCharacter'));
+const DevPenalty = lazy(() => import('./screens/DevPenalty'));
 
 const NAV_TAB: Partial<Record<Screen, Screen>> = { shop: 'hunter', settings: 'hunter', credits: 'hunter', privacy: 'hunter' };
 
@@ -60,6 +63,7 @@ function ScreenFor({ screen, joinCode }: { screen: Screen; joinCode?: string }) 
 
 export function App() {
   useGameClock();
+  useZoneTheme();
   const ready = useHunter((s) => s.ready);
   const onboarded = useHunter((s) => s.profile.onboardingDone);
   const route = useRoute();
@@ -68,7 +72,7 @@ export function App() {
   if (route.screen === 'dev' && import.meta.env.DEV) {
     return (
       <Suspense fallback={null}>
-        <DevComponents />
+        {location.pathname === '/dev/character' ? <DevCharacter /> : location.pathname === '/dev/penalty' ? <DevPenalty /> : <DevComponents />}
       </Suspense>
     );
   }
@@ -87,6 +91,7 @@ export function App() {
       <Header />
       <main id="main" className="app-main">
         <div className="wrap">
+          <QuestAlerts />
           <ReminderBanner />
           <ScreenFor screen={route.screen} joinCode={route.joinCode} />
         </div>

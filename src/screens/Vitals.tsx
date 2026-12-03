@@ -8,7 +8,8 @@ import { QUESTS } from '@/data';
 import { hydroStatus, litres, maxCups } from '@/engine/hydration';
 import { fastHours, MIN_CUPS } from '@/engine/fasting';
 import { localHHMM } from '@/engine/time';
-import { buildHydrationIcs, downloadText } from '@/lib/ics';
+import { buildHydrationIcs, buildQuestIcs, downloadText } from '@/lib/ics';
+import { QUEST_ALERTS } from '@/lib/questAlerts';
 import { requestNotifications } from '@/lib/reminders';
 import { todayCupTarget } from '@/store/selectors';
 import { now } from '@/lib/clock';
@@ -22,6 +23,7 @@ export function VitalsScreen() {
     const rw = s.settings.hydroReminderWindow;
     downloadText('hunter-hydration.ics', buildHydrationIcs({ startDate: s.today.date, start: rw.start, end: rw.end, everyMin: s.settings.hydroReminderEveryMin, nowMs: now(), cupsTarget: target }));
   };
+  const exportQuestIcs = () => downloadText('hunter-daily-quest.ics', buildQuestIcs({ startDate: s.today.date, nowMs: now(), alerts: QUEST_ALERTS }));
   const enableNotif = async () => {
     const ok = await requestNotifications();
     await s.updateSettings({ notifications: ok });
@@ -73,8 +75,9 @@ export function VitalsScreen() {
       </SystemWindow>
 
       <SystemWindow tab="REMINDERS">
-        <p className="sub">In-app water checks every {s.settings.hydroReminderEveryMin} min, {s.settings.hydroReminderWindow.start}–{s.settings.hydroReminderWindow.end}, while the app is open.</p>
-        <Button variant="primary" full style={{ marginTop: 10 }} onClick={exportIcs}>Add reminders to my phone calendar (.ics)</Button>
+        <p className="sub">Daily Quest warnings at 08:00, 20:00, 22:00 and 22:45 until it is claimed; Penalty Zone reminders when one is open. In-app water checks every {s.settings.hydroReminderEveryMin} min, {s.settings.hydroReminderWindow.start}–{s.settings.hydroReminderWindow.end}, while the app is open.</p>
+        <Button variant="primary" full style={{ marginTop: 10 }} onClick={exportIcs}>Add water reminders to my phone calendar (.ics)</Button>
+        <Button full style={{ marginTop: 8 }} onClick={exportQuestIcs}>Add Daily Quest warnings to my calendar (.ics)</Button>
         <Button full style={{ marginTop: 8 }} onClick={() => void enableNotif()} disabled={s.settings.notifications}>{s.settings.notifications ? 'Notifications on ✓' : 'Allow notifications'}</Button>
       </SystemWindow>
 

@@ -1,3 +1,4 @@
+import type { Marks } from './marks';
 // Domain state shared by engine, db and stores (see docs/DATA_MODEL.md).
 import type { AttrId, Equipment, Rank } from '@/data';
 
@@ -26,6 +27,10 @@ export interface Profile {
   onboardingDone: boolean;
   createdAt: string;
   shareJourney?: boolean;
+  /** Public handle shown as @username (lowercase letters, numbers, _ and .). */
+  username?: string;
+  /** Optional uploaded profile picture (small JPEG data URL). Stays on this device; friends see the hunter portrait. */
+  avatarPhoto?: string;
 }
 
 export interface Settings {
@@ -69,6 +74,8 @@ export interface GameState {
   weeklyXp: { weekKey: string; xp: number; gates: number; quests: number };
   lastRolloverDay: string;
   redGateWeek?: string;
+  /** Penalty Marks (unsurvived Penalty Zones) and the sealed-gold vault. */
+  marks?: Marks;
 }
 
 export interface DailyQuestProgress {
@@ -82,6 +89,8 @@ export interface DayLog {
   date: string;
   dailyQuest: DailyQuestProgress;
   penalty: PenaltyState;
+  /** Optional Penalty Quest started to clear a pending mark (does not lock the Daily Quest). */
+  markQuest?: PenaltyState;
   cups: number;
   trainingDay: boolean;
   ticks: Record<string, boolean>;

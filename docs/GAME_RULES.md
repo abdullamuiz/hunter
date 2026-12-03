@@ -64,6 +64,14 @@ Arrives every game day (reset **04:00 local**, Indian/Maldives). Cannot be decli
   - Either way, **Penalty Zone** activates for the new day.
 - Two consecutive misses always break the streak, even with shields (shield can't cover back-to-back days).
 - **Penalty Zone:** Home turns red. Penalty Quest = **survive 15 min brisk walking** (timer; button enables at 00:00). Knee pain ≥ 4 or joint flag → **10 min seated mobility** instead. While active: Daily Quest claim is locked. On survival: +3 stat points + loot box + 40 XP, **no recovery** (no shield). Never food restriction, never extra-hard training, never shaming copy.
+- **Whole-app theme:** while the Penalty Zone is open the whole app turns crimson (`html[data-zone="penalty"]`); while a Penalty Mark is pending it keeps a red edge (`data-zone="marked"`).
+- **Penalty Marks** (`engine/marks.ts`): a Penalty Zone not survived by the 04:00 reset becomes **1 Penalty Mark** (max 3). The normal Daily Quest resumes the next day; the Penalty Zone does not chain.
+  - While any mark is pending: **WEAKENED** debuff, all XP ×0.5 (after buffs). Gold earned is **sealed** (kept aside, not spendable).
+  - Sealed gold is released when the **last** mark is cleared. Sealed gold older than **7 days** is lost.
+  - **3 marks:** the Shop closes until one is cleared.
+  - Clear one mark by any of: survive the optional **Penalty Quest** again (same 15 min walk / 10 min mobility, never locks the Daily Quest); a **redemption streak** of 3 claimed Daily Quests in a row (a miss resets it); or **extra effort**: every Daily Quest counter at 150% when claiming (once a day).
+  - Marks never take rank, level, streak shields, items or stat points, and never touch food.
+- **Reminders** (`lib/questAlerts.ts`, while the app is open; mirrored to a system notification when allowed): Daily Quest at 08:00, 20:00, 22:00 and 22:45 until claimed; Penalty Zone at 08:00 and 20:00; a mark reminder at 12:00. Each shows once per game day. Vitals → Reminders exports the Daily Quest warnings as a calendar file (.ics) so they fire with the app closed. Real push while closed needs Firebase Cloud Messaging (see BLOCKERS).
 
 ## 5. Gates (workouts) — `data/gates.json`
 Every training session is a **gate**, ranked by threat E→S and named after Maldivian places (Artificial Beach → Villimalé → Maafushi/Thoddoo → Dhiffushi → Hanifaru → Vaadhoo "Sea of Stars"). Gates above the user's rank are **sealed**.

@@ -46,7 +46,7 @@ export async function startCloud() {
       const remote = await pullAll(u.uid, target);
       if (remote?.game) {
         await db.transaction('rw', [db.profile, db.settings, db.game, db.days, db.body, db.journal, db.fasts, db.sessions], async () => {
-          if (remote.profile) await db.profile.put(remote.profile as never);
+          if (remote.profile) await db.profile.put({ ...(remote.profile as object), avatarPhoto: useHunter.getState().profile.avatarPhoto } as never);
           if (remote.settings) await db.settings.put(remote.settings as never);
           await db.game.put(remote.game as never);
           await db.days.bulkPut(remote.private.days as never[]);
@@ -62,7 +62,8 @@ export async function startCloud() {
       const s = useHunter.getState();
       await Promise.all([db.profile.put(s.profile), db.game.put(s.game)]);
       const { enqueueSync } = await import('@/db/syncQueue');
-      await enqueueSync('profile', s.profile);
+      const { profileForCloud } = await import('@/db/repo');
+      await enqueueSync('profile', profileForCloud(s.profile));
       await enqueueSync('settings', s.settings);
       await enqueueSync('game', s.game);
     }
