@@ -9,6 +9,7 @@ import { DISCLAIMER } from '@/engine/guardrails';
 import { downloadText } from '@/lib/ics';
 import { validateBackup, type Backup } from '@/lib/backup';
 import { navigate } from '@/lib/router';
+import { useCloud } from '@/cloud/state';
 import type { Settings } from '@/engine/types';
 
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -20,6 +21,22 @@ function TimeField({ label, value, onChange }: { label: string; value: string; o
 
 export function SettingsScreen() {
   const s = useHunter();
+  const signedIn = useCloud((c) => !!c.user);
+  /** Cloud first (so the old hunter can't be pulled back), then this device, then back to step 1 of registration. */
+  const startOver = async () => {
+    if (signedIn) {
+      try {
+        const { wipeMyCloud } = await import('@/cloud/runtime');
+        await wipeMyCloud();
+      } catch {
+        s.toast('Could not reach the cloud. Go online and try again: nothing was deleted.', 'red');
+        return;
+      }
+    }
+    sessionStorage.removeItem('hp-onboarding-step');
+    await s.resetAll();
+    navigate('quest');
+  };
   const st = s.settings;
   const set = (p: Partial<Settings>) => void s.updateSettings(p);
   const [pending, setPending] = useState<Backup | null>(null);
@@ -105,13 +122,13 @@ export function SettingsScreen() {
           <Button style={{ flex: 1 }} onClick={() => navigate('credits')}>Credits</Button>
         </div>
         <Button full style={{ marginTop: 8 }} onClick={() => setConfirm('onboarding')}>Re-run onboarding</Button>
-        <Button variant="red" full style={{ marginTop: 8 }} onClick={() => setConfirm('reset')}>Reset all data</Button>
+        <Button variant="red" full style={{ marginTop: 8 }} onClick={() => setConfirm('reset')}>Start over as a new hunter</Button>
         {confirm && (
           <div className="win red" style={{ marginTop: 10, padding: 14 }} role="alertdialog" aria-label="Confirm">
-            <p className="sub">{confirm === 'reset' ? 'Delete everything on this device? Export a backup first.' : 'Run the Awakening again? Your progress is kept; starting steps are re-tested.'}</p>
+            <p className="sub">{confirm === 'reset' ? `Start over from registration as a brand-new hunter? This deletes all progress on this device${signedIn ? ' and your private cloud copy' : ''}. Guild memberships stay. Export a backup first if you might want it back.` : 'Run the Awakening again? Your progress is kept; starting steps are re-tested.'}</p>
             <div className="row" style={{ marginTop: 8 }}>
               <Button style={{ flex: 1 }} onClick={() => setConfirm(null)}>Cancel</Button>
-              <Button variant="red" style={{ flex: 1 }} onClick={() => void (confirm === 'reset' ? s.resetAll() : s.rerunOnboarding()).then(() => setConfirm(null))}>Confirm</Button>
+              <Button variant="red" style={{ flex: 1 }} onClick={() => void (confirm === 'reset' ? startOver() : s.rerunOnboarding()).then(() => setConfirm(null))}>Confirm</Button>
             </div>
           </div>
         )}
