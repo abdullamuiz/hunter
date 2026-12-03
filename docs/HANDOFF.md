@@ -15,6 +15,8 @@ Updated 2026-12-03.
 - `feat/onboarding-v2` (draft PR): 9-step onboarding, CHOOSE YOUR HUNTER, morphing profile figure, (i) help on fields, PAR-Q+ health flags (`engine/healthFlags.ts`), starting stats, recomp calories fix, Sabzi → Veggies.
 - App audit (Playwright crawl of every screen): no runtime errors or console errors; only fix needed was the header gold chip touch area.
 
+- #25 merged and deployed. `feat/placement` (draft PR): Placement Trial (D/C start after 7 observed days), Hunter Assessment extras, neck/hip tape measures.
+
 ## Working conventions (learned the hard way)
 - e2e: run with blank Firebase env, then revert screenshots:
   `VITE_FIREBASE_API_KEY= VITE_FIREBASE_PROJECT_ID= VITE_FIREBASE_APP_ID= VITE_FIREBASE_AUTH_DOMAIN= VITE_FIREBASE_STORAGE_BUCKET= VITE_FIREBASE_MESSAGING_SENDER_ID= npm run test:e2e` then `git checkout -- docs/screens`.

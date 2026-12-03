@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { SystemMessages } from '@/components/SystemMessages';
 import { PenaltyWindow } from '@/components/PenaltyWindow';
 import { MarksWindow } from '@/components/MarksWindow';
+import { PlacementCard } from '@/components/PlacementCard';
 import { DailyQuestWindow } from '@/components/DailyQuestWindow';
 import { StealthCard } from '@/components/StealthCard';
 import { BossCard } from '@/components/BossCard';
@@ -17,6 +18,7 @@ export function QuestScreen() {
       <SystemMessages />
       <PenaltyWindow />
       <MarksWindow />
+      <PlacementCard />
       <DailyQuestWindow />
       <StealthCard />
       <BossCard />

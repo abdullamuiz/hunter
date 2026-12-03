@@ -4,14 +4,15 @@ import { SystemWindow } from '@/components/SystemWindow';
 import { Button } from '@/components/Button';
 import { useHunter } from '@/store/useHunter';
 import type { OnboardingData } from '@/store/actions/profile';
-import { HealthStep, ReadyStep, Registration, SetupStep, TestStep, WhyStep } from './onboarding/steps';
+import { HealthStep, ReadyStep, Registration, SetupStep, WhyStep } from './onboarding/steps';
+import { AssessmentStep } from './onboarding/AssessmentStep';
 import { HunterPick } from './onboarding/HunterPick';
 import { ProfileStep } from './onboarding/ProfileStep';
 import { FormStep } from './onboarding/FormStep';
 import { startGoogleSignIn } from '@/cloud/authEntry';
 
-const TITLES = ['SYSTEM ALERT', 'CHOOSE YOUR HUNTER', 'PROFILE', 'HEALTH CHECK', 'YOUR FORM', 'YOUR WHY', 'SETUP', 'BASE STATS TEST', 'QUEST SYSTEM ACTIVATED'];
-const SUBS = ['You have been chosen', 'Male or female', 'Your starting numbers', 'Private', 'The System has found you', 'Why and the Bad Ending', 'Frame and equipment', 'Find your starting steps', 'How it works'];
+const TITLES = ['SYSTEM ALERT', 'CHOOSE YOUR HUNTER', 'PROFILE', 'HEALTH CHECK', 'YOUR FORM', 'YOUR WHY', 'SETUP', 'HUNTER ASSESSMENT', 'QUEST SYSTEM ACTIVATED'];
+const SUBS = ['You have been chosen', 'Male or female', 'Your starting numbers', 'Private', 'The System has found you', 'Why and the Bad Ending', 'Frame and equipment', 'Strength baseline', 'How it works'];
 
 const STEP_KEY = 'hp-onboarding-step';
 
@@ -56,7 +57,7 @@ export function OnboardingScreen() {
     case 4: body = <FormStep d={d} up={up} />; break;
     case 5: body = <WhyStep d={d} up={up} />; break;
     case 6: body = <SetupStep d={d} up={up} />; break;
-    case 7: body = <TestStep d={d} up={up} />; break;
+    case 7: body = <AssessmentStep d={d} up={up} />; break;
     default: body = <ReadyStep count={photos} onPhoto={(pose, f) => void addPhoto(pose, f).then(() => setPhotos((n) => n + 1))} />;
   }
 

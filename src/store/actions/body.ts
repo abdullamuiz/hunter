@@ -15,7 +15,7 @@ export function bodyActions(get: GetFn, set: SetFn): BodyActions {
   return {
     logBody: async (e) => {
       const s = get();
-      if (e.weightKg === undefined && e.waistCm === undefined && !e.scan) return;
+      if (e.weightKg === undefined && e.waistCm === undefined && e.neckCm === undefined && e.hipCm === undefined && !e.scan) return;
       const entry: BodyEntry = { ...e, date: s.today.date };
       const before = avgs(s.snapshot()).avg7;
       const id = await repo.addBody(entry);

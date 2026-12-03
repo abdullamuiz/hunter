@@ -2,9 +2,11 @@ import { HunterFigure } from '@/components/character/HunterFigure';
 import { useMorph } from '@/components/character/useMorph';
 import { bmi, bmiBand, buildFor, estBodyFat, healthyTarget } from '@/engine/physique';
 import { goalCalories, maintenance, waistToHeight } from '@/engine/nutrition';
+import { bestBodyFat, navyBodyFat } from '@/engine/placement';
 import { FieldLabel, NumField } from './fields';
 import { LEAN } from './HunterPick';
 import type { StepProps } from './steps';
+import { HIP_HELP, NECK_HELP } from './tapeHelp';
 
 const BAND = { under: 'Underweight', healthy: 'Healthy', over: 'Overweight', obese: 'Obese range' } as const;
 const WHTR = { healthy: 'healthy', raised: 'raised risk', high: 'high risk' } as const;
@@ -27,6 +29,7 @@ export function ProfileStep({ d, up }: StepProps) {
   const range = valid ? healthyTarget(d.heightCm, d.sex) : null;
   const whtr = valid && ok(d.startWaistCm, 40, 250) ? waistToHeight(d.startWaistCm, d.heightCm) : null;
   const age = ok(d.age, 13, 100) ? d.age : 30;
+  const fat = valid ? bestBodyFat(estBodyFat(b, age, d.sex), navyBodyFat(d.sex, d.heightCm, d.startWaistCm, d.startNeckCm, d.startHipCm)) : null;
   const recommend = b >= 25 ? 'lose' : 'recomp';
   const kcal = (g: 'lose' | 'recomp') => valid ? goalCalories(g, d.startWeightKg, d.heightCm, age, d.sex, d.activityFactor).toLocaleString() : '—';
 
@@ -36,7 +39,7 @@ export function ProfileStep({ d, up }: StepProps) {
         <HunterFigure sex={d.sex} build={build} rank="E" height={200} flame={valid ? 1 : 0} eyes={valid ? 1 : 0} label="Your figure from these numbers" />
         <div className="morph-stats" aria-live="polite">
           <div className="ms">BMI<b>{valid ? b : '—'}</b>{valid ? BAND[bmiBand(b)] : 'Enter height and weight'}</div>
-          <div className="ms">Body fat (estimate)<b>{valid ? `~${estBodyFat(b, age, d.sex)}%` : '—'}</b></div>
+          <div className="ms">Body fat ({fat?.source ?? 'estimate'})<b>{fat ? `~${fat.pct}%` : '—'}</b></div>
           <div className="ms">Waist ÷ height<b>{whtr ? whtr.ratio : '—'}</b>{whtr ? WHTR[whtr.band] : ''}</div>
         </div>
       </div>
@@ -48,6 +51,10 @@ export function ProfileStep({ d, up }: StepProps) {
           help={<><p>Weigh in the morning after the toilet, before food or drink, in light clothes, on the same scale every time.</p><p>The app ranks you on a 7-day average, so one heavy day never counts against you.</p></>} />
         <NumField label="Waist" unit="cm" value={d.startWaistCm} onChange={(v) => up({ startWaistCm: v })}
           help={<><p>Stand relaxed. Wrap a soft tape around your belly at the level of your belly button, level all the way round.</p><p>Breathe out normally, then read it. Snug, not squeezing. Use the same spot every time.</p></>} />
+      </div>
+      <div className="grid3" style={{ gridTemplateColumns: '1fr 1fr', alignItems: 'start' }}>
+        <NumField label="Neck (optional)" unit="cm" value={d.startNeckCm ?? NaN} onChange={(v) => up({ startNeckCm: Number.isFinite(v) ? v : undefined })} help={NECK_HELP} />
+        <NumField label="Hips (optional)" unit="cm" value={d.startHipCm ?? NaN} onChange={(v) => up({ startHipCm: Number.isFinite(v) ? v : undefined })} help={HIP_HELP} />
       </div>
       <NumField label="Goal weight" unit="kg" value={d.goalWeightKg} onChange={(v) => up({ goalWeightKg: v })}
         help={range ? <><p>A healthy weight for {d.heightCm} cm is {range.minKg}–{range.maxKg} kg (BMI 18.5–24.9). A lean target is about {range.idealKg} kg.</p><p>Start with any goal in that range; you can change it any time. Ranks use your own journey, so a different goal still works.</p></> : 'Enter your height first to see a healthy range.'} />

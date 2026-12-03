@@ -19,6 +19,7 @@ import { questActions, type QuestActions } from './actions/quest';
 import { markActions, type MarkActions } from './actions/marks';
 import { vitalsActions, type VitalsActions } from './actions/vitals';
 import { mealActions, type MealActions } from './actions/meals';
+import { placementActions, type PlacementActions } from './actions/placement';
 import { bodyActions, type BodyActions } from './actions/body';
 import { shopActions, type ShopActions } from './actions/shop';
 import { profileActions, type ProfileActions } from './actions/profile';
@@ -36,7 +37,7 @@ export interface CoreActions {
   toast: (text: string, tone?: Toast['tone']) => void;
 }
 
-export type HunterState = DataState & CoreActions & QuestActions & VitalsActions & BodyActions & ShopActions & ProfileActions & GateActions & MealActions & MarkActions;
+export type HunterState = DataState & CoreActions & QuestActions & VitalsActions & BodyActions & ShopActions & ProfileActions & GateActions & MealActions & MarkActions & PlacementActions;
 
 let toastId = 1;
 const KV_KEY = 'state';
@@ -205,6 +206,7 @@ export const useHunter = create<HunterState>()((set, get) => {
       if (w.game.sReachedOn) w.game.monthsAtS = Math.floor(diffDays(today, w.game.sReachedOn) / 30);
       await get().commit(w);
       set({ now: t });
+      await get().checkPlacement();
     },
 
     tick: async () => {
@@ -228,6 +230,7 @@ export const useHunter = create<HunterState>()((set, get) => {
     ...markActions(get2, set2),
     ...vitalsActions(get2, set2),
     ...mealActions(get2, set2),
+    ...placementActions(get2, set2),
     ...bodyActions(get2, set2),
     ...shopActions(get2, set2),
     ...profileActions(get2, set2),

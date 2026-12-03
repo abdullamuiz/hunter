@@ -1,4 +1,5 @@
 import type { Marks } from './marks';
+import type { PlacementState } from './placement';
 // Domain state shared by engine, db and stores (see docs/DATA_MODEL.md).
 import type { AttrId, Equipment, Rank } from '@/data';
 
@@ -21,6 +22,9 @@ export interface Profile {
   startWeightKg: number;
   goalWeightKg: number;
   startWaistCm: number;
+  /** Optional tape measures for the body-fat estimate (US Navy method). */
+  startNeckCm?: number;
+  startHipCm?: number;
   goalWaistCm?: number;
   goalType: GoalType;
   activityFactor: number;
@@ -81,6 +85,8 @@ export interface GameState {
   redGateWeek?: string;
   /** Penalty Marks (unsurvived Penalty Zones) and the sealed-gold vault. */
   marks?: Marks;
+  /** Placement Trial: a fit hunter can be placed at D or C after 7 observed days. */
+  placement?: PlacementState;
 }
 
 export interface DailyQuestProgress {
@@ -131,7 +137,7 @@ export interface Fast {
 export interface Habit { id: string; streakDays: number; risen: boolean; risenAt?: string; missedInRow: number }
 
 export interface BodyEntry {
-  id?: number; date: string; weightKg?: number; waistCm?: number;
+  id?: number; date: string; weightKg?: number; waistCm?: number; neckCm?: number; hipCm?: number;
   scan?: { bodyFatPct?: number; vfl?: number; smmKg?: number };
 }
 

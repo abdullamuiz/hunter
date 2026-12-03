@@ -33,6 +33,14 @@ Levels: `xpToNext(level) = 400 + 100 × level`. Each level-up: +2 stat points. X
 - A rank once earned is never removed. Regain triggers a guardrail message and a "Reassessment warning" but not demotion.
 - **Reassessment** (monthly, 1st Saturday): weight, waist, photos, base-stat test → rank-up check → full-screen "RE-ASSESSMENT · RANK X" overlay.
 
+### 2b. Placement (fit hunters can start at D or C) — `engine/placement.ts`
+- Everyone starts at Rank E. If the onboarding **Hunter Assessment** and body numbers estimate D or C, a **7-day Placement Trial** starts (max 14 days). Rank is assigned only after the System observes the hunter:
+  - weigh in on 4 days (7-day average used), log the waist (neck and hips optional), claim 5 Daily Quests, and redo the **placement test inside the app** from day 5. The retest results are used, not the onboarding claims.
+- **Body tier** (all must hold): body fat ≤ 24% men / 31% women for D, ≤ 17% / 24% for C; waist ÷ height < 0.55 (D) / < 0.50 (C); waist ÷ hip < 0.95/0.90 (D) and < 0.90/0.85 (C) when hips are logged.
+  - Body fat = scan if logged; else the US Navy tape method (waist, neck, height; **hips for women**) averaged with the BMI estimate, so fat stored on hips, thighs or arms is not missed; else BMI estimate.
+- **Strength tier** (all must hold): D = 5 floor or 15 incline push-ups, 20 squats, 30 s plank, 8 table rows (20 s hang with a bar), 1 km brisk walk ≤ 14 min. C = 15 floor push-ups, 40 squats, 10 split squats each leg, 60 s plank + 20 s hollow hold, 15 rows (45 s hang), 1 km walk ≤ 11 min.
+- Placement = the **lower** of body and strength tier, **capped at C** (B+ needs time-proven results: 60-day streak, skills, phases). No XP, gold or stat points. Skip any time to start at E. Unfinished after 14 days → stays at the current rank.
+
 ## 3. Daily Quest: "Preparation to Become Powerful"
 Arrives every game day (reset **04:00 local**, Indian/Maldives). Cannot be declined. **Fixed per rank**; it never scales inside a rank, so it gets visibly easier as he gets stronger (habit becomes automatic). Steps up only on rank-up. Table in `data/daily_quest.json`:
 
