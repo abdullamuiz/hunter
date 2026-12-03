@@ -137,13 +137,11 @@ export interface ProfileSeed {
     hunterName: string; age: number; sex: 'male' | 'female'; heightCm: number; startWeightKg: number; goalWeightKg: number;
     startWaistCm: number; activityFactor: number; frame: 'V' | 'H' | 'A'; equipment: Equipment[];
   };
-  baselineScan: { date: string; bodyFatPct: number; vfl: number; abdominalCircCm: number };
   settings: {
     trainingDays: number[]; trainingTime: string; eatWindow: { start: string; end: string }; cutoff: string; phoneOff: string;
     hydroTargetTrainingCups: number; hydroTargetRestCups: number; hydroReminderEveryMin: number;
     hydroReminderWindow: { start: string; end: string };
   };
-  supplements: { id: string; name: string; dose: string; when: string }[];
 }
 
 export type FoodGroup = 'protein' | 'volume' | 'fat' | 'carb' | 'free';

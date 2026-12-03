@@ -32,7 +32,7 @@ Settings → Privacy shows exactly what friends can see, with a live preview of 
 - Onboarding collects each user's own profile, goal type (`lose` | `recomp`), and **health flags** (gout history, knee issues, nerve tingling, other: free text, private). Guardrails read these flags instead of Muiz-specific constants.
 - **Rank weight thresholds become % of the user's journey** (start → goal weight): D 15% · C 33% · B 55% · A 78% · S 100%. (For Muiz 86→58 kg this gives ≈ 81.8 / 76.8 / 70.6 / 64.2 / 58, matching the original table.) Waist thresholds scale the same way from start waist to a goal waist (default goal = height(cm) × 0.5).
 - `recomp` users: rank requirements use strength steps + streak + waist only.
-- Muiz's seed (`profile.seed.json`) is just the first profile.
+- `profile.seed.json` is a blank profile with neutral settings: no real person's data ships in the app.
 
 ## 4. Guild features
 ### 4.1 Guild basics

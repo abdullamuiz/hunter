@@ -18,7 +18,12 @@ test('full hunter loop', async ({ page }) => {
   await expect(page.getByText('SYSTEM ALERT', { exact: true })).toBeVisible();
   await shot(page, '01-awakening');
   await page.getByRole('button', { name: 'Continue as guest' }).click();
-  for (let i = 0; i < 6; i++) await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  await page.getByRole('button', { name: 'Continue', exact: true }).click(); // choose your hunter
+  // A new install has no one's data: the profile starts empty and Continue waits for real numbers.
+  await expect(page.getByLabel('Height (cm)', { exact: true })).toHaveValue('');
+  await expect(page.getByRole('button', { name: 'Continue', exact: true })).toBeDisabled();
+  for (const [l, v] of [['Height (cm)', '165'], ['Age', '35'], ['Weight (kg)', '92'], ['Waist (cm)', '100'], ['Goal weight (kg)', '68']]) await page.getByLabel(l, { exact: true }).fill(v);
+  for (let i = 0; i < 5; i++) await page.getByRole('button', { name: 'Continue', exact: true }).click();
   // Baseline: home or gym, then a 20-minute circuit built from moves that are safe for this body.
   await page.getByRole('radio', { name: /No equipment/ }).click();
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
