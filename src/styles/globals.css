@@ -450,6 +450,23 @@ html[data-theme="light"][data-zone="marked"] .nav { border-top: 1px solid rgba(2
 html[data-theme="light"][data-zone="marked"] body::after { box-shadow: inset 0 0 50px rgba(220, 38, 38, .12); }
 html[data-theme="light"] .win.red { box-shadow: 0 6px 22px rgba(212, 42, 59, .18); }
 
+
+/* System update banner: slides down from the top, above the header. */
+.upd { position: fixed; left: 0; right: 0; top: 0; z-index: 90; padding: calc(env(safe-area-inset-top, 0px) + 8px) 10px 0; pointer-events: none; animation: upd-in .32s cubic-bezier(.2, .8, .2, 1); }
+.upd-in { pointer-events: auto; max-width: 540px; margin: 0 auto; display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 12px;
+  border-radius: var(--r-md); border: 1px solid var(--hud-border); background: linear-gradient(180deg, var(--win-top), var(--win-bot));
+  box-shadow: 0 0 0 1px rgb(var(--c-glow) / .25), 0 10px 30px rgb(var(--c-scrim) / .55), 0 0 22px rgb(var(--c-cyan) / .28); position: relative; }
+.upd-in::before { content: ''; position: absolute; left: 22%; right: 22%; top: -1px; height: 2px; border-radius: 2px; background: var(--win-edge); box-shadow: 0 0 10px var(--hud-glow); }
+.upd-ic { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px; color: var(--hud-acc); border: 1px solid rgb(var(--c-cyan) / .5); background: rgb(var(--c-cyan) / .1); }
+.upd-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.upd-tx b { font-family: var(--f-d); font-size: 13px; letter-spacing: 2px; color: var(--hud-inner); }
+.upd-tx span { font-size: 12px; line-height: 1.35; color: var(--sys); }
+.upd-ac { flex: none; display: flex; flex-direction: column; gap: 6px; }
+.upd-ac .btn { min-width: 84px; }
+@keyframes upd-in { from { transform: translateY(-110%); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .upd { animation: none; } }
+html[data-theme="light"] .upd-in { box-shadow: 0 8px 24px rgb(11 52 70 / .16); }
+
 /* Notification mock (dev renders) */
 .ntf { display: flex; gap: 10px; padding: 12px; border-radius: 18px; background: rgba(30, 34, 48, .82); backdrop-filter: blur(12px); color: #f5f7fb; font-family: system-ui, -apple-system, sans-serif; }
 .ntf img, .ntf svg { border-radius: 9px; flex: none; }

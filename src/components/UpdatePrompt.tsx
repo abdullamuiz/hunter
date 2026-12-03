@@ -1,17 +1,34 @@
+import { useEffect, useRef, useState } from 'react';
 import { useRegisterSW } from 'virtual:pwa-register/react';
-import { Button } from './Button';
+import { useHunter } from '@/store/useHunter';
+import { markUpdating, takeJustUpdated, watchForUpdates } from '@/lib/appUpdate';
+import { UpdateBanner } from './UpdateBanner';
 
-/** Shows when a new version is ready; the user chooses when to reload (no lost input mid-gate). */
+const OFFLINE_NOTE_MS = 4000;
+
+/** Shows a top banner when a new version is ready; the user chooses when to reload (no lost input mid-gate). */
 export function UpdatePrompt() {
-  const { needRefresh: [needRefresh, setNeedRefresh], offlineReady: [offlineReady, setOfflineReady], updateServiceWorker } = useRegisterSW();
+  const stop = useRef<() => void>(() => {});
+  const [updating, setUpdating] = useState(false);
+  const { needRefresh: [needRefresh, setNeedRefresh], offlineReady: [offlineReady, setOfflineReady], updateServiceWorker } = useRegisterSW({
+    onRegisteredSW: (_url, reg) => { stop.current(); stop.current = watchForUpdates(reg); },
+  });
+  useEffect(() => {
+    if (takeJustUpdated()) useHunter.getState().toast('System updated', 'cyan');
+    return () => stop.current();
+  }, []);
+  // "Offline ready" is information only: it slips away by itself. An update waits for the user.
+  useEffect(() => {
+    if (!offlineReady || needRefresh) return;
+    const t = setTimeout(() => setOfflineReady(false), OFFLINE_NOTE_MS);
+    return () => clearTimeout(t);
+  }, [offlineReady, needRefresh, setOfflineReady]);
+  // Dev preview: /?update-demo shows the banner without a real new build.
+  const demo = import.meta.env.DEV && typeof location !== 'undefined' && new URLSearchParams(location.search).get('update-demo');
+  if (demo === 'offline' && !needRefresh) return <UpdateBanner kind="offline" onUpdate={() => {}} onDismiss={() => history.replaceState(null, '', '/')} />;
+  if (demo !== null && demo !== false && demo !== 'offline') return <UpdateBanner kind="update" updating={updating} onUpdate={() => setUpdating(true)} onDismiss={() => history.replaceState(null, '', '/')} />;
   if (!needRefresh && !offlineReady) return null;
-  return (
-    <div className="win" role="alert" style={{ position: 'fixed', left: 16, right: 16, bottom: 'calc(84px + env(safe-area-inset-bottom, 0px))', zIndex: 80, maxWidth: 528, margin: '0 auto', padding: '12px 14px' }}>
-      <div className="sys"><p><span>[SYSTEM]</span>{needRefresh ? 'A new version of the System is ready.' : 'Ready to work offline.'}</p></div>
-      <div className="row" style={{ marginTop: 8 }}>
-        {needRefresh && <Button variant="primary" small style={{ flex: 1 }} onClick={() => void updateServiceWorker(true)}>Update now</Button>}
-        <Button small style={{ flex: 1 }} onClick={() => { setNeedRefresh(false); setOfflineReady(false); }}>{needRefresh ? 'Later' : 'OK'}</Button>
-      </div>
-    </div>
-  );
+  const update = () => { setUpdating(true); markUpdating(); void updateServiceWorker(true); };
+  const dismiss = () => { setNeedRefresh(false); setOfflineReady(false); };
+  return <UpdateBanner kind={needRefresh ? 'update' : 'offline'} updating={updating} onUpdate={update} onDismiss={dismiss} />;
 }
