@@ -35,9 +35,9 @@
   --cyan: #1fbac0; --ok: #61d3ab; --streak: #ffa35c; --fg-p: #ff8a96; --fg-c: #fdba74;
   --text: #effcfc; --muted: #a6bfcd; --dim: #7792a5;
   /* Rank hues */
-  --rank-E: #a9bdd4; --rank-D: #61d3ab; --rank-C: #38bdf8; --rank-B: #a78bfa; --rank-A: #fbbf24; --rank-S: #5ef2ff; --rank-N: #ff6b8b; --rank-M: #e0b3ff;
+  --rank-E: #cfe1f2; --rank-D: #61d3ab; --rank-C: #38bdf8; --rank-B: #a78bfa; --rank-A: #fbbf24; --rank-S: #5ef2ff; --rank-N: #ff6b8b; --rank-M: #e0b3ff;
   /* Figures (SVG) */
-  --fig-top: #12324a; --fig-bot: #071827; --fig-far: #0a1d2c; --fig-line: #1fbac0; --fig-prop: #3f6680; --fig-prop-fill: #0b1f2e;
+  --fig-top: #2a6488; --fig-bot: #123a57; --fig-far: #163247; --fig-line: #1fbac0; --fig-prop: #3f6680; --fig-prop-fill: #0b1f2e;
   --fig-eye: #effeff; --fig-eye-glow: #c9fbff; --fig-flame: #5ef2ff; --fig-core: #effeff;
   --fig-bad-top: #3a1222; --fig-bad-bot: #1e0912; --fig-bad-far: #1c0a14;
   /* RGB channels for tints */

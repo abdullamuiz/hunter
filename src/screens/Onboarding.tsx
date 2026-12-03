@@ -9,10 +9,9 @@ import { applyCheck, monthsSince } from '@/engine/postpartum';
 import { ACTIVITY_FACTOR, emptySurvey, flagsFromSurvey, lifestyle, whyDraft } from '@/engine/survey';
 import { emptyCheck } from '@/components/postpartum/PpCheckForm';
 import { STEPS, stepBody, stepList, stepValid, type StepId } from './onboarding/flow';
+import { clearDraft, loadDraft, saveDraft } from '@/lib/onboardingDraft';
 
 const ORDER = Object.keys(STEPS) as StepId[];
-
-const STEP_KEY = 'hp-onboarding-step';
 
 export function OnboardingScreen() {
   const profile = useHunter((s) => s.profile);
@@ -23,7 +22,9 @@ export function OnboardingScreen() {
   const [photos, setPhotos] = useState(0);
   // A new hunter starts with empty fields (0 in the blank profile shows as empty); a re-run starts from their own numbers.
   const n = (v: number) => (v > 0 ? v : NaN);
-  const [d, setD] = useState<OnboardingData>(() => ({
+  // A half-finished onboarding (saved on this device) picks up where the hunter left off.
+  const [draft] = useState(() => loadDraft<StepId>());
+  const [d, setD] = useState<OnboardingData>(() => draft?.d ?? ({
     hunterName: profile.hunterName, heightCm: n(profile.heightCm), startWeightKg: n(profile.startWeightKg), startWaistCm: n(profile.startWaistCm),
     goalWeightKg: n(profile.goalWeightKg), goalType: profile.goalType, activityFactor: profile.activityFactor, age: n(profile.age), sex: profile.sex,
     healthFlags: { ...profile.healthFlags }, why: profile.why, badEnding: profile.badEnding, frame: profile.frame, equipment: [...profile.equipment], training: profile.training,
@@ -32,9 +33,9 @@ export function OnboardingScreen() {
   }));
   const up = (p: Partial<OnboardingData>) => setD((x) => ({ ...x, ...p }));
   const steps = stepList(d);
-  // The step (by id) survives a page reload, e.g. returning from Google sign-in, so onboarding never restarts.
-  const [id, setIdRaw] = useState<StepId>(() => (sessionStorage.getItem(STEP_KEY) as StepId | null) ?? 'register');
-  const setId = (v: StepId) => { sessionStorage.setItem(STEP_KEY, v); setIdRaw(v); };
+  // Step and answers are saved on every change, so leaving the app (or a sign-in redirect) never restarts onboarding.
+  const [id, setId] = useState<StepId>(() => (draft?.step && draft.step in STEPS ? draft.step : 'register'));
+  useEffect(() => { saveDraft(id, d); }, [id, d]);
   // A step that no longer applies (e.g. Life stage after switching to male) falls to the next one that does.
   const idx = steps.includes(id) ? steps.indexOf(id) : Math.max(0, steps.findIndex((x) => ORDER.indexOf(x) > ORDER.indexOf(id)));
   const step = steps[idx];
@@ -60,16 +61,27 @@ export function OnboardingScreen() {
   const last = idx === steps.length - 1;
   const valid = stepValid(step, d, today, d.postpartum ? monthsSince(d.postpartum, today) : NaN);
   const finish = () => {
-    sessionStorage.removeItem(STEP_KEY);
+    clearDraft();
     const pp = d.postpartum && d.survey?.lifeStage === 'postpartum' ? applyCheck(d.postpartum, d.postpartum.check ?? emptyCheck(), today) : d.postpartum;
     void complete({ ...d, postpartum: pp, hunterName: d.hunterName.trim() || 'Hunter' });
   };
   const meta = STEPS[step];
+  // A new page starts at the top, with focus on its title, so the hunter can start filling it in straight away.
+  const top = useRef<HTMLDivElement>(null);
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) { first.current = false; return; }
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    top.current?.focus({ preventScroll: true });
+  }, [step]);
 
   return (
     <main className="app-main" style={{ paddingTop: 24 }}>
       <div className="wrap">
-        <p className="lbl" aria-live="polite">Awakening · {idx + 1} / {steps.length}</p>
+        <div ref={top} tabIndex={-1} className="onb-top">
+          <p className="lbl" aria-live="polite">Awakening · {idx + 1} / {steps.length}</p>
+          <div className="onb-prog" aria-hidden="true"><span style={{ width: `${((idx + 1) / steps.length) * 100}%` }} /></div>
+        </div>
         <SystemWindow header={meta.title} subtitle={meta.sub}>
           {stepBody(step, { d, up }, {
             onGuest: next, onGoogle: () => void startGoogleSignIn().then((ok) => ok && setId('sex')),

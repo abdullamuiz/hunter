@@ -14,7 +14,7 @@ export const ICONS: Record<string, string> = {
   Moon: 'nightlight', Person: 'accessibility_new', Settings: 'settings', Share: 'share', Shield: 'shield',
   ShieldCheck: 'verified_user', Sparkles: 'star_shine', Star: 'star', Swords: 'swords', Tag: 'sell', Target: 'target',
   TrendingUp: 'trending_up', WaterDrop: 'water_drop', Waves: 'waves', Bolt: 'bolt', Info: 'info', ExpandMore: 'keyboard_arrow_down',
-  Sun: 'light_mode', DarkMode: 'dark_mode', Contrast: 'contrast', Upgrade: 'upgrade', OfflinePin: 'offline_pin',
+  Sun: 'light_mode', DarkMode: 'dark_mode', Contrast: 'contrast', Upgrade: 'upgrade', OfflinePin: 'offline_pin', Tune: 'tune', ChevronRight: 'chevron_right', PrivacyTip: 'privacy_tip',
 };
 
 const out: string[] = [];
