@@ -458,3 +458,20 @@ html[data-zone="marked"] body::after { content: ""; position: fixed; inset: 0; p
 button.chip { position: relative; }
 button.chip::after { content: ''; position: absolute; inset: -8px -2px; }
 .hp-card:not(.on) svg { opacity: .55; transition: opacity .2s; }
+
+/* Baseline: mode cards, move chips, circuit */
+.base-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.base-pick .hp-card { justify-content: flex-start; gap: 6px; }
+.base-pick .hp-card p { font-size: 12px; color: var(--muted); text-align: center; margin: 0 4px; }
+.hp-card:not(.on) .hpose { opacity: .55; transition: opacity .2s; }
+.pick-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.pick-chip { font-family: var(--f-d); min-height: 44px; padding: 8px 12px; border-radius: var(--r-pill); border: 1px solid var(--border); background: rgba(5, 13, 28, .6); color: var(--text); font-size: 14px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.pick-chip[aria-pressed='true'] { border-color: var(--hud-border); background: rgba(12, 36, 71, .9); box-shadow: 0 0 0 1px var(--hud-border), 0 0 14px rgba(34, 211, 238, .3); }
+.pick-chip[aria-pressed='true']::before { content: '✓'; color: var(--hud-acc); }
+.pick-chip:focus-visible { outline: 2px solid var(--hud-acc); outline-offset: 2px; }
+.pick-chip .lv { font-size: 9px; letter-spacing: 1px; color: var(--hud-acc); opacity: .8; }
+.held { margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+.held summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+.held ul { margin: 0 0 0 18px; padding: 0; display: grid; gap: 4px; }
+.circ-row { padding: 8px 0; border-bottom: 1px solid rgba(255, 255, 255, .06); }
+.circ-row:last-of-type { border-bottom: 0; }

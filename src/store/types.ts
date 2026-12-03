@@ -17,6 +17,8 @@ export type Overlay =
 
 export interface Toast { id: number; text: string; tone?: 'gold' | 'teal' | 'red' | 'cyan' | 'violet' }
 
+import type { Baseline } from '@/engine/baseline';
+
 export interface KvState {
   jointFlagDays: string[];
   supplements: string[];
@@ -29,6 +31,8 @@ export interface KvState {
   dishes?: Dish[];
   /** Reward Meal tokens (banked) and the last week checked for them. */
   rewardMeals?: { tokens: number; checkedWeek?: string };
+  /** The 20-minute Baseline from onboarding (moves, rounds). */
+  baseline?: Baseline;
 }
 
 export const emptyKv = (): KvState => ({ jointFlagDays: [], supplements: [], baseTests: {}, dungeonBreaks: 0, raidHealed: 0, feed: [] });

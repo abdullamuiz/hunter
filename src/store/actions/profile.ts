@@ -8,8 +8,9 @@ import type { Equipment, HealthFlags, Profile, Settings } from '@/engine/types';
 import { exportAll, importAll, wipeAll, type Backup } from '@/lib/backup';
 import { now } from '@/lib/clock';
 import { begin } from '../work';
-import { placeHunter } from '@/engine/placement';
-import { bodyInput } from './placement';
+import { estimatePlacement } from '@/engine/placement';
+import type { Baseline } from '@/engine/baseline';
+import { bodyInput, stepsFromBaseline } from './placement';
 import type { GetFn, SetFn } from '../useHunter';
 
 export interface OnboardingData {
@@ -17,6 +18,8 @@ export interface OnboardingData {
   goalType: Profile['goalType']; activityFactor: number; age: number; sex: Profile['sex'];
   healthFlags: HealthFlags; why: string; badEnding: string; frame: Profile['frame']; equipment: Equipment[];
   baseTests: Record<string, number>;
+  /** The 20-minute Baseline circuit (replaces the max-rep tests when done). */
+  baseline?: Baseline;
   username?: string; avatarPhoto?: string; startNeckCm?: number; startHipCm?: number;
 }
 
@@ -40,7 +43,11 @@ export function profileActions(get: GetFn, set: SetFn): ProfileActions {
       const day = gameDayKey(t);
       const profile: Profile = { ...s.profile, ...d, onboardingDone: true };
       delete (profile as Partial<OnboardingData>).baseTests;
+      delete (profile as Partial<OnboardingData>).baseline;
+      const bl = d.baseline && d.baseline.rounds > 0 ? { ...d.baseline, date: day } : undefined;
+      const fromBaseline = bl ? stepsFromBaseline(bl, d.equipment) : {};
       const skills = defaultSkillProgress(d.equipment).map((sp) => {
+        if (bl) return fromBaseline[sp.treeId] ? { ...sp, currentStepId: fromBaseline[sp.treeId] } : sp;
         const v = d.baseTests[sp.treeId];
         return v === undefined ? sp : { ...sp, currentStepId: startingStep(sp.treeId, v, d.equipment) || sp.currentStepId };
       });
@@ -52,9 +59,9 @@ export function profileActions(get: GetFn, set: SetFn): ProfileActions {
         w.game = { ...initialGame(day), programStartDate: programStartFor(day) };
         w.habits = initialHabits();
       }
-      w.kv = { ...s.kv, baseTests: d.baseTests };
+      w.kv = { ...s.kv, baseTests: d.baseTests, ...(bl ? { baseline: bl } : {}) };
       // A fit hunter gets a 7-day Placement Trial instead of an instant rank.
-      const est = placeHunter(bodyInput(profile, [], null), d.baseTests, trackFor(d.equipment) === 'bar').rank;
+      const est = estimatePlacement(bodyInput(profile, [], null), bl).rank;
       if (fresh && est !== 'E') w.game = { ...w.game, placement: { status: 'trial', startDay: day, estimate: est } };
       set({ profile, skills });
       await get().commit(w);

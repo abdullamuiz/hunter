@@ -1,42 +1,69 @@
-import { BASE_TESTS, trackFor } from '@/engine/program';
-import { EXTRA_TESTS, placeHunter } from '@/engine/placement';
+import { estimatePlacement } from '@/engine/placement';
 import { needsClearance } from '@/engine/healthFlags';
+import { bmi, fatFromBmi } from '@/engine/physique';
+import type { Baseline, BaselineMode, BodyCtx } from '@/engine/baseline';
 import { bodyInput } from '@/store/actions/placement';
 import { useHunter } from '@/store/useHunter';
-import { NumField } from './fields';
+import { HunterPose } from '@/components/character/HunterPose';
+import { BaselineBuilder } from '@/components/baseline/BaselineBuilder';
+import type { OnboardingData } from '@/store/actions/profile';
 import type { StepProps } from './steps';
 
-export const BASE_HELP: Record<string, string> = {
-  push: 'Hands on a sturdy table edge, body straight, chest to the edge, full lockout. Count clean reps only.',
-  pull: 'No bar: lie under a sturdy table, knees bent, grip the edge and pull your chest up to it. With a bar: hang with straight arms and count seconds.',
-  squat: 'Feet shoulder-width, sit your hips back to chair height, stand tall. Stop at any pain above 2/10.',
-  hinge: 'On your back, feet flat. Squeeze your glutes to lift your hips to a straight line, lower with control.',
-  core: 'Forearms under shoulders, body in a straight line. Stop the clock when your hips sag or lift.',
-};
+const MODES: { mode: BaselineMode; name: string; text: string }[] = [
+  { mode: 'home', name: 'No equipment', text: 'At home: push-ups, squats, sit-ups and gentler versions. A chair and a table help.' },
+  { mode: 'gym', name: 'Gym', text: 'Machines and free weights: chest press, bench press, leg press, rows.' },
+];
 
-/** The Hunter Assessment: sets starting steps and an estimated placement (confirmed by a 7-day trial). */
-export function AssessmentStep({ d, up }: StepProps) {
-  const profile = useHunter((s) => s.profile);
-  const set = (k: string, v: number) => up({ baseTests: { ...d.baseTests, [k]: Number.isFinite(v) ? v : 0 } });
-  const est = placeHunter(bodyInput({ ...profile, ...d }, [], null), d.baseTests, trackFor(d.equipment) === 'bar');
+export const emptyBaseline = (mode: BaselineMode): Baseline => ({ mode, picks: [], rounds: 0, extraReps: 0 });
+export const bodyCtx = (d: Pick<OnboardingData, 'startWeightKg' | 'heightCm' | 'age' | 'healthFlags' | 'equipment'>): BodyCtx =>
+  ({ bmi: bmi(d.startWeightKg, d.heightCm), age: d.age, flags: d.healthFlags, equipment: d.equipment });
+
+/** Step 1 of the baseline: home (no equipment) or gym, shown as the hunter doing the moves. */
+export function BaselineModeStep({ d, up }: StepProps) {
+  const fat = Math.max(0, fatFromBmi(bmi(d.startWeightKg, d.heightCm)));
   return (
     <>
-      <p className="sub">Do each test once, rested, with good form. Stop at 2 reps before failure or at any pain above 2/10. Not sure? Enter 0: the plan starts gently.</p>
-      {needsClearance(d.healthFlags) && <p className="mono c-red" style={{ fontSize: 12, marginTop: 6 }}>[SYSTEM] Your health check asks for a doctor’s OK first. Stay well below your limit, or enter 0.</p>}
-      <div className="lbl" style={{ marginTop: 14, marginBottom: 6 }}>Starting steps</div>
-      {Object.entries(BASE_TESTS).map(([k, t]) => (
-        <NumField key={k} label={t.label} step={1} min={0} value={d.baseTests[k] ?? 0} onChange={(v) => set(k, v)} help={BASE_HELP[k]} />
-      ))}
-      <div className="lbl" style={{ marginTop: 16, marginBottom: 6 }}>Placement tests</div>
-      <p className="it-d">Fit already? These decide if you can start above Rank E. Leave them at 0 to skip.</p>
-      {Object.entries(EXTRA_TESTS).map(([k, t]) => (
-        <NumField key={k} label={t.label} step={k === 'walk1k' ? 0.5 : 1} min={0} value={d.baseTests[k] ?? 0} onChange={(v) => set(k, v)} help={t.help} />
-      ))}
+      <p className="sub center">Your strength baseline is one 20-minute circuit. Where will you do it?</p>
+      <div className="base-pick" role="radiogroup" aria-label="Baseline type">
+        {MODES.map((o) => {
+          const on = d.baseline?.mode === o.mode;
+          return (
+            <button key={o.mode} type="button" role="radio" aria-checked={on} className={`hp-card${on ? ' on' : ''}`}
+              onClick={() => !on && up({ baseline: emptyBaseline(o.mode) })}>
+              {o.mode === 'home' ? (
+                <>
+                  <HunterPose pose="pushup" sex={d.sex} fat={fat} height={68} animate={on} label="Your hunter doing push-ups" />
+                  <HunterPose pose="situp" sex={d.sex} fat={fat} height={68} animate={on} label="Your hunter doing sit-ups" />
+                </>
+              ) : (
+                <HunterPose pose="bench" sex={d.sex} fat={fat} height={140} animate={on} label="Your hunter on a bench press" />
+              )}
+              <span className="hp-name">{o.name}</span>
+              <p>{o.text}</p>
+              <span className="hp-check" aria-hidden="true">{on ? 'SELECTED' : 'TAP TO CHOOSE'}</span>
+            </button>
+          );
+        })}
+      </div>
+      <p className="note">Either path can place you. You can redo it later in the other style.</p>
+    </>
+  );
+}
+
+/** Step 2: build the circuit from safe moves, do it (timer) or later, and see the placement estimate. */
+export function BaselineStep({ d, up }: StepProps) {
+  const profile = useHunter((s) => s.profile);
+  const b = d.baseline ?? emptyBaseline('home');
+  const est = estimatePlacement(bodyInput({ ...profile, ...d }, [], null), b.rounds > 0 ? b : undefined);
+  return (
+    <>
+      {needsClearance(d.healthFlags) && <p className="mono c-red" style={{ fontSize: 12, marginBottom: 6 }}>[SYSTEM] Your health check asks for a doctor’s OK first. Keep every round easy, or skip the test for now.</p>}
+      <BaselineBuilder value={b} onChange={(x) => up({ baseline: x })} ctx={bodyCtx(d)} bodyKg={d.startWeightKg} sex={d.sex} />
       <div className="win" style={{ padding: '10px 12px', marginTop: 12 }} role="status">
-        <div className="sys"><p><span>[PLACEMENT]</span>Estimate: Rank {est.rank} (body {est.body}, strength {est.strength}).</p></div>
+        <div className="sys"><p><span>[PLACEMENT]</span>Estimate: Rank {est.rank} (body {est.body}, strength {b.rounds > 0 ? est.strength : 'after the test'}).</p></div>
         <p className="it-d" style={{ marginTop: 4 }}>{est.rank === 'E'
           ? 'You start at Rank E, like every hunter who rises from the bottom.'
-          : `You start at E. Over the next 7 days the System watches: weigh-ins, a waist log, Daily Quests and a retest inside the app. Then you are placed at up to Rank ${est.rank}.`}</p>
+          : `You start at E. Over the next 7 days the System watches: weigh-ins, a waist log, Daily Quests, and this circuit again inside the app. Then you are placed at up to Rank ${est.rank}.`}</p>
       </div>
     </>
   );

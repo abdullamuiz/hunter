@@ -19,7 +19,13 @@ test('full hunter loop', async ({ page }) => {
   await shot(page, '01-awakening');
   await page.getByRole('button', { name: 'Continue as guest' }).click();
   for (let i = 0; i < 6; i++) await page.getByRole('button', { name: 'Continue', exact: true }).click();
-  await page.getByLabel('Max incline push-ups (hands on a table)', { exact: true }).fill('10');
+  // Baseline: home or gym, then a 20-minute circuit built from moves that are safe for this body.
+  await page.getByRole('radio', { name: /No equipment/ }).click();
+  await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  await expect(page.getByRole('button', { name: /^Push-ups/ })).toHaveCount(0); // held back for a BMI ~34 body
+  for (const m of ['Table push-ups', 'Sit-to-stand', 'Crunches']) await page.getByRole('button', { name: new RegExp('^' + m) }).click();
+  await page.getByLabel('Full rounds', { exact: true }).fill('6');
+  await shot(page, '01b-baseline');
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
   await shot(page, '02-how-it-works');
   await page.getByRole('button', { name: 'Enter the System' }).click();

@@ -15,7 +15,7 @@ Updated 2026-12-03.
 - `feat/onboarding-v2` (draft PR): 9-step onboarding, CHOOSE YOUR HUNTER, morphing profile figure, (i) help on fields, PAR-Q+ health flags (`engine/healthFlags.ts`), starting stats, recomp calories fix, Sabzi → Veggies.
 - App audit (Playwright crawl of every screen): no runtime errors or console errors; only fix needed was the header gold chip touch area.
 
-- #25 merged and deployed. `feat/placement` (draft PR): Placement Trial (D/C start after 7 observed days), Hunter Assessment extras, neck/hip tape measures.
+- #25 merged and deployed. `feat/placement` (draft PR): Placement Trial (D/C start after 7 observed days), 20-minute Baseline circuit (home/gym, safe-move chips, AMRAP timer, HunterPose art), neck/hip tape measures.
 
 ## Working conventions (learned the hard way)
 - e2e: run with blank Firebase env, then revert screenshots:

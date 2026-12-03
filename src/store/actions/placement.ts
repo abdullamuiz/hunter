@@ -1,14 +1,18 @@
 // Placement Trial actions: retest inside the app, then assign D or C from observed data (never XP or gold).
 import { bestBodyFat, navyBodyFat, placeHunter, trialView, type BodyIn, type PlacementState, type TrialEvidence } from '@/engine/placement';
 import { bmi, estBodyFat } from '@/engine/physique';
-import { trackFor } from '@/engine/program';
+import { baselineSteps, type Baseline } from '@/engine/baseline';
+import { treeSteps } from '@/engine/program';
+import { EXERCISES, SYSTEM } from '@/data';
+import type { Equipment } from '@/engine/types';
 import type { BodyEntry, Profile } from '@/engine/types';
 import { avgs, type Snapshot } from '../selectors';
 import { begin, type Work } from '../work';
+import { repo } from '@/db/repo';
 import type { GetFn, SetFn } from '../useHunter';
 
 export interface PlacementActions {
-  retestPlacement: (values: Record<string, number>) => Promise<void>;
+  retestPlacement: (b: Baseline) => Promise<void>;
   finishPlacement: () => Promise<void>;
   skipPlacement: () => Promise<void>;
   /** Called on rollover: ends a trial that ran past 14 days at Rank E. */
@@ -25,7 +29,25 @@ export function bodyInput(p: Profile, rows: BodyEntry[], avgKg: number | null): 
   const hipCm = latest(rows, 'hipCm') ?? p.startHipCm;
   const scan = [...rows].reverse().find((r) => r.scan?.bodyFatPct)?.scan?.bodyFatPct;
   const est = estBodyFat(bmi(kg, p.heightCm), p.age, p.sex);
-  return { sex: p.sex, heightCm: p.heightCm, waistCm, hipCm, fat: bestBodyFat(est, navyBodyFat(p.sex, p.heightCm, waistCm, neck, hipCm), scan) };
+  return { sex: p.sex, heightCm: p.heightCm, kg, waistCm, hipCm, fat: bestBodyFat(est, navyBodyFat(p.sex, p.heightCm, waistCm, neck, hipCm), scan) };
+}
+
+/** Steps a rank requirement checks (the lowest per tree): unobserved claims stay below them. */
+const RANK_GATED: Record<string, string> = (() => {
+  const push = SYSTEM.ranks.map((r) => r.req.pushStepAtLeast).filter((x): x is string => !!x);
+  const ids = treeSteps('push', []).map((st) => st.id);
+  push.sort((a, b) => ids.indexOf(a) - ids.indexOf(b));
+  const out: Record<string, string> = {};
+  if (push.length) out.push = push[0];
+  return out;
+})();
+
+/** Starting steps from a baseline. `observed` (the in-app retest that placed the hunter at C) lifts the rank-gate cap. */
+export function stepsFromBaseline(b: Baseline, eq: Equipment[], observed = false): Record<string, string> {
+  return baselineSteps(b, (stepId) => {
+    const t = EXERCISES.trees.find((x) => treeSteps(x.id, eq).some((st) => st.id === stepId));
+    return t ? { tree: t.id, ids: treeSteps(t.id, eq).map((st) => st.id) } : null;
+  }, observed ? {} : RANK_GATED);
 }
 
 export function trialEvidence(s: Snapshot & { body: BodyEntry[] }, start: string): TrialEvidence {
@@ -42,7 +64,7 @@ function close(w: Work, p: PlacementState, result: PlacementState['result'], day
   w.game = { ...w.game, placement: { ...p, status: 'done', result, endDay: day } };
 }
 
-export function placementActions(get: GetFn, _set: SetFn): PlacementActions {
+export function placementActions(get: GetFn, set: SetFn): PlacementActions {
   const snap = () => { const s = get(); return { ...s.snapshot(), body: s.body }; };
   return {
     retestPlacement: async (values) => {
@@ -50,7 +72,7 @@ export function placementActions(get: GetFn, _set: SetFn): PlacementActions {
       const p = s.game.placement;
       if (!p || p.status !== 'trial' || !trialView(p, s.today.date, trialEvidence(snap(), p.startDay)).canRetest) return;
       const w = begin(s);
-      w.game = { ...w.game, placement: { ...p, retest: values, retestDay: s.today.date } };
+      w.game = { ...w.game, placement: { ...p, retest: { ...values, date: s.today.date }, retestDay: s.today.date } };
       w.toasts.push({ text: 'Placement test recorded. The System is watching.', tone: 'teal' });
       await s.commit(w);
     },
@@ -62,9 +84,18 @@ export function placementActions(get: GetFn, _set: SetFn): PlacementActions {
       const v = trialView(p, s.today.date, trialEvidence(snap(), p.startDay));
       if (!v.ready) return;
       const rows = s.body.filter((b) => b.date >= p.startDay);
-      const r = placeHunter(bodyInput(s.profile, rows, avgs(s.snapshot()).avg7), p.retest, trackFor(s.profile.equipment) === 'bar');
+      const r = placeHunter(bodyInput(s.profile, rows, avgs(s.snapshot()).avg7), p.retest);
       const w = begin(s);
       close(w, p, r.rank, s.today.date);
+      // The observed retest also sets starting steps (only ever raising them). Only a C placement may reach rank-gated steps.
+      const steps = stepsFromBaseline(p.retest, s.profile.equipment, r.rank === 'C');
+      const skills = s.skills.map((k) => {
+        const to = steps[k.treeId];
+        if (!to) return k;
+        const ids = treeSteps(k.treeId, s.profile.equipment).map((st) => st.id);
+        return ids.indexOf(to) > ids.indexOf(k.currentStepId) ? { ...k, currentStepId: to, unlockHits: 0 } : k;
+      });
+      if (skills.some((k, i) => k !== s.skills[i])) { await repo.putSkills(skills); set({ skills }); }
       const order = ['E', 'D', 'C'];
       if (order.indexOf(r.rank) > order.indexOf(w.game.rank)) {
         w.game.rank = r.rank;

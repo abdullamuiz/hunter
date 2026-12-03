@@ -35,10 +35,14 @@ Levels: `xpToNext(level) = 400 + 100 × level`. Each level-up: +2 stat points. X
 
 ### 2b. Placement (fit hunters can start at D or C) — `engine/placement.ts`
 - Everyone starts at Rank E. If the onboarding **Hunter Assessment** and body numbers estimate D or C, a **7-day Placement Trial** starts (max 14 days). Rank is assigned only after the System observes the hunter:
-  - weigh in on 4 days (7-day average used), log the waist (neck and hips optional), claim 5 Daily Quests, and redo the **placement test inside the app** from day 5. The retest results are used, not the onboarding claims.
+  - weigh in on 4 days (7-day average used), log the waist (neck and hips optional), claim 5 Daily Quests, and redo the **20-minute circuit inside the app** from day 5. The retest results are used, not the onboarding claims. A fit body that skipped the circuit at onboarding still gets the trial.
 - **Body tier** (all must hold): body fat ≤ 24% men / 31% women for D, ≤ 17% / 24% for C; waist ÷ height < 0.55 (D) / < 0.50 (C); waist ÷ hip < 0.95/0.90 (D) and < 0.90/0.85 (C) when hips are logged.
   - Body fat = scan if logged; else the US Navy tape method (waist, neck, height; **hips for women**) averaged with the BMI estimate, so fat stored on hips, thighs or arms is not missed; else BMI estimate.
-- **Strength tier** (all must hold): D = 5 floor or 15 incline push-ups, 20 squats, 30 s plank, 8 table rows (20 s hang with a bar), 1 km brisk walk ≤ 14 min. C = 15 floor push-ups, 40 squats, 10 split squats each leg, 60 s plank + 20 s hollow hold, 15 rows (45 s hang), 1 km walk ≤ 11 min.
+- **Strength tier: the 20-minute Baseline circuit** (`engine/baseline.ts`). The hunter picks **No equipment** (home) or **Gym**, then one **Push**, one **Legs** and one **Core** move (+1 optional **Extra**). One round = each move once; repeat as many rounds as possible in 20 minutes (built-in timer, rest any time).
+  - Only moves safe for the hunter's own body are offered: BMI ≥ 30 hides jumping and (home) level-3 moves; BMI ≥ 35 also hides floor work; BMI ≥ 40 hides floor and bench work. Knee → no deep knee bends; back → no spine curls; thigh nerve → no sit-ups; gout/age 60+ → no jumping; pregnancy → nothing on the back; doctor-check flags → no level-3 moves; shoulder → incline push-ups only. Held-back moves are listed with the reason.
+  - Reps per round shrink for bigger bodies (BMI ≥ 30 ×0.8, ≥ 35 ×0.6) and doctor-check flags (×0.7).
+  - Score = Σ reps × points per rep (gym: × load ÷ (body weight × reference), 0.4–1.6; women × 1.25 on upper-body moves). **D** = 120+ points with a level-2 push and legs move. **C** = 220+ points with floor push-ups or dumbbell bench (or a heavy machine press) and level-2+ legs and core. 10 rounds of 5 push-ups / 12 squats / 10 sit-ups ≈ C.
+  - The baseline also sets starting steps (≥ 8 rounds → one step past the move, 4–7 → the move, fewer → one easier). Unobserved onboarding numbers never set a step a rank requirement checks (floor push-ups); the observed trial retest can, only when it places the hunter at C.
 - Placement = the **lower** of body and strength tier, **capped at C** (B+ needs time-proven results: 60-day streak, skills, phases). No XP, gold or stat points. Skip any time to start at E. Unfinished after 14 days → stays at the current rank.
 
 ## 3. Daily Quest: "Preparation to Become Powerful"
