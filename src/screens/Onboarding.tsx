@@ -37,7 +37,12 @@ export function OnboardingScreen() {
   const [id, setId] = useState<StepId>(() => (draft?.step && draft.step in STEPS ? draft.step : 'register'));
   useEffect(() => { saveDraft(id, d); }, [id, d]);
   // A step that no longer applies (e.g. Life stage after switching to male) falls to the next one that does.
-  const idx = steps.includes(id) ? steps.indexOf(id) : Math.max(0, steps.findIndex((x) => ORDER.indexOf(x) > ORDER.indexOf(id)));
+  const at = steps.includes(id) ? steps.indexOf(id) : Math.max(0, steps.findIndex((x) => ORDER.indexOf(x) > ORDER.indexOf(id)));
+  // Never past a page whose answers are missing (e.g. an older build lost them on a reload, then resumed further on):
+  // go back to the first such page, so a profile is never saved without height, weight and waist.
+  const ppMonths = d.postpartum ? monthsSince(d.postpartum, today) : NaN;
+  const gap = steps.slice(0, at).findIndex((x) => !stepValid(x, d, today, ppMonths));
+  const idx = gap >= 0 ? gap : at;
   const step = steps[idx];
   const signedIn = useCloud((c) => !!c.user);
   // Just signed in on the registration step (popup or redirect) → move on. Only on the change, so Back still works.
@@ -59,8 +64,10 @@ export function OnboardingScreen() {
   const next = () => { leave(step); setId(steps[Math.min(steps.length - 1, idx + 1)]); };
   const back = () => setId(steps[Math.max(0, idx - 1)]);
   const last = idx === steps.length - 1;
-  const valid = stepValid(step, d, today, d.postpartum ? monthsSince(d.postpartum, today) : NaN);
+  const valid = stepValid(step, d, today, ppMonths);
+  const allValid = steps.every((x) => stepValid(x, d, today, ppMonths));
   const finish = () => {
+    if (!allValid) return;
     clearDraft();
     const pp = d.postpartum && d.survey?.lifeStage === 'postpartum' ? applyCheck(d.postpartum, d.postpartum.check ?? emptyCheck(), today) : d.postpartum;
     void complete({ ...d, postpartum: pp, hunterName: d.hunterName.trim() || 'Hunter' });
@@ -91,7 +98,7 @@ export function OnboardingScreen() {
             <div className="row" style={{ marginTop: 16 }}>
               <Button style={{ flex: 1 }} onClick={back}>Back</Button>
               {last ? (
-                <Button variant="gold" style={{ flex: 2 }} onClick={finish}>Enter the System</Button>
+                <Button variant="gold" style={{ flex: 2 }} disabled={!allValid} onClick={finish}>Enter the System</Button>
               ) : (
                 <Button variant="primary" style={{ flex: 2 }} disabled={!valid} onClick={next}>Continue</Button>
               )}

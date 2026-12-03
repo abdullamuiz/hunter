@@ -10,6 +10,7 @@ import { ReminderBanner } from './components/ReminderBanner';
 import { QuestAlerts, useZoneTheme } from './components/QuestAlerts';
 import { UpdatePrompt } from './components/UpdatePrompt';
 import { QuickSettings } from './components/QuickSettings';
+import { ProfileRepair } from './components/ProfileRepair';
 import { isCloudConfigured } from './cloud/config';
 import { QuestScreen } from './screens/Quest';
 import { GatesScreen } from './screens/Gates';
@@ -93,6 +94,7 @@ export function App() {
       <Header />
       <main id="main" className="app-main">
         <div className="wrap">
+          <ProfileRepair />
           <QuestAlerts />
           <ReminderBanner />
           <ScreenFor screen={route.screen} joinCode={route.joinCode} />

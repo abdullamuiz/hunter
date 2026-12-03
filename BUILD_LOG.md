@@ -23,5 +23,6 @@ Hashes refer to the commits on GitHub (`abdullamuiz/hunter`, one PR per step); S
 | Themes: Reef dark + Glacier light | ☑ | 383 unit + 4 e2e | feat/light-mode | All colours on tokens (RGB channel tints, rank hues, figure fills); Reef dark recolour; Glacier light with #0B749C accents; light crimson Penalty Zone; switch in header, onboarding and Settings; no-flash inline script |
 | Update banner | ☑ | 389 unit + 4 e2e | feat/update-banner | Top System banner when a new version is ready (Update / Later, never auto-reloads); hourly + on-foreground update checks; one-time "System updated" toast; offline-ready note hides itself after 4 s |
 | Clean UI | ☑ | 395 unit + 4 e2e | feat/clean-ui | Onboarding draft autosave (localStorage) + scroll to top; bigger, brighter questions and figures; onboarding progress bar; spacing pass; quick-settings corner handle (auto-tucks) with Appearance and links; header theme button removed |
+| Fix: missing starting numbers | ☑ | 401 unit + 4 e2e | fix/nan-profile | Onboarding can't resume past an unanswered page or finish without numbers; store guard; FINISH YOUR PROFILE repair window for affected hunters |
 
 Quality gate per step: `npm run typecheck` · `npm run lint` · `npm test` · `npm run build`.
