@@ -98,8 +98,12 @@ h2 { font-family: var(--f-d); font-weight: 700; font-size: 20px; letter-spacing:
   background: conic-gradient(var(--cyan) calc(var(--p) * 1%), rgba(34, 211, 238, .12) 0); box-shadow: 0 0 30px rgba(34, 211, 238, .25); }
 .ring::before { content: ""; position: absolute; inset: 9px; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #1d3a80, #0e1b3e 70%); box-shadow: inset 0 0 20px rgba(34, 211, 238, .35); }
 .ring > div { position: relative; text-align: center; }
-.ring .pct { font-family: var(--f-d); font-size: 17px; }
-.ring .cd { font-family: var(--f-m); font-size: 9px; color: var(--muted); letter-spacing: 1px; }
+.ring .pct { font-family: var(--f-d); font-size: 19px; }
+/* The small label sits under the ring in its own colour: gold for the reset timer, violet for fasting. */
+.ring-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; flex-shrink: 0; }
+.ring-wrap .cd { font-family: var(--f-m); font-size: 10.5px; letter-spacing: 1px; white-space: nowrap; color: var(--gold);
+  padding: 3px 8px; border-radius: 999px; border: 1px solid rgba(247, 201, 72, .45); background: rgba(247, 201, 72, .08); text-shadow: 0 0 8px rgba(247, 201, 72, .45); }
+.ring-wrap.v .cd { color: var(--violet); border-color: rgba(160, 132, 255, .45); background: rgba(160, 132, 255, .08); text-shadow: 0 0 8px rgba(160, 132, 255, .45); }
 .ring.v { background: conic-gradient(var(--violet) calc(var(--p) * 1%), rgba(160, 132, 255, .12) 0); box-shadow: 0 0 30px rgba(160, 132, 255, .22); }
 .dq-head { flex: 1; min-width: 0; }
 .dq-name { font-family: var(--f-d); font-weight: 700; font-size: 17px; line-height: 1.2; }
