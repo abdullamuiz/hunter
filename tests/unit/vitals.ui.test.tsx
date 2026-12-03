@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { act, render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { useHunter } from '@/store/useHunter';
-import { VitalsScreen } from '@/screens/Vitals';
+import { VitalsPanel as VitalsScreen } from '@/components/vitals/VitalsPanel';
 import { Header } from '@/components/Header';
 import { freshStore, onboarding } from './helpers';
 

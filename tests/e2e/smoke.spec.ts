@@ -135,16 +135,20 @@ test('full hunter loop', async ({ page }) => {
   await expect(page.getByText('GATE CLEARED', { exact: true })).toBeVisible();
   while (await page.getByRole('button', { name: 'Continue' }).isVisible()) await page.getByRole('button', { name: 'Continue' }).click();
 
-  // Vitals: log a cup.
-  await page.getByRole('button', { name: 'Vitals' }).click();
+  // Meals tab.
+  await page.getByRole('button', { name: 'Meals', exact: true }).click();
+  await expect(page.getByText('MY DISHES', { exact: false }).first()).toBeVisible();
+  await shot(page, '07-meals');
+
+  // Hunter tab: the License on top, vitals inside. Log a cup there.
+  await page.getByRole('button', { name: 'Hunter', exact: true }).click();
+  await expect(page.getByRole('heading', { name: /HUNTER LICENSE/ })).toBeVisible();
+  await shot(page, '08-hunter');
   await page.getByRole('button', { name: '+ Cup (250 ml)' }).click();
   await expect(page.getByLabel('2 cups')).toBeVisible();
+  await page.getByLabel('2 cups').scrollIntoViewIfNeeded();
   await shot(page, '07-vitals');
-
-  // Hunter tab, then Shop from the License.
-  await page.getByRole('button', { name: 'Hunter', exact: true }).click();
-  await expect(page.getByText('◆ HUNTER LICENSE')).toBeVisible();
-  await shot(page, '08-hunter');
+  await page.evaluate(() => window.scrollTo(0, 0));
   await page.getByRole('button', { name: 'Open Hunter’s Shop' }).click();
   await expect(page.getByText("◆ HUNTER'S SHOP")).toBeVisible();
   await shot(page, '09-shop');
@@ -154,13 +158,11 @@ test('full hunter loop', async ({ page }) => {
   await expect(page.getByText('DEMO', { exact: true })).toBeVisible();
   await shot(page, '10-guild-demo');
 
-  // Quick settings: the corner handle opens appearance and links to the rest.
-  await page.getByRole('button', { name: 'Quick settings' }).click();
-  const qs = page.getByRole('dialog', { name: 'QUICK SETTINGS' });
-  await qs.getByRole('button', { name: 'Light', exact: true }).click();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  await shot(page, '11-quick-settings');
-  await qs.getByRole('button', { name: /^All settings/ }).click();
+  // Settings sits in the bottom bar: appearance first.
+  await page.getByRole('button', { name: 'Settings', exact: true }).click();
   await expect(page).toHaveURL(/\/settings$/);
+  await page.getByRole('button', { name: 'Light', exact: true }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await shot(page, '11-settings');
   expect(errors).toEqual([]);
 });
