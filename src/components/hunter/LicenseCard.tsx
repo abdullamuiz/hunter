@@ -1,31 +1,58 @@
 import { useHunter } from '@/store/useHunter';
 import { rankDef, rankDisplay } from '@/engine/ranks';
-import { mults } from '@/store/selectors';
+import { currentForm, mults } from '@/store/selectors';
 import { navigate } from '@/lib/router';
-import { Emblem } from '../Emblem';
-import { Tab } from '../SystemWindow';
+import { Bolt, Fire, Shield, Toll, Verified } from '@/components/icons';
+import { HunterFigure, RANK_HUE } from '../character/HunterFigure';
 import { Button } from '../Button';
+import { HunterCode } from './HunterCode';
 
+/** The Hunter License: a crisp ID card at the top of the Hunter page (portrait, member, rank, gold, streak, shields, buffs). */
 export function LicenseCard() {
   const s = useHunter();
-  const g = s.game;
+  const g = s.game, p = s.profile;
   const buffs = mults(s.snapshot()).buffs;
+  const form = currentForm(s.snapshot());
+  const hue = RANK_HUE[g.rank];
   const owns = (id: string) => s.inventory.some((i) => i.itemId === id);
+  const claimed = s.inventory.some((i) => i.realLifeClaimedAt);
+  const handle = p.username ? `@${p.username}` : '';
   return (
-    <section className="win lic" aria-label="Hunter License">
-      <Tab tone="g">HUNTER LICENSE</Tab>
-      <div className={`av ${owns('frame_abyssal') ? 'abyss' : ''}`}><div><Emblem size={56} gold={owns('emblem_gold')} /></div></div>
-      <div className="nm">{s.profile.hunterName}</div>
-      <div className="cl">LV {g.level} · SHADOW HUNTER{g.activeTitle ? ` · ${g.activeTitle.toUpperCase()}` : ''}</div>
-      <div className="rk">RANK: {rankDisplay(g.rank).toUpperCase()} · {rankDef(g.rank).title.toUpperCase()}</div>
-      <div className="grid3" style={{ marginTop: 14 }}>
-        <div className="tile"><div className="t-l">Gold</div><div className="t-v c-gold num">{g.gold.toLocaleString()}</div></div>
-        <div className="tile"><div className="t-l">Streak</div><div className="t-v num">{g.streak}</div><div className="t-s">best {g.bestStreak}</div></div>
-        <div className="tile"><div className="t-l">Shields</div><div className="t-v c-teal num">{g.shields}<small>/2</small></div></div>
+    <section className={`lic2 ${owns('frame_abyssal') ? 'abyss' : ''}`} aria-label="Hunter License" style={{ ['--hue' as string]: hue }}>
+      <span className="lic2-mark disp" aria-hidden="true">{g.rank}</span>
+      <div className="lic2-top">
+        <div className="lic2-pic">
+          {p.avatarPhoto
+            ? <img src={p.avatarPhoto} alt={`${p.hunterName} profile picture`} />
+            : <HunterFigure sex={p.sex} build={form.build} rank={g.rank} crop="portrait" height={104} eyes={g.rank === 'E' ? 0 : 1} label={`${p.hunterName} portrait`} />}
+          <span className="lic2-badge disp" aria-hidden="true">{g.rank}</span>
+        </div>
+        <div className="lic2-id">
+          <h2 className="lic2-h disp">HUNTER LICENSE <Verified size={18} aria-label="Verified" /></h2>
+          <div className="lic2-l"><span>MEMBER:</span> <b>{p.hunterName.toUpperCase()}</b></div>
+          {handle && <div className="lic2-l dim">{handle}</div>}
+          <div className="lic2-l">LV {g.level} · SHADOW HUNTER{g.activeTitle ? ` · ${g.activeTitle.toUpperCase()}` : ''}</div>
+          <div className="lic2-l gold">RANK: {rankDisplay(g.rank).toUpperCase()} · {rankDef(g.rank).title.toUpperCase()}</div>
+        </div>
+        <div className="lic2-side" aria-hidden="true">
+          <span className={`lic2-chip ${owns('emblem_gold') ? 'gold' : ''}`} />
+          <HunterCode seed={`${p.hunterName}|${p.createdAt}`} />
+        </div>
       </div>
-      <div className="lbl" style={{ marginTop: 14 }}>Active buffs</div>
-      <div className="buffs">
-        {buffs.length ? buffs.map((b) => <span key={b.id} className={`buff ${b.debuff ? 'de' : ''}`}>{b.name} · {b.detail}</span>) : <span className="buff off">No active buffs</span>}
+
+      <div className="lic2-tiles">
+        <div className="lic2-t"><Toll size={18} aria-hidden="true" /><span className="t-l">Gold</span><b className="num c-gold">{g.gold.toLocaleString()}</b></div>
+        <div className="lic2-t"><Fire size={18} aria-hidden="true" /><span className="t-l">Streak</span><b className="num">{g.streak}</b><small>best {g.bestStreak}</small></div>
+        <div className="lic2-t"><Shield size={18} aria-hidden="true" /><span className="t-l">Shields</span><b className="num c-teal">{g.shields}<small>/2</small></b></div>
+      </div>
+
+      {claimed && <span className="lic2-stamp disp" aria-label="Real-life reward redeemed">REWARD REDEEMED</span>}
+
+      <div className="lic2-buffs">
+        <span className="lbl">Active buffs</span>
+        <div className="buffs">
+          {buffs.length ? buffs.map((b) => <span key={b.id} className={`buff ${b.debuff ? 'de' : ''}`}><Bolt size={13} aria-hidden="true" /> {b.name} · {b.detail}</span>) : <span className="buff off">No active buffs</span>}
+        </div>
       </div>
       <Button variant="gold" full style={{ marginTop: 14 }} onClick={() => navigate('shop')}>Open Hunter’s Shop</Button>
     </section>

@@ -34,3 +34,5 @@ export const Info = make('Info'); export const ExpandMore = make('ExpandMore');
 export const Sun = make('Sun'); export const DarkMode = make('DarkMode'); export const Contrast = make('Contrast');
 export const Upgrade = make('Upgrade'); export const OfflinePin = make('OfflinePin');
 export const Tune = make('Tune'); export const ChevronRight = make('ChevronRight'); export const PrivacyTip = make('PrivacyTip');
+export const Restaurant = make('Restaurant'); export const Fire = make('Fire'); export const Verified = make('Verified');
+export const Toll = make('Toll'); export const Calendar = make('Calendar');

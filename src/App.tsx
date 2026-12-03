@@ -9,12 +9,11 @@ import { Emblem } from './components/Emblem';
 import { ReminderBanner } from './components/ReminderBanner';
 import { QuestAlerts, useZoneTheme } from './components/QuestAlerts';
 import { UpdatePrompt } from './components/UpdatePrompt';
-import { QuickSettings } from './components/QuickSettings';
 import { ProfileRepair } from './components/ProfileRepair';
 import { isCloudConfigured } from './cloud/config';
 import { QuestScreen } from './screens/Quest';
 import { GatesScreen } from './screens/Gates';
-import { VitalsScreen } from './screens/Vitals';
+import { MealsScreen } from './screens/Meals';
 import { HunterScreen } from './screens/Hunter';
 import { GuildScreen } from './screens/Guild';
 import { ShopScreen } from './screens/Shop';
@@ -29,7 +28,7 @@ const DevCharacter = lazy(() => import('./screens/DevCharacter'));
 const DevPenalty = lazy(() => import('./screens/DevPenalty'));
 const DevForm = lazy(() => import('./screens/DevForm'));
 
-const NAV_TAB: Partial<Record<Screen, Screen>> = { shop: 'hunter', settings: 'hunter', credits: 'hunter', privacy: 'hunter' };
+const NAV_TAB: Partial<Record<Screen, Screen>> = { shop: 'hunter', credits: 'settings', privacy: 'settings' };
 
 /** Rollover on start, every 60 s and when the app becomes visible again. */
 function useGameClock() {
@@ -53,7 +52,7 @@ function useGameClock() {
 function ScreenFor({ screen, joinCode }: { screen: Screen; joinCode?: string }) {
   switch (screen) {
     case 'gates': return <GatesScreen />;
-    case 'vitals': return <VitalsScreen />;
+    case 'meals': return <MealsScreen />;
     case 'hunter': return <HunterScreen />;
     case 'guild': return <GuildScreen joinCode={joinCode} />;
     case 'shop': return <ShopScreen />;
@@ -103,7 +102,6 @@ export function App() {
       <BottomNav active={NAV_TAB[route.screen] ?? route.screen} />
       <OverlayHost />
       <ToastHost />
-      <QuickSettings />
       <UpdatePrompt />
       {intro}
     </>

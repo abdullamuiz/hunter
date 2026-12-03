@@ -108,7 +108,7 @@ test('pregnant: gentle quest, no tests, gates sealed', async ({ page }) => {
   await page.getByRole('button', { name: /Gates/ }).first().click();
   await expect(page.getByText('GATES SEALED', { exact: true })).toBeVisible();
   // Every tab renders in gentle mode.
-  await page.getByRole('button', { name: 'Vitals' }).click();
+  await page.getByRole('button', { name: 'Meals', exact: true }).click();
   await page.getByRole('button', { name: 'Guild' }).click();
   await page.getByRole('button', { name: 'Hunter', exact: true }).click();
   await expect(page.getByText(/rank-ups wait until you graduate/)).toBeVisible();

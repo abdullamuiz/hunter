@@ -1,12 +1,12 @@
-// Tiny path router (no dependency): '/', '/gates', '/vitals', '/hunter', '/guild', '/shop', '/settings', '/credits',
+// Tiny path router (no dependency): '/', '/gates', '/meals', '/hunter' (old '/vitals' links land here), '/guild', '/shop', '/settings', '/credits',
 // '/join/:code' and the dev-only '/dev/components'.
 import { useEffect, useState } from 'react';
 
-export type Screen = 'quest' | 'gates' | 'vitals' | 'hunter' | 'guild' | 'shop' | 'settings' | 'credits' | 'privacy' | 'dev';
+export type Screen = 'quest' | 'gates' | 'meals' | 'hunter' | 'guild' | 'shop' | 'settings' | 'credits' | 'privacy' | 'dev';
 export interface Route { screen: Screen; joinCode?: string }
 
 const MAP: Record<string, Screen> = {
-  '/': 'quest', '/quest': 'quest', '/gates': 'gates', '/vitals': 'vitals', '/hunter': 'hunter', '/guild': 'guild',
+  '/': 'quest', '/quest': 'quest', '/gates': 'gates', '/meals': 'meals', '/vitals': 'hunter', '/hunter': 'hunter', '/guild': 'guild',
   '/shop': 'shop', '/settings': 'settings', '/credits': 'credits', '/privacy': 'privacy', '/dev/components': 'dev', '/dev/character': 'dev', '/dev/penalty': 'dev', '/dev/form': 'dev',
 };
 
