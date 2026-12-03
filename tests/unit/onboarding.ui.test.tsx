@@ -4,6 +4,21 @@ import { OnboardingScreen } from '@/screens/Onboarding';
 import { useCloud } from '@/cloud/state';
 import { freshStore } from './helpers';
 import { useHunter } from '@/store/useHunter';
+import { saveDraft } from '@/lib/onboardingDraft';
+import { emptySurvey, type SurveyAnswers } from '@/engine/survey';
+import type { OnboardingData } from '@/store/actions/profile';
+
+// Answers for every survey page (only "is it answered" matters for moving on).
+const ANSWERED = Object.fromEntries(['mainGoal', 'build', 'dream', 'pattern', 'bestShape', 'exercise', 'walks', 'stairs', 'flex', 'day', 'work', 'minutes',
+  'energy', 'sleep', 'water', 'breakfast', 'lunch', 'dinner', 'diet'].map((k) => [k, 'x'])) as unknown as Partial<SurveyAnswers>;
+const NUMBERS = { heightCm: 165, startWeightKg: 80, goalWeightKg: 65, startWaistCm: 90, age: 30 };
+
+/** Resume onboarding at `step` with the earlier pages answered (as a real hunter who got there would have). */
+function resumeAt(step: string, extra: Partial<OnboardingData> = {}) {
+  const p = useHunter.getState().profile;
+  saveDraft(step, { ...p, heightCm: NaN, startWeightKg: NaN, goalWeightKg: NaN, startWaistCm: NaN, age: NaN,
+    baseTests: { push: 0, pull: 0, squat: 0, hinge: 0, core: 0 }, survey: { ...emptySurvey(), ...ANSWERED }, ...extra } as unknown as OnboardingData);
+}
 
 describe('onboarding', () => {
   beforeEach(async () => {
@@ -54,7 +69,7 @@ describe('onboarding', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
     expect(screen.getByText('YOUR GOAL')).toBeInTheDocument();
     cleanup(); localStorage.clear();
-    sessionStorage.setItem('hp-onboarding-step', 'profile');
+    resumeAt('profile');
     render(<OnboardingScreen />);
     expect(screen.getByLabelText('Height (cm)')).toHaveValue(null); // a new hunter starts with empty fields
     fireEvent.change(screen.getByLabelText('Height (cm)'), { target: { value: '165' } });
@@ -69,7 +84,7 @@ describe('onboarding', () => {
   });
 
   it('health check shows what each flag changes and asks for clearance', () => {
-    sessionStorage.setItem('hp-onboarding-step', 'health');
+    resumeAt('health', NUMBERS);
     render(<OnboardingScreen />);
     fireEvent.click(screen.getByRole('switch', { name: /Chest pain on effort/ }));
     expect(screen.getByText(/stop rule shows on every gate/i)).toBeInTheDocument();
@@ -90,7 +105,7 @@ describe('onboarding', () => {
 
   it('life stage: after a birth she must confirm the safety rules; clearance and months are asked', () => {
     useHunter.setState({ profile: { ...useHunter.getState().profile, sex: 'female' } });
-    sessionStorage.setItem('hp-onboarding-step', 'lifeStage');
+    resumeAt('lifeStage', { sex: 'female', survey: { ...emptySurvey(), ...ANSWERED } });
     render(<OnboardingScreen />);
     expect(screen.getByText('LIFE STAGE')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('radio', { name: /I have given birth/ }));
@@ -103,8 +118,19 @@ describe('onboarding', () => {
   });
 
   it('a saved step that no longer applies goes to the nearest step, not the start', () => {
-    sessionStorage.setItem('hp-onboarding-step', 'lifeStage'); // a male hunter has no Life stage page
+    resumeAt('lifeStage', { sex: 'male' }); // a male hunter has no Life stage page
     render(<OnboardingScreen />);
     expect(screen.getByText('PROFILE')).toBeInTheDocument();
+  });
+
+  it('never resumes past a page whose answers were lost (an old build lost them on reload)', () => {
+    sessionStorage.setItem('hp-onboarding-step', 'ready'); // step remembered, answers gone
+    render(<OnboardingScreen />);
+    expect(screen.getByText('YOUR GOAL')).toBeInTheDocument();
+    cleanup(); localStorage.clear(); sessionStorage.clear();
+    resumeAt('ready'); // survey answered, but no height/weight/waist
+    render(<OnboardingScreen />);
+    expect(screen.getByText('PROFILE')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Continue' })).toBeDisabled();
   });
 });

@@ -1,3 +1,4 @@
+import { baselineComplete } from '@/engine/profileCheck';
 import { repo } from '@/db/repo';
 import { db } from '@/db/schema';
 import { initialGame, programStartFor } from '@/engine/initial';
@@ -47,6 +48,8 @@ export interface ProfileActions {
 export function profileActions(get: GetFn, set: SetFn): ProfileActions {
   return {
     completeOnboarding: async (d) => {
+      // Never finish onboarding without the starting numbers (they drive the figure, BMI and rank targets).
+      if (!baselineComplete(d)) throw new Error('Onboarding is missing height, weight, goal, waist or age');
       const s = get();
       const t = now();
       const day = gameDayKey(t);
