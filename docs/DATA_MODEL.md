@@ -16,6 +16,7 @@ interface Profile {
   why: string; badEnding: string; onboardingDone: boolean; createdAt: string;
   username?: string;          // public @handle
   avatarPhoto?: string;       // 256px JPEG data URL, device only (stripped from cloud sync)
+  training?: { mode: 'home'|'gym'; routine?: { push: string[]; legs: string[]; core: string[] } }; // gym move ids (engine/gymQuest.ts); missing = home
 }
 
 interface Settings {
@@ -39,13 +40,15 @@ interface GameState {
   prs: Record<string, { reps?: number; seconds?: number; date: string }>;
   // Baseline = { mode: 'home'|'gym'; picks: { id; reps; loadKg? }[]; rounds; extraReps; date? } (engine/baseline.ts); kv.baseline keeps the onboarding one
   placement?: { status: 'trial'|'done'|'skipped'; startDay: string; estimate: Rank; retest?: Baseline; retestDay?: string; result?: Rank; endDay?: string };
+  rankCheck?: { nextDay: string; history: { date; mode; points; rounds; tier }[]; last?: Baseline }; // missing = due programStartDate + 84 days
   marks?: { count: number; redemption: number; sealed: { gold: number; day: string }[]; effortDay?: string }; // Penalty Marks, max 3
 }
 
 interface DayLog {
   date: string;
   dailyQuest: { push: number; core: number; legs: number; walk: number; claimed: boolean; excused: boolean; substitutions: string[];
-    walkSwap?: { mode: 'cardio'|'reps'; minutes: number; extra: { push?; core?; legs? }; walkedKm: number } }; // walk counts minutes while swapped
+    walkSwap?: { mode: 'cardio'|'reps'; minutes: number; extra: { push?; core?; legs? }; walkedKm: number };   // walk counts minutes while swapped
+    where?: 'home'|'gym' }; // gym hunters' per-day choice; missing = profile.training.mode
   penalty: { active: boolean; startedAt?: number; done: boolean; mode: 'walk'|'mobility' };
   markQuest?: { active: boolean; startedAt?: number; done: boolean; mode: 'walk'|'mobility' }; // optional, clears one mark
   cups: number; trainingDay: boolean;

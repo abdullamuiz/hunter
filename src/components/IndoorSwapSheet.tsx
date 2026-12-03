@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import { useHunter } from '@/store/useHunter';
-import { questItems } from '@/engine/dailyQuest';
 import { cardioIdeas, planSwap, walkEnergyLeft, CARDIO_MET, type SwapKey } from '@/engine/indoorSwap';
 import { bmi } from '@/engine/physique';
-import { questFlags } from '@/store/selectors';
+import { baseDqItems } from '@/store/selectors';
 import { Sheet } from './Sheet';
 import { Button } from './Button';
 
@@ -15,7 +14,7 @@ export function IndoorSwapSheet({ open, onClose }: { open: boolean; onClose: () 
   const p = s.today.dailyQuest;
   const [mode, setMode] = useState<'cardio' | 'reps'>(p.walkSwap?.mode ?? 'cardio');
   const [picks, setPicks] = useState<SwapKey[]>(() => (Object.keys(p.walkSwap?.extra ?? {}) as SwapKey[]));
-  const items = questItems(s.game.rank, questFlags(s.snapshot()));
+  const items = baseDqItems(s.snapshot());
   const walk = items.find((i) => i.key === 'walk')!;
   const walked = p.walkSwap ? p.walkSwap.walkedKm : p.walk;
   const cardioOnly = planSwap(items, walked, []);

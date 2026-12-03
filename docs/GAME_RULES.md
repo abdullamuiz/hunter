@@ -75,6 +75,17 @@ Arrives every game day (reset **04:00 local**, Indian/Maldives). Cannot be decli
 - **More reps:** the hunter picks quest moves that get +50% (rounded to 5 reps / 10 s); their energy (push-ups ≈ 0.33, squats/sit-to-stands ≈ 0.21, sit-ups ≈ 0.25 MET-min per rep, holds 3.8 MET) comes off the cardio. Reps cost far less than walking, so cardio gets shorter but never disappears.
 - Indoor minutes never count as km (boss/feat counters). "Back to the walk" restores the km walked before the swap. A swapped day is a full Daily Quest claim (recorded in `substitutions`).
 
+### Gym mode (`engine/gymQuest.ts`)
+- The hunter chooses **Home (bodyweight)** or **Gym routine** in onboarding (step 10, after the baseline; the home/gym card choice preselects it) and can switch any time in **Settings → Training**.
+- Gym routine: 1–3 moves the hunter already does for each of **Upper body** (presses, rows, pulldowns), **Legs** and **Core**, from the gym move list. Moves are filtered by the same body/health rules as the baseline; a move a newer health flag holds back drops out of the routine, and if a slot empties the quest falls back to the home set.
+- Gym set targets are **fixed per rank** (`daily_quest.json → gymRanks`, reps at a load the hunter could lift ~15 times): E 30/30/30 · D 40/40/40 · C 60/60/50 · B 80/80/60 · A 100/100/80 · S 120/120/100 (upper/legs/core). The walk is the home set's walk (a treadmill counts; the indoor swap still works).
+- Guardrails: knee pain ≥ 4 or a hot joint → legs line becomes leg curls or glute bridges, same target. Thigh tingling > 2 with a hip-flexion core move → Pallof press or woodchops.
+- **At home today:** a gym hunter can switch a single day to the home set (until the claim). Counts in the same unit carry over; a line whose unit changes (core reps ↔ seconds) restarts.
+
+### Rank Check every 12 weeks (`engine/rankCheck.ts`)
+- 12 weeks after the program start, and every 12 weeks after each check, the Quest tab offers the **Rank Check**: the 20-minute circuit again (home or gym, the last circuit's moves prefilled), or **Keep training** (next offer in 12 weeks). Settings shows the countdown.
+- The check raises strength steps only (same mapping as the baseline; a C-tier circuit may reach rank-gated steps because 12 weeks of logged training are the observation). It gives no XP or gold and never sets rank directly: rank still comes from `evaluateRank` (body, streak, steps). The result shows points vs. the last check.
+
 ## 4. Streak, shields, Penalty Zone
 - A day **counts** if the Daily Quest was claimed **or** a Rest Day Pass was used.
 - On rollover, if the day did not count:

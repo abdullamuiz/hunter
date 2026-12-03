@@ -27,6 +27,9 @@ test('full hunter loop', async ({ page }) => {
   await page.getByLabel('Full rounds', { exact: true }).fill('6');
   await shot(page, '01b-baseline');
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  // Daily Quest set: home by default (follows the baseline choice); the gym routine is one tap away.
+  await expect(page.getByText('YOUR DAILY QUEST', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Continue', exact: true }).click();
   await shot(page, '02-how-it-works');
   await page.getByRole('button', { name: 'Enter the System' }).click();
 

@@ -17,6 +17,8 @@ Updated 2026-12-03.
 
 - #25 merged and deployed. `feat/placement` (draft PR): Placement Trial (D/C start after 7 observed days), 20-minute Baseline circuit (home/gym, safe-move chips, AMRAP timer, HunterPose art), neck/hip tape measures.
 
+- #26–#29 merged (placement, baseline circuit, start over, indoor swap). `feat/gym-mode` (draft PR): gym Daily Quest from the hunter's own routine, Settings → Training, 12-week Rank Check (GAME_RULES §3).
+
 ## Working conventions (learned the hard way)
 - e2e: run with blank Firebase env, then revert screenshots:
   `VITE_FIREBASE_API_KEY= VITE_FIREBASE_PROJECT_ID= VITE_FIREBASE_APP_ID= VITE_FIREBASE_AUTH_DOMAIN= VITE_FIREBASE_STORAGE_BUCKET= VITE_FIREBASE_MESSAGING_SENDER_ID= npm run test:e2e` then `git checkout -- docs/screens`.
@@ -30,7 +32,8 @@ Updated 2026-12-03.
 0. Visual audit of the onboarding on a real phone after onboarding-v2 merges.
 1. **Rank tiers:** E-III → E-II → E-I inside each rank, 4-week tier checks, 12-week Re-Assessment. Tie to the real-outcome rank rules (`engine/ranks.ts`, MULTIPLAYER §3 journey %).
 2. **Rank unlock cards:** an original full-screen card per rank-up (crescent-and-wave emblem, rank hue from `HunterFigure` `RANK_HUE`). No "ARISE", no "Shadow Monarch".
-3. **Background push (FCM)**: blocked on the Blaze plan (BLOCKERS 6).
+3. **Gym Gates:** gym hunters still get calisthenics Gates (workouts); a gym version of the program is not built.
+4. **Background push (FCM)**: blocked on the Blaze plan (BLOCKERS 6).
 
 ## Owner-only items
 See `BLOCKERS.md` (3 Firebase console checks, 4 deploy secrets, 5 optional auth domain, 6 FCM/Blaze).

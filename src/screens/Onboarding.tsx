@@ -5,14 +5,15 @@ import { Button } from '@/components/Button';
 import { useHunter } from '@/store/useHunter';
 import type { OnboardingData } from '@/store/actions/profile';
 import { HealthStep, ReadyStep, Registration, SetupStep, WhyStep } from './onboarding/steps';
-import { BaselineModeStep, BaselineStep } from './onboarding/AssessmentStep';
+import { BaselineModeStep, BaselineStep, QuestSetupStep } from './onboarding/AssessmentStep';
+import { routineReady } from '@/engine/gymQuest';
 import { HunterPick } from './onboarding/HunterPick';
 import { ProfileStep } from './onboarding/ProfileStep';
 import { FormStep } from './onboarding/FormStep';
 import { startGoogleSignIn } from '@/cloud/authEntry';
 
-const TITLES = ['SYSTEM ALERT', 'CHOOSE YOUR HUNTER', 'PROFILE', 'HEALTH CHECK', 'YOUR FORM', 'YOUR WHY', 'SETUP', 'HUNTER ASSESSMENT', 'BASELINE CIRCUIT', 'QUEST SYSTEM ACTIVATED'];
-const SUBS = ['You have been chosen', 'Male or female', 'Your starting numbers', 'Private', 'The System has found you', 'Why and the Bad Ending', 'Frame and equipment', 'Home or gym', '20 minutes, as many rounds as you can', 'How it works'];
+const TITLES = ['SYSTEM ALERT', 'CHOOSE YOUR HUNTER', 'PROFILE', 'HEALTH CHECK', 'YOUR FORM', 'YOUR WHY', 'SETUP', 'HUNTER ASSESSMENT', 'BASELINE CIRCUIT', 'YOUR DAILY QUEST', 'QUEST SYSTEM ACTIVATED'];
+const SUBS = ['You have been chosen', 'Male or female', 'Your starting numbers', 'Private', 'The System has found you', 'Why and the Bad Ending', 'Frame and equipment', 'Home or gym', '20 minutes, as many rounds as you can', 'Home or gym routine', 'How it works'];
 
 const STEP_KEY = 'hp-onboarding-step';
 
@@ -40,12 +41,12 @@ export function OnboardingScreen() {
   const [d, setD] = useState<OnboardingData>(() => ({
     hunterName: profile.hunterName, heightCm: profile.heightCm, startWeightKg: profile.startWeightKg, startWaistCm: profile.startWaistCm,
     goalWeightKg: profile.goalWeightKg, goalType: profile.goalType, activityFactor: profile.activityFactor, age: profile.age, sex: profile.sex,
-    healthFlags: { ...profile.healthFlags }, why: profile.why, badEnding: profile.badEnding, frame: profile.frame, equipment: [...profile.equipment],
+    healthFlags: { ...profile.healthFlags }, why: profile.why, badEnding: profile.badEnding, frame: profile.frame, equipment: [...profile.equipment], training: profile.training,
     baseTests: { push: 0, pull: 0, squat: 0, hinge: 0, core: 0, ...baseTests },
   }));
   const up = (p: Partial<OnboardingData>) => setD((x) => ({ ...x, ...p }));
   const next = () => setStep((s) => Math.min(TITLES.length - 1, s + 1));
-  const valid = (step !== 7 || !!d.baseline) && (step !== 2 || (d.heightCm >= 120 && d.heightCm <= 230 && d.startWeightKg >= 30 && d.startWeightKg <= 300 && d.goalWeightKg >= 30 && d.goalWeightKg <= 300 && d.startWaistCm >= 40 && d.startWaistCm <= 250 && d.age >= 13 && d.age <= 100));
+  const valid = (step !== 7 || !!d.baseline) && (step !== 9 || d.training?.mode !== 'gym' || routineReady(d.training.routine)) && (step !== 2 || (d.heightCm >= 120 && d.heightCm <= 230 && d.startWeightKg >= 30 && d.startWeightKg <= 300 && d.goalWeightKg >= 30 && d.goalWeightKg <= 300 && d.startWaistCm >= 40 && d.startWaistCm <= 250 && d.age >= 13 && d.age <= 100));
   const last = step === TITLES.length - 1;
 
   let body;
@@ -59,6 +60,7 @@ export function OnboardingScreen() {
     case 6: body = <SetupStep d={d} up={up} />; break;
     case 7: body = <BaselineModeStep d={d} up={up} />; break;
     case 8: body = <BaselineStep d={d} up={up} />; break;
+    case 9: body = <QuestSetupStep d={d} up={up} />; break;
     default: body = <ReadyStep count={photos} onPhoto={(pose, f) => void addPhoto(pose, f).then(() => setPhotos((n) => n + 1))} />;
   }
 

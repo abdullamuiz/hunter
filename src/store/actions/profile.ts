@@ -10,6 +10,7 @@ import { now } from '@/lib/clock';
 import { begin } from '../work';
 import { estimatePlacement } from '@/engine/placement';
 import type { Baseline } from '@/engine/baseline';
+import type { Training } from '@/engine/gymQuest';
 import { bodyInput, stepsFromBaseline } from './placement';
 import type { GetFn, SetFn } from '../useHunter';
 
@@ -20,6 +21,8 @@ export interface OnboardingData {
   baseTests: Record<string, number>;
   /** The 20-minute Baseline circuit (replaces the max-rep tests when done). */
   baseline?: Baseline;
+  /** Home or gym Daily Quest, with the gym routine. */
+  training?: Training;
   username?: string; avatarPhoto?: string; startNeckCm?: number; startHipCm?: number;
 }
 
