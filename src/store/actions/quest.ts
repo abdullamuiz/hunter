@@ -11,13 +11,17 @@ import { repo } from '@/db/repo';
 import { now, rng } from '@/lib/clock';
 import type { JournalEntry } from '@/engine/types';
 import { SYSTEM } from '@/data';
-import { dqItems, kneePainNow, mults, weekKeyNow } from '../selectors';
+import { dqItems, kneePainNow, mults, questFlags, weekKeyNow } from '../selectors';
+import { questItems } from '@/engine/dailyQuest';
+import { planSwap, type SwapKey } from '@/engine/indoorSwap';
 import { addGold, applyLoot, award, begin, reverse, type Work } from '../work';
 import type { GetFn, SetFn } from '../useHunter';
 
 export interface QuestActions {
   addCounter: (key: DqKey, delta: number) => Promise<void>;
   claimDailyQuest: () => Promise<boolean>;
+  /** Swap today's walk for indoor work (picks = quest items that get extra reps; empty = cardio only). null = back to the walk. */
+  swapWalk: (picks: SwapKey[] | null) => Promise<void>;
   enterPenalty: () => Promise<void>;
   survivePenalty: () => Promise<boolean>;
   toggleTick: (id: string) => Promise<void>;
@@ -56,9 +60,28 @@ export function questActions(get: GetFn, _set: SetFn): QuestActions {
       const s = get();
       const w = begin(s);
       w.today.dailyQuest = addToCounter(w.today.dailyQuest, key, delta);
-      if (key === 'walk' && delta !== 0) w.game.counters.km = Math.max(0, Math.round((w.game.counters.km + delta) * 10) / 10);
+      if (key === 'walk' && delta !== 0 && !w.today.dailyQuest.walkSwap) w.game.counters.km = Math.max(0, Math.round((w.game.counters.km + delta) * 10) / 10);
       w.kv = { ...s.kv };
       checkHidden(w);
+      await s.commit(w);
+    },
+
+    swapWalk: async (picks) => {
+      const s = get();
+      const p = s.today.dailyQuest;
+      if (p.claimed || p.excused) return;
+      const w = begin(s);
+      const dq = { ...p };
+      if (picks === null) {
+        if (!p.walkSwap) return;
+        dq.walk = p.walkSwap.walkedKm; // minutes done indoors do not become km
+        delete dq.walkSwap;
+      } else {
+        const walked = p.walkSwap ? p.walkSwap.walkedKm : p.walk;
+        dq.walkSwap = planSwap(questItems(s.game.rank, questFlags(s.snapshot())), walked, picks);
+        if (!p.walkSwap) dq.walk = 0; // the walk counter now counts indoor minutes
+      }
+      w.today.dailyQuest = dq;
       await s.commit(w);
     },
 

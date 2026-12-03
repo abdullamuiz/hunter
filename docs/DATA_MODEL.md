@@ -44,7 +44,8 @@ interface GameState {
 
 interface DayLog {
   date: string;
-  dailyQuest: { push: number; core: number; legs: number; walk: number; claimed: boolean; excused: boolean; substitutions: string[] };
+  dailyQuest: { push: number; core: number; legs: number; walk: number; claimed: boolean; excused: boolean; substitutions: string[];
+    walkSwap?: { mode: 'cardio'|'reps'; minutes: number; extra: { push?; core?; legs? }; walkedKm: number } }; // walk counts minutes while swapped
   penalty: { active: boolean; startedAt?: number; done: boolean; mode: 'walk'|'mobility' };
   markQuest?: { active: boolean; startedAt?: number; done: boolean; mode: 'walk'|'mobility' }; // optional, clears one mark
   cups: number; trainingDay: boolean;

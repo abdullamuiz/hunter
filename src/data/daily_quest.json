@@ -4,7 +4,7 @@
   "resetHour": 4,
   "rewards": { "xp": 60, "gold": 40, "statPoints": 3, "recovery": "shield+1 (max 2) or +30 gold if full", "lootBox": true },
   "hiddenQuest": { "unlockRank": "C", "multiplier": 2, "maxPerWeek": 1, "reward": { "gold": 500, "title": "rare" }, "blockedIf": "kneePain >= 3" },
-  "steps": { "reps": [1, 5], "sec": [10, 30], "km": [0.5, 1] },
+  "steps": { "reps": [1, 5], "sec": [10, 30], "km": [0.5, 1], "min": [1, 5] },
   "ranks": {
     "E": [
       { "key": "push", "label": "Incline push-ups", "target": 30, "unit": "reps" },
