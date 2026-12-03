@@ -113,7 +113,7 @@ test('pregnant: gentle quest, no tests, gates sealed', async ({ page }) => {
   await page.getByRole('button', { name: 'Hunter', exact: true }).click();
   await expect(page.getByText(/rank-ups wait until you graduate/)).toBeVisible();
   // Settings: after the birth, switch to postpartum (gentle until cleared), then to none: Gates open again.
-  await page.getByRole('button', { name: 'Settings' }).click();
+  await page.getByRole('button', { name: 'Settings', exact: true }).click();
   await pick(page, 'Life stage', /^I have given birth/);
   await expect(page.getByText(/Status: healing time/)).toBeVisible();
   await pick(page, 'Life stage', 'None of these');

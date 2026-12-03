@@ -7,7 +7,7 @@ import { useHunter } from '@/store/useHunter';
 
 describe('onboarding', () => {
   beforeEach(async () => {
-    sessionStorage.clear();
+    sessionStorage.clear(); localStorage.clear();
     useCloud.setState({ user: null });
     await freshStore('2026-12-05T09:00:00');
   });
@@ -19,6 +19,23 @@ describe('onboarding', () => {
     cleanup();
     render(<OnboardingScreen />);
     expect(screen.getByText('CHOOSE YOUR HUNTER')).toBeInTheDocument();
+  });
+
+  it('keeps answers and the page after the app is closed, and starts each page at the top', () => {
+    const scroll = window.scrollTo; const calls: unknown[] = [];
+    window.scrollTo = ((...a: unknown[]) => { calls.push(a); }) as typeof window.scrollTo;
+    render(<OnboardingScreen />);
+    fireEvent.change(screen.getByLabelText('Hunter name'), { target: { value: 'Muiz' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Continue as guest' }));
+    fireEvent.click(screen.getByRole('radio', { name: /Female/ }));
+    expect(calls.length).toBe(1);
+    cleanup(); sessionStorage.clear(); // a killed app loses the tab session; the draft lives on in localStorage
+    render(<OnboardingScreen />);
+    expect(screen.getByText('CHOOSE YOUR HUNTER')).toBeInTheDocument();
+    expect(screen.getByRole('radio', { name: /Female/ })).toHaveAttribute('aria-checked', 'true');
+    fireEvent.click(screen.getByRole('button', { name: 'Back' }));
+    expect(screen.getByLabelText('Hunter name')).toHaveValue('Muiz');
+    window.scrollTo = scroll;
   });
 
   it('moves past registration once signed in, and Back still works', async () => {
@@ -36,7 +53,7 @@ describe('onboarding', () => {
     expect(screen.getByRole('radio', { name: /Female/ })).toHaveAttribute('aria-checked', 'true');
     fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
     expect(screen.getByText('YOUR GOAL')).toBeInTheDocument();
-    cleanup();
+    cleanup(); localStorage.clear();
     sessionStorage.setItem('hp-onboarding-step', 'profile');
     render(<OnboardingScreen />);
     expect(screen.getByLabelText('Height (cm)')).toHaveValue(null); // a new hunter starts with empty fields

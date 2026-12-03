@@ -11,7 +11,7 @@ const DREAM: Record<DreamBody, { fat: number; muscle: number }> = { lean: { fat:
 export function BodyStep(p: StepProps) {
   const [a, set] = useSurvey(p);
   const sex = p.d.sex;
-  const fig = (b: { fat: number; muscle: number }, label: string) => <HunterFigure sex={sex} build={b} rank="E" height={92} label={label} />;
+  const fig = (b: { fat: number; muscle: number }, label: string) => <HunterFigure sex={sex} build={b} rank="E" height={150} label={label} />;
   const builds: Opt<BuildAns>[] = [
     { value: 'slim', label: 'Slim' }, { value: 'mid', label: 'Mid-sized' }, { value: 'plus', label: 'Plus-sized' }, { value: 'heavy', label: 'Well above my healthy weight' },
   ].map((o) => ({ ...o, value: o.value as BuildAns, art: fig(BUILD[o.value as BuildAns], o.label) }));

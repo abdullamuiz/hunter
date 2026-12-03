@@ -9,6 +9,7 @@ import { Emblem } from './components/Emblem';
 import { ReminderBanner } from './components/ReminderBanner';
 import { QuestAlerts, useZoneTheme } from './components/QuestAlerts';
 import { UpdatePrompt } from './components/UpdatePrompt';
+import { QuickSettings } from './components/QuickSettings';
 import { isCloudConfigured } from './cloud/config';
 import { QuestScreen } from './screens/Quest';
 import { GatesScreen } from './screens/Gates';
@@ -100,6 +101,7 @@ export function App() {
       <BottomNav active={NAV_TAB[route.screen] ?? route.screen} />
       <OverlayHost />
       <ToastHost />
+      <QuickSettings />
       <UpdatePrompt />
       {intro}
     </>

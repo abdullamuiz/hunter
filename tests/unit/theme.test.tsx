@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { applyTheme, getThemePref, resolveTheme, setThemePref, THEME_KEY } from '@/lib/theme';
-import { ThemePicker, ThemeToggle } from '@/components/ThemeSwitch';
+import { ThemePicker } from '@/components/ThemeSwitch';
 
 afterEach(() => { localStorage.clear(); delete document.documentElement.dataset.theme; });
 
@@ -25,12 +25,12 @@ describe('theme', () => {
     expect(applyTheme('dark')).toBe('dark');
   });
 
-  it('the header button flips the theme and the picker shows the choice', () => {
-    render(<><ThemeToggle /><ThemePicker /></>);
-    fireEvent.click(screen.getByRole('button', { name: 'Switch to light mode' }));
+  it('the picker switches the theme and shows the choice', () => {
+    render(<ThemePicker />);
+    fireEvent.click(screen.getByRole('button', { name: 'Light' }));
     expect(document.documentElement.dataset.theme).toBe('light');
     expect(screen.getByRole('button', { name: 'Light' })).toHaveAttribute('aria-pressed', 'true');
-    fireEvent.click(screen.getByRole('button', { name: 'Switch to dark mode' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Dark' }));
     expect(getThemePref()).toBe('dark');
     fireEvent.click(screen.getByRole('button', { name: 'Auto' }));
     expect(getThemePref()).toBe('auto');

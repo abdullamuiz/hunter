@@ -154,5 +154,13 @@ test('full hunter loop', async ({ page }) => {
   await expect(page.getByText('DEMO', { exact: true })).toBeVisible();
   await shot(page, '10-guild-demo');
 
+  // Quick settings: the corner handle opens appearance and links to the rest.
+  await page.getByRole('button', { name: 'Quick settings' }).click();
+  const qs = page.getByRole('dialog', { name: 'QUICK SETTINGS' });
+  await qs.getByRole('button', { name: 'Light', exact: true }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await shot(page, '11-quick-settings');
+  await qs.getByRole('button', { name: /^All settings/ }).click();
+  await expect(page).toHaveURL(/\/settings$/);
   expect(errors).toEqual([]);
 });

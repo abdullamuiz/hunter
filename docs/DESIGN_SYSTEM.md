@@ -25,7 +25,7 @@ The source of truth is `src/styles/tokens.css`; this section is the summary.
 **Switching.** The preference is `dark | light | auto` in localStorage `hp-theme` (a device setting, not synced). An inline script in
 `index.html` sets `data-theme` before first paint, so there is no flash. Auto follows `prefers-color-scheme` live.
 Where the user switches:
-- a sun/moon button next to the level in the header (home);
+- QUICK SETTINGS, from the corner handle (bottom-right, above the tab bar; tucks away while scrolling and after 3.5 s idle);
 - Dark / Light / Auto on the first onboarding step;
 - Settings → APPEARANCE.
 
