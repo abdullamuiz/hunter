@@ -30,3 +30,4 @@ export const Share = make('Share'); export const Shield = make('Shield'); export
 export const Sparkles = make('Sparkles'); export const Star = make('Star'); export const Swords = make('Swords');
 export const Tag = make('Tag'); export const Target = make('Target'); export const TrendingUp = make('TrendingUp');
 export const WaterDrop = make('WaterDrop'); export const Waves = make('Waves'); export const Bolt = make('Bolt');
+export const Info = make('Info'); export const ExpandMore = make('ExpandMore');

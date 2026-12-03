@@ -416,3 +416,45 @@ html[data-zone="marked"] body::after { content: ""; position: fixed; inset: 0; p
 .mark { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; border: 1.5px solid rgba(239, 68, 68, .35); color: rgba(252, 165, 165, .35); font-family: var(--f-d); font-size: 18px; }
 .mark.on { border-color: #ff6b6b; color: #fecaca; background: rgba(239, 68, 68, .18); box-shadow: 0 0 12px rgba(239, 68, 68, .55); }
 .qrow-lite { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid rgba(239, 68, 68, .2); }
+
+/* Field help: (i) button + expandable panel */
+.fl-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 22px; }
+.info-btn { display: grid; place-items: center; width: 44px; height: 44px; margin: -11px -11px -11px 0; background: none; border: 0; color: var(--hud-acc); cursor: pointer; border-radius: 50%; }
+.info-btn[aria-expanded="true"] { color: #fff; }
+.info-btn:focus-visible { outline: 2px solid var(--hud-acc); outline-offset: -6px; }
+.help-panel { font-size: 12.5px; line-height: 1.45; color: var(--text); background: rgba(94, 231, 255, .07); border: 1px solid rgba(94, 231, 255, .25); border-radius: 10px; padding: 9px 11px; }
+.help-panel p + p, .help-panel ul { margin-top: 5px; }
+.help-panel ul { padding-left: 16px; }
+.flag-effect { font-family: var(--f-m); font-size: 11.5px; color: var(--hud-acc); margin: -2px 0 6px; padding-left: 2px; }
+.flag-effect span { color: var(--muted); }
+
+/* Choose your hunter */
+.hunter-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.hp-card { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 6px 12px; border-radius: var(--r-md); border: 1px solid var(--border); background: rgba(5, 13, 28, .6); color: var(--text); cursor: pointer; transition: border-color .2s, box-shadow .2s; }
+.hp-card.on { border-color: var(--hud-border); box-shadow: 0 0 0 1px var(--hud-border), 0 0 22px rgba(34, 211, 238, .35); background: rgba(12, 36, 71, .8); }
+.hp-card:focus-visible { outline: 2px solid var(--hud-acc); outline-offset: 2px; }
+.hp-name { font-family: var(--f-d); font-weight: 700; font-size: 18px; letter-spacing: 2px; text-transform: uppercase; }
+.hp-check { font-family: var(--f-m); font-size: 10.5px; letter-spacing: 1.5px; color: var(--muted); }
+.hp-card.on .hp-check { color: var(--hud-acc); }
+/* Live figure on the profile step */
+.morph { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; margin-bottom: 4px; }
+.morph-stats { display: grid; gap: 6px; }
+.morph-stats .ms { font-family: var(--f-m); font-size: 12px; color: var(--muted); }
+.morph-stats .ms b { display: block; font-family: var(--f-d); font-size: 20px; color: var(--text); font-weight: 700; }
+/* Option cards (goal, activity) */
+.opt-cards { display: grid; gap: 8px; }
+.opt-card { text-align: left; padding: 11px 12px; border-radius: var(--r-sm); border: 1px solid var(--border); background: rgba(5, 13, 28, .55); color: var(--text); cursor: pointer; min-height: 44px; }
+.opt-card.on { border-color: var(--hud-border); background: rgba(12, 36, 71, .85); box-shadow: 0 0 14px rgba(34, 211, 238, .25); }
+.opt-card:focus-visible { outline: 2px solid var(--hud-acc); outline-offset: 2px; }
+.opt-card .oc-t { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; font-family: var(--f-d); font-weight: 700; font-size: 15.5px; letter-spacing: .5px; }
+.opt-card .oc-tag { font-family: var(--f-m); font-size: 10px; letter-spacing: 1px; color: var(--gold); text-transform: uppercase; }
+.opt-card .oc-d { display: block; font-size: 12.5px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+.opt-card.on .oc-d { color: var(--text); }
+.start-stats .ss-row { display: grid; grid-template-columns: 1fr auto; gap: 1px 10px; padding: 8px 0; border-bottom: 1px solid var(--hud-div); }
+.start-stats .ss-k { font-family: var(--f-m); font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); align-self: center; }
+.start-stats .ss-v { font-family: var(--f-d); font-weight: 700; font-size: 16px; text-align: right; }
+.start-stats .ss-n { grid-column: 1 / -1; font-size: 12px; color: var(--dim); line-height: 1.35; }
+/* Header chips: 44px touch area without changing the look */
+button.chip { position: relative; }
+button.chip::after { content: ''; position: absolute; inset: -8px -2px; }
+.hp-card:not(.on) svg { opacity: .55; transition: opacity .2s; }

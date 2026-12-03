@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useHunter } from '@/store/useHunter';
 import { SystemWindow } from '@/components/SystemWindow';
-import { Toggle } from '@/components/Toggle';
+import { HealthFlagsForm } from '@/components/HealthFlagsForm';
 import { Button } from '@/components/Button';
 import { TextField } from './onboarding/fields';
 import { EquipmentStep } from './onboarding/steps';
@@ -76,9 +76,7 @@ export function SettingsScreen() {
 
       <SystemWindow tab="PROFILE & HEALTH (PRIVATE)">
         <TextField label="Hunter name" value={s.profile.hunterName} onChange={(v) => void s.updateProfile({ hunterName: v })} />
-        <Toggle checked={s.profile.healthFlags.gout} onChange={(v) => void s.updateProfile({ healthFlags: { ...s.profile.healthFlags, gout: v } })} label="Gout history" />
-        <Toggle checked={s.profile.healthFlags.knee} onChange={(v) => void s.updateProfile({ healthFlags: { ...s.profile.healthFlags, knee: v } })} label="Knee issues" />
-        <Toggle checked={s.profile.healthFlags.nerve} onChange={(v) => void s.updateProfile({ healthFlags: { ...s.profile.healthFlags, nerve: v } })} label="Nerve tingling / numbness" />
+        <HealthFlagsForm flags={s.profile.healthFlags} sex={s.profile.sex} onChange={(f) => void s.updateProfile({ healthFlags: f })} />
         <TextField area label="Supplements (comma separated — reminders only)" value={supps} onChange={setSupps} />
         <Button small onClick={() => void s.setSupplements(supps.split(',').map((x) => x.trim()).filter(Boolean))}>Save supplements</Button>
       </SystemWindow>

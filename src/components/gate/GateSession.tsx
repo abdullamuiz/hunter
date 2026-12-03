@@ -5,7 +5,8 @@ import { canClear, finisherKm, isResting, logSet, loggedSets, missionDone, restL
 import { canEmergencyExit, canLeave, canSkipRest, findGate, gateHeader } from '@/engine/gates';
 import { acquireWakeLock, releaseWakeLock } from '@/lib/wakeLock';
 import { restEnded, unlockAudio } from '@/lib/haptics';
-import { SystemWindow } from '../SystemWindow';
+import { SystemWindow, SysLines } from '../SystemWindow';
+import { flagReminders } from '@/engine/healthFlags';
 import { Timer, SetDots } from '../Timer';
 import { Stepper } from '../Stepper';
 import { Button } from '../Button';
@@ -48,8 +49,10 @@ export function GateSession() {
   };
   const emergency = () => void s.emergencyExit({ gateId: run.gateId, startedAt: run.startedAt, missions: run.missions.map((mi, i) => ({ exerciseId: mi.stepId, treeId: mi.treeId, sets: run.logs[i] })) });
 
+  const safety = flagReminders(s.profile.healthFlags);
   return (
     <>
+      {safety.length > 0 && <div className="win" role="note" style={{ padding: '10px 14px' }}><SysLines lines={safety.map((t) => ({ tag: 'SAFETY', text: t }))} /></div>}
       {!run.warmupDone && <Checklist kind="warmup" done={!!s.today.ticks.warmup} onDone={() => { save({ ...run, warmupDone: true }); if (!s.today.ticks.warmup) void s.toggleTick('warmup'); }} />}
       <SystemWindow red={red} header={gateHeader(gate)} subtitle={gate.name} footer={red ? 'Red Gate: no pause, no leave. Emergency exit is always available.' : 'Leave anytime — progress is kept.'}>
         <p className="mono center c-muted" style={{ fontSize: 11 }}>MISSION {Math.min(run.current + 1, run.missions.length)} OF {run.missions.length} · SET {loggedSets(run)}/{totalSets(run)}</p>

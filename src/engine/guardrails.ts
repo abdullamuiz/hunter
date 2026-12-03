@@ -1,6 +1,7 @@
 // Health guardrails G1–G9 (docs/HEALTH_GUARDRAILS.md). They override every game rule and read each user's own flags.
 import { addDays, hhmmToMin } from './time';
 import type { HealthFlags } from './types';
+import { fastCapHours, flagReminders } from './healthFlags';
 
 export type GuardLevel = 'info' | 'warn' | 'stop';
 export interface Guardrail { id: string; level: GuardLevel; message: string; action?: string }
@@ -66,11 +67,14 @@ export function evaluateGuardrails(i: GuardInput): Guardrail[] {
     out.push({ id: 'G4', level: 'warn', message: 'Knee pain ≥ 4: leg exercises regress one step and running is off. Pain must stay ≤ 2/10 during any exercise.' });
   if ((i.flags.nerve || i.tinglingLast3.some((t) => t > 0)) && tinglingRising(i.tinglingLast3))
     out.push({ id: 'G5', level: 'warn', message: 'Loosen waistband/belt, avoid long periods of deep hip flexion, break up sitting.' });
+  const cap = fastCapHours(i.flags);
+  if (cap && i.fastHours >= cap && i.fastHours < 24) out.push({ id: 'G7', level: 'stop', message: `Break your fast now: your health flags cap fasting at ${cap} h.` });
   if (i.fastHours >= 24) out.push({ id: 'G7', level: 'stop', message: 'Break your fast now. No quest ever asks for more than 24 h without food.' });
   if (i.lightsOutLast3.length >= 3 && i.lightsOutLast3.every(lateLightsOut))
     out.push({ id: 'G8', level: 'info', message: 'Most recovery hormones release in deep sleep. Tonight: phone off 23:00.' });
   const risky = i.supplements.filter((s) => /creatine|zinc/i.test(s));
   if (risky.length) out.push({ id: 'G9', level: 'info', message: `${risky.join(', ')}: ask a doctor first (gout/kidney).` });
+  flagReminders(i.flags).forEach((m, k) => out.push({ id: `F${k + 1}`, level: 'info', message: m }));
   return out;
 }
 

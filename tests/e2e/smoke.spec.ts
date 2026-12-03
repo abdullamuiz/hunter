@@ -17,11 +17,9 @@ test('full hunter loop', async ({ page }) => {
   await page.getByRole('button', { name: 'Skip' }).click();
   await expect(page.getByText('SYSTEM ALERT', { exact: true })).toBeVisible();
   await shot(page, '01-awakening');
-  await page.getByRole('button', { name: 'Continue', exact: true }).click();
   await page.getByRole('button', { name: 'Continue as guest' }).click();
   for (let i = 0; i < 6; i++) await page.getByRole('button', { name: 'Continue', exact: true }).click();
-  await page.getByLabel('Max incline push-ups (hands on a table)').fill('10');
-  await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  await page.getByLabel('Max incline push-ups (hands on a table)', { exact: true }).fill('10');
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
   await shot(page, '02-how-it-works');
   await page.getByRole('button', { name: 'Enter the System' }).click();

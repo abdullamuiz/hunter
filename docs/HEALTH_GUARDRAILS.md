@@ -9,6 +9,17 @@ The app is not medical advice. These rules keep the game from rewarding things t
 - **Insulin resistance markers** — visceral fat level 13; OMAD-style eating.
 - Supplements: Neurobion B-complex (morning), Uprise D3 (with meal), magnesium 400 mg (2 × 200 mg effervescent, night).
 
+## Health screening flags (every user; `engine/healthFlags.ts`)
+Onboarding step HEALTH CHECK and Settings ask PAR-Q+-style questions. Each flag says in the UI exactly what it changes, and only these effects are claimed:
+- **Heart condition, chest pain on effort, dizziness/fainting, medication for heart/BP/sugar, pregnancy** → doctor-clearance notice (onboarding, base test, Hunter guardrails) and a stop rule on every gate.
+- **Dizziness, medication** → Stealth Mode fasting capped at 14 h (stage XP above 14 h is not paid; G7 stop message at 14 h).
+- **Diabetes, history of disordered eating, pregnancy** → Stealth Mode fasting off: no auto-start, no fasting XP, Last bite only records food time.
+- **High blood pressure** → breathing reminder on every gate (breathe out on effort, no breath-holding).
+- **Lower back pain** → deep hip-flexion core steps held back in Phase 1 (same rule as the nerve flag) + gate reminder.
+- **Shoulder/wrist, asthma** → gate reminders (incline push-ups / fists; 10-min warm-up, inhaler nearby).
+- Gout, knee and nerve keep their existing rules (G3–G6).
+Flags are private (`users/{uid}/private`), never on the public card.
+
 ## G1 — Weight-loss rate (gout + muscle protection)
 - Compute 7-day avg vs previous 7-day avg.
 - Loss > **1.2 kg/week** for 2 weeks → `warn`: "Losing too fast raises uric acid. Eat at maintenance today, +2 cups water." Add quest "Eat a full protein meal today".

@@ -1,4 +1,5 @@
 import { repo } from '@/db/repo';
+import { fastCapHours, fastingOff } from '@/engine/healthFlags';
 import { addCupToFast, autoStartAt, endFast, evaluateStages, markAwarded, startFast } from '@/engine/fasting';
 import { addCup, removeCup } from '@/engine/hydration';
 import { isAfterCutoff, localMinutes } from '@/engine/time';
@@ -32,7 +33,9 @@ export function vitalsActions(get: GetFn, set: SetFn): VitalsActions {
   /** Pay due fasting stages (water condition, G1 pause) into a work object. */
   function payStages(w: Work, f: Fast, t: number): Fast {
     const s = get();
+    const cap = fastCapHours(s.profile.healthFlags);
     const ev = evaluateStages(f, t, g1Active(s.snapshot()));
+    if (cap !== null) ev.award = ev.award.filter((st) => st.h <= cap);
     if (!ev.award.length) return f;
     for (const st of ev.award) award(w, st.xp, st.name, null, mults(s.snapshot()).xp);
     return markAwarded(f, ev.award);
@@ -115,6 +118,10 @@ export function vitalsActions(get: GetFn, set: SetFn): VitalsActions {
     lastBite: async () => {
       const s = get();
       const t = now();
+      if (fastingOff(s.profile.healthFlags)) {
+        await get().commit({ ...begin(s), kv: { ...s.kv, lastFoodAt: t } });
+        return;
+      }
       const w = begin(s);
       if (s.activeFast && !s.activeFast.endedAt) {
         if (!isAfterCutoff(t, s.settings.cutoff)) return;
@@ -136,7 +143,7 @@ export function vitalsActions(get: GetFn, set: SetFn): VitalsActions {
 
     checkFast: async () => {
       const s = get();
-      if (!s.ready || !s.profile.onboardingDone) return;
+      if (!s.ready || !s.profile.onboardingDone || fastingOff(s.profile.healthFlags)) return;
       const t = now();
       const start = autoStartAt(t, s.settings.cutoff, s.activeFast ?? s.fasts[0], s.kv.lastFoodAt);
       if (start !== null) {

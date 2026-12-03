@@ -3,7 +3,7 @@ import { useHunter } from '@/store/useHunter';
 import { latestWaist } from '@/engine/bosses';
 import { journeyPct } from '@/engine/ranks';
 import { RATE_BAND } from '@/engine/guardrails';
-import { calorieTarget, proteinRange } from '@/engine/nutrition';
+import { goalCalories, proteinRange } from '@/engine/nutrition';
 import { avgs, journey } from '@/store/selectors';
 import { SystemWindow } from '../SystemWindow';
 import { Segmented } from '../Segmented';
@@ -21,7 +21,7 @@ export function BodyPanel() {
   const [vfl, setVfl] = useState(NaN);
   const a = avgs(s.snapshot());
   const lw = latestWaist(s.body);
-  const kcal = calorieTarget(a.avg7 ?? s.profile.startWeightKg, s.profile.heightCm, s.profile.age, s.profile.sex, s.profile.activityFactor);
+  const kcal = goalCalories(s.profile.goalType, a.avg7 ?? s.profile.startWeightKg, s.profile.heightCm, s.profile.age, s.profile.sex, s.profile.activityFactor);
   const [p0, p1] = proteinRange(s.profile.goalWeightKg);
   const delta = a.avg7 !== null && a.prev !== null ? a.prev - a.avg7 : null;
   const save = async () => {

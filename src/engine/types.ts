@@ -5,7 +5,12 @@ import type { AttrId, Equipment, Rank } from '@/data';
 export type { AttrId, Equipment, Rank };
 export type GoalType = 'lose' | 'recomp';
 
-export interface HealthFlags { gout: boolean; knee: boolean; nerve: boolean; other: string }
+export interface HealthFlags {
+  gout: boolean; knee: boolean; nerve: boolean; other: string;
+  /** Pre-exercise screening (PAR-Q+ style). Optional so older saved profiles stay valid. */
+  heart?: boolean; chestPain?: boolean; dizziness?: boolean; bloodPressure?: boolean; diabetes?: boolean;
+  asthma?: boolean; back?: boolean; shoulder?: boolean; pregnancy?: boolean; eatingHistory?: boolean; medication?: boolean;
+}
 
 export interface Profile {
   id: 'me';

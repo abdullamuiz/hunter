@@ -5,6 +5,7 @@ import { Button } from '@/components/Button';
 import { buildFor } from '@/engine/physique';
 import { resizeImage } from '@/lib/avatar';
 import type { StepProps } from './steps';
+import { StartingStats } from './StartingStats';
 
 /** "Your form": the glow-up reveal, then pick a profile picture (hunter portrait or own photo). */
 export function FormStep({ d, up }: StepProps) {
@@ -12,6 +13,7 @@ export function FormStep({ d, up }: StepProps) {
   return (
     <>
       <GlowUp input={d} height={290} />
+      <StartingStats d={d} />
       <div className="lbl" style={{ marginTop: 14 }}>Profile picture</div>
       <div className="row" style={{ alignItems: 'center', marginTop: 6 }}>
         <HunterAvatar photo={d.avatarPhoto} sex={d.sex} build={buildFor(d.startWeightKg, d.heightCm, 'E')} rank="E" size={56} label="Profile picture preview" />

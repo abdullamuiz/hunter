@@ -13,7 +13,7 @@ export const ICONS: Record<string, string> = {
   Dumbbell: 'fitness_center', Gift: 'redeem', Group: 'group', IdCard: 'id_card', Lock: 'lock', Mask: 'domino_mask',
   Moon: 'nightlight', Person: 'accessibility_new', Settings: 'settings', Share: 'share', Shield: 'shield',
   ShieldCheck: 'verified_user', Sparkles: 'star_shine', Star: 'star', Swords: 'swords', Tag: 'sell', Target: 'target',
-  TrendingUp: 'trending_up', WaterDrop: 'water_drop', Waves: 'waves', Bolt: 'bolt',
+  TrendingUp: 'trending_up', WaterDrop: 'water_drop', Waves: 'waves', Bolt: 'bolt', Info: 'info', ExpandMore: 'keyboard_arrow_down',
 };
 
 const out: string[] = [];
