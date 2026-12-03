@@ -1,6 +1,8 @@
-// Time helpers for the Indian/Maldives game clock. Game day resets at 04:00; weeks start Saturday.
+// Time helpers for the Indian/Maldives game clock. The game day is the calendar day (00:00–23:59); weeks start Saturday.
 export const TZ = 'Indian/Maldives';
-export const RESET_HOUR = 4;
+export const RESET_HOUR = 0;
+/** The kitchen-closed period runs from the food cut-off until this hour the next morning. */
+export const KITCHEN_OPEN_HOUR = 4;
 const HOUR = 3_600_000;
 const DAY = 24 * HOUR;
 
@@ -39,7 +41,7 @@ export function localDateKey(ms: number): string {
   return keyOf(p.y, p.m, p.d);
 }
 
-/** Game day key: the local date, shifted so 00:00–03:59 belongs to the previous day. */
+/** Game day key: the local calendar date (the day resets at midnight). */
 export function gameDayKey(ms: number): string {
   return localDateKey(ms - RESET_HOUR * HOUR);
 }
@@ -73,7 +75,7 @@ export function weekKeyOfDay(dayKey: string): string {
   return addDays(dayKey, -back);
 }
 
-/** Start instant of a game day (04:00 local). */
+/** Start instant of a game day (00:00 local). */
 export function gameDayStart(dayKey: string): number {
   return zonedToUtc(dayKey, RESET_HOUR);
 }
@@ -97,10 +99,10 @@ export function localMinutes(ms: number): number {
   return p.h * 60 + p.min;
 }
 
-/** True between the cut-off and the 04:00 reset (the "kitchen closed" period). */
+/** True between the cut-off and 04:00 the next morning (the "kitchen closed" period). */
 export function isAfterCutoff(ms: number, cutoff = '20:00'): boolean {
   const m = localMinutes(ms);
-  return m >= hhmmToMin(cutoff) || m < RESET_HOUR * 60;
+  return m >= hhmmToMin(cutoff) || m < KITCHEN_OPEN_HOUR * 60;
 }
 
 export function inWindow(ms: number, window: { start: string; end: string } | [string, string]): boolean {
@@ -110,9 +112,11 @@ export function inWindow(ms: number, window: { start: string; end: string } | [s
 }
 
 /** The cut-off instant that belongs to the game day of `ms`. */
+/** The most recent food cut-off: tonight's, or (before 04:00) last night's, so an overnight fast keeps its start. */
 export function cutoffInstant(ms: number, cutoff = '20:00'): number {
   const [h, m] = cutoff.split(':').map(Number);
-  return zonedToUtc(gameDayKey(ms), h, m);
+  const day = localMinutes(ms) < KITCHEN_OPEN_HOUR * 60 ? addDays(localDateKey(ms), -1) : localDateKey(ms);
+  return zonedToUtc(day, h, m);
 }
 
 export function formatHms(ms: number): string {

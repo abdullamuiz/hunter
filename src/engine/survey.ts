@@ -186,7 +186,7 @@ export function tips(a: SurveyAnswers, bmi: number): string[] {
   if (a.cravings.includes('sweet')) t.push('Sweet tooth: fruit counts as a volume food, and two flexible meals a week are part of the plan.');
   if (a.sensitive.includes('knees')) t.push('Sensitive knees: legs stay low-impact and running stays locked until your knees are calm.');
   if (a.sensitive.includes('back')) t.push('Sensitive back: deep hip-flexion core moves wait until later, and spine-neutral moves come first.');
-  if (a.work === 'night') t.push('Night shifts: your game day still resets at 04:00. Set your eating window around your shift in Settings.');
+  if (a.work === 'night') t.push('Night shifts: your game day still resets at midnight. Set your eating window around your shift in Settings.');
   if (a.confidence === 'unsure') t.push('Unsure? That is normal. Start with the Daily Quest only. One claimed day at a time.');
   return t;
 }

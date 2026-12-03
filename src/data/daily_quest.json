@@ -1,7 +1,7 @@
 {
   "_readme": "Daily Quest 'Preparation to Become Powerful'. Fixed per rank (never scales inside a rank). Counters cumulative per game day (reset 04:00). N and M ranks use the S set. 'alt' = guardrail substitute (same target unit).",
   "title": "Preparation to Become Powerful",
-  "resetHour": 4,
+  "resetHour": 0,
   "rewards": { "xp": 60, "gold": 40, "statPoints": 3, "recovery": "shield+1 (max 2) or +30 gold if full", "lootBox": true },
   "hiddenQuest": { "unlockRank": "C", "multiplier": 2, "maxPerWeek": 1, "reward": { "gold": 500, "title": "rare" }, "blockedIf": "kneePain >= 3" },
   "steps": { "reps": [1, 5], "sec": [10, 30], "km": [0.5, 1], "min": [1, 5] },

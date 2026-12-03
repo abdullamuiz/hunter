@@ -15,7 +15,7 @@ import { SessionBar } from './quest/SessionBar';
 import { useState } from 'react';
 
 const CLAIM_LABEL = {
-  incomplete: 'Complete all to claim', claimable: 'Claim rewards', claimed: 'Claimed ✓ — see you after 04:00',
+  incomplete: 'Complete all to claim', claimable: 'Claim rewards', claimed: 'Claimed ✓ — see you after midnight',
   locked: 'Locked — survive the Penalty Zone', excused: 'Rest Day Pass used',
 } as const;
 
