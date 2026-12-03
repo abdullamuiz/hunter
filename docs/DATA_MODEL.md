@@ -37,7 +37,8 @@ interface GameState {
   programStartDate: string;
   counters: { gates: number; km: number; hydroDays: number; journals: number; cleanFasts: number; lightsOutNights: number; nutritionDays: number };
   prs: Record<string, { reps?: number; seconds?: number; date: string }>;
-  placement?: { status: 'trial'|'done'|'skipped'; startDay: string; estimate: Rank; retest?: Record<string, number>; retestDay?: string; result?: Rank; endDay?: string };
+  // Baseline = { mode: 'home'|'gym'; picks: { id; reps; loadKg? }[]; rounds; extraReps; date? } (engine/baseline.ts); kv.baseline keeps the onboarding one
+  placement?: { status: 'trial'|'done'|'skipped'; startDay: string; estimate: Rank; retest?: Baseline; retestDay?: string; result?: Rank; endDay?: string };
   marks?: { count: number; redemption: number; sealed: { gold: number; day: string }[]; effortDay?: string }; // Penalty Marks, max 3
 }
 

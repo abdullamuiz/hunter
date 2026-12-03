@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { bestBodyFat, bodyChecks, navyBodyFat, placeHunter, trialView, type BodyIn } from './placement';
+import { bestBodyFat, bodyChecks, estimatePlacement, navyBodyFat, placeHunter, trialView, type BodyIn } from './placement';
+import type { Baseline } from './baseline';
 
-const fitTests = { push: 30, pushFloor: 20, pull: 18, squat: 50, splitSquat: 12, hinge: 30, core: 90, hollow: 30, walk1k: 10 };
-const lean = (over: Partial<BodyIn> = {}): BodyIn => ({ sex: 'male', heightCm: 178, waistCm: 80, fat: { pct: 15, source: 'scan' }, ...over });
+const circuit = (push: string, legs: string, core: string, rounds: number): Baseline => ({ mode: 'home', rounds, extraReps: 0,
+  picks: [{ id: push, reps: push === 'pushup' ? 5 : 8 }, { id: legs, reps: 12 }, { id: core, reps: 10 }] });
+const fitTests = circuit('pushup', 'bw_squat', 'situp', 12);
+const lean = (over: Partial<BodyIn> = {}): BodyIn => ({ sex: 'male', heightCm: 178, kg: 72, waistCm: 80, fat: { pct: 15, source: 'scan' }, ...over });
 
 describe('navy tape method', () => {
   it('male: waist, neck, height', () => expect(navyBodyFat('male', 178, 85, 38)).toBeCloseTo(16.4, 0));
@@ -24,22 +27,26 @@ describe('best body fat', () => {
 });
 
 describe('placement', () => {
-  it('fit and strong → C (the cap)', () => expect(placeHunter(lean(), fitTests, false).rank).toBe('C'));
+  it('fit and strong → C (the cap)', () => expect(placeHunter(lean(), fitTests).rank).toBe('C'));
   it('the lower of body and strength wins', () => {
-    const p = placeHunter(lean(), { ...fitTests, pushFloor: 6, splitSquat: 0 }, false);
+    const p = placeHunter(lean(), circuit('incline_pushup', 'bw_squat', 'crunch', 8));
     expect(p).toEqual({ rank: 'D', body: 'C', strength: 'D' });
   });
   it('slim waist but fat stored on the hips holds a woman back', () => {
     const b = lean({ sex: 'female', heightCm: 165, waistCm: 78, hipCm: 112, fat: { pct: 33, source: 'tape+BMI' } });
-    expect(placeHunter(b, fitTests, false).body).toBe('E');
+    expect(placeHunter(b, fitTests).body).toBe('E');
   });
   it('waist ÷ hip is checked when hips are logged', () => {
     expect(bodyChecks('C', lean({ hipCm: 85 })).find((c) => c.label.startsWith('Waist ÷ hip'))!.met).toBe(false);
   });
   it('Muiz starts at E', () => {
-    expect(placeHunter({ sex: 'male', heightCm: 160, waistCm: 102.7, fat: { pct: 35.5, source: 'scan' } }, { push: 10, squat: 12, core: 20, pull: 6 }, false).rank).toBe('E');
+    expect(placeHunter({ sex: 'male', heightCm: 160, kg: 86, waistCm: 102.7, fat: { pct: 35.5, source: 'scan' } }, fitTests).rank).toBe('E');
   });
-  it('walk time must be done (0 = not done)', () => expect(placeHunter(lean(), { ...fitTests, walk1k: 0 }, false).strength).toBe('E'));
+  it('no baseline yet → strength E, but the estimate follows the body so a trial can start', () => {
+    expect(placeHunter(lean(), undefined).rank).toBe('E');
+    expect(estimatePlacement(lean(), undefined).rank).toBe('C');
+    expect(estimatePlacement(lean(), circuit('wall_pushup', 'sit_to_stand', 'knee_raise', 6)).rank).toBe('E');
+  });
 });
 
 describe('trial', () => {
