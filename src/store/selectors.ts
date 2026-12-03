@@ -1,4 +1,5 @@
 // Derived values computed from store state via engine functions only.
+import { withSwap } from '@/engine/indoorSwap';
 import { RANKS } from '@/data';
 import { activeBuffs, gateXpMult, goldMult, xpMult, type BuffContext } from '@/engine/buffs';
 import { latestWaist, prevWeekAvg, sevenDayAvg, avgOver } from '@/engine/bosses';
@@ -61,7 +62,8 @@ export function questFlags(s: Snapshot): QuestFlags {
   return { kneePain: kneePainNow(s), thighTingling14Max: tingling14Max(s), runningLocked: !isRunningUnlocked(s), jointHotSwollen: jointActive(s) };
 }
 
-export const dqItems = (s: Snapshot) => questItems(s.game.rank, questFlags(s));
+/** Today's quest items: rank set, guardrail swaps, then the hunter's own indoor swap for the walk. */
+export const dqItems = (s: Snapshot) => withSwap(questItems(s.game.rank, questFlags(s)), s.today.dailyQuest.walkSwap);
 
 export function todayCupTarget(s: Pick<Snapshot, 'settings' | 'today' | 'game' | 'body' | 'now'>): number {
   return cupTarget({

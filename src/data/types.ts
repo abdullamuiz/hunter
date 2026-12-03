@@ -5,7 +5,7 @@ export const RANKS: Rank[] = ['E', 'D', 'C', 'B', 'A', 'S', 'N', 'M'];
 export type AttrId = 'STR' | 'AGI' | 'VIT' | 'INT' | 'SEN';
 export type Equipment = 'pullup_bar' | 'park_bar' | 'table' | 'chair' | 'backpack' | 'band';
 export type DqKey = 'push' | 'core' | 'legs' | 'walk';
-export type DqUnit = 'reps' | 'sec' | 'km';
+export type DqUnit = 'reps' | 'sec' | 'km' | 'min';
 
 export interface RankReq {
   onboarding?: boolean;

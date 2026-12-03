@@ -89,9 +89,13 @@ export interface GameState {
   placement?: PlacementState;
 }
 
+import type { WalkSwap } from './indoorSwap';
+
 export interface DailyQuestProgress {
   push: number; core: number; legs: number; walk: number;
   claimed: boolean; excused: boolean; substitutions: string[];
+  /** Walk swapped for indoor work today (the walk counter then counts minutes). */
+  walkSwap?: WalkSwap;
 }
 
 export interface PenaltyState { active: boolean; startedAt?: number; done: boolean; mode: 'walk' | 'mobility' }

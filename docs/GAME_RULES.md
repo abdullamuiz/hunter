@@ -68,6 +68,13 @@ Arrives every game day (reset **04:00 local**, Indian/Maldives). Cannot be decli
 
 **Hidden Quest** (from C-Rank): all four counters ≥ 200% the same day → rare loot (500 gold + rare cosmetic title). Max once per week. Disabled on legs if knee pain ≥ 3. The UI shows "??? Hidden quest" until unlocked; it never says what triggers it until first discovered (after discovery, show it).
 
+
+### Indoor swap for the walk (`engine/indoorSwap.ts`)
+- Any day before claiming, the hunter can skip the walk and swap it for indoor work with the **same energy** (MET-minutes, Compendium values): brisk walk 3.8 MET × 12 min/km ≈ 45.6 per km, run-walk ≈ 52, run ≈ 59; indoor cardio ≈ 4 MET. km already walked count.
+- **Indoor cardio:** walk energy ÷ 4 MET in minutes (E: 3 km ≈ 35 min). Ideas are filtered for the body: no jumping with knee, gout or BMI 30+, no stairs with a knee flag.
+- **More reps:** the hunter picks quest moves that get +50% (rounded to 5 reps / 10 s); their energy (push-ups ≈ 0.33, squats/sit-to-stands ≈ 0.21, sit-ups ≈ 0.25 MET-min per rep, holds 3.8 MET) comes off the cardio. Reps cost far less than walking, so cardio gets shorter but never disappears.
+- Indoor minutes never count as km (boss/feat counters). "Back to the walk" restores the km walked before the swap. A swapped day is a full Daily Quest claim (recorded in `substitutions`).
+
 ## 4. Streak, shields, Penalty Zone
 - A day **counts** if the Daily Quest was claimed **or** a Rest Day Pass was used.
 - On rollover, if the day did not count:

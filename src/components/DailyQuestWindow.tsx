@@ -8,6 +8,8 @@ import { Goal, PenaltyWarning, SystemWindow } from './SystemWindow';
 import { PortalRing } from './PortalRing';
 import { QuestRow } from './QuestRow';
 import { Button } from './Button';
+import { IndoorSwapSheet } from './IndoorSwapSheet';
+import { useState } from 'react';
 
 const CLAIM_LABEL = {
   incomplete: 'Complete all to claim', claimable: 'Claim rewards', claimed: 'Claimed ✓ — see you after 04:00',
@@ -24,6 +26,8 @@ export function DailyQuestWindow() {
   const firstOpen = items.find((i) => p[i.key] < i.target)?.key;
   const fromC = RANKS.indexOf(s.game.rank) >= RANKS.indexOf('C');
   const optional = s.game.rank === 'M';
+  const [swap, setSwap] = useState(false);
+  const swapped = !!p.walkSwap;
   return (
     <SystemWindow header="QUEST INFO" subtitle="Daily Quest: Preparation to Become Powerful has arrived." footer={optional ? 'The System is no longer needed. The quest is optional; your streak still counts.' : <PenaltyWarning />}>
       <div className="portal">
@@ -37,8 +41,12 @@ export function DailyQuestWindow() {
       <Goal />
       {items.map((it) => (
         <QuestRow key={it.key} label={it.label} value={p[it.key]} target={it.target} unit={it.unit} steps={stepsFor(it.unit)} selected={it.key === firstOpen}
-          altNote={it.substituted ? `${it.reason} — same target` : undefined} onAdd={(n) => void s.addCounter(it.key, n)} />
+          altNote={it.substituted ? (it.reason === 'walk swapped indoors' || it.reason?.endsWith('for the walk') ? it.reason : `${it.reason} — same target`) : undefined} onAdd={(n) => void s.addCounter(it.key, n)} />
       ))}
+      {!p.claimed && !p.excused && (
+        <Button variant="ghost" full small className="swap-link" onClick={() => setSwap(true)}>{swapped ? 'Change the indoor swap' : 'Staying in? Swap the walk for indoor work'}</Button>
+      )}
+      {swap && <IndoorSwapSheet open onClose={() => setSwap(false)} />}
       <Button variant="gold" full style={{ marginTop: 12 }} disabled={st !== 'claimable'} onClick={() => void s.claimDailyQuest()}>{CLAIM_LABEL[st]}</Button>
       <div className="hidden-q">
         {s.game.hiddenQuestDiscovered ? (

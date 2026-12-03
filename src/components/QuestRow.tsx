@@ -17,7 +17,7 @@ export function QuestRow({ label, value, target, unit, steps, onAdd, selected, a
       <span className="cbx" aria-hidden="true">{done && <Check size={14} />}</span>
       <div className="c-l">
         <span className="c-n">{label}</span>
-        <span className="c-v num" aria-label={`${label}: ${fmt(value, unit)} of ${target} ${unit}${done ? ', complete' : ''}`}>[{fmt(value, unit)}/{target}{unit === 'km' ? ' km' : unit === 'sec' ? 's' : ''}]</span>
+        <span className="c-v num" aria-label={`${label}: ${fmt(value, unit)} of ${target} ${unit}${done ? ', complete' : ''}`}>[{fmt(value, unit)}/{target}{unit === 'km' ? ' km' : unit === 'sec' ? 's' : unit === 'min' ? ' min' : ''}]</span>
         {altNote && <span className="c-alt">↺ {altNote}</span>}
         <div className="mini"><i style={{ width: `${pct * 100}%` }} /></div>
       </div>
