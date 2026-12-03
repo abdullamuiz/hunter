@@ -12,7 +12,10 @@ describe('dueAlert', () => {
     expect(dueAlert(at(22, 50), open, [])?.id).toBe('dq-final');
     expect(dueAlert(at(22, 10), open, ['dq-hour'])?.id).toBe('dq-evening');
   });
-  it('after midnight still counts as the same game day', () => expect(dueAlert(at(23, 59) + 2 * 3600_000, open, [])?.id).toBe('dq-final'));
+  it('the day ends at 23:59: after midnight the old alerts are gone', () => {
+    expect(dueAlert(at(23, 59), open, [])?.id).toBe('dq-final');
+    expect(dueAlert(at(23, 59) + 2 * 3600_000, open, [])).toBeNull();
+  });
   it('silent once claimed', () => expect(dueAlert(at(22), { ...open, claimed: true }, [])).toBeNull());
   it('penalty zone alerts replace the morning quest alert', () => {
     expect(dueAlert(at(8, 5), { ...open, penaltyActive: true }, [])?.id).toBe('pz-open');

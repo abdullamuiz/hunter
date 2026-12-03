@@ -10,6 +10,7 @@ import { BaselineModeStep, BaselineStep, QuestSetupStep } from './AssessmentStep
 import { HunterPick } from './HunterPick';
 import { ProfileStep } from './ProfileStep';
 import { FormStep } from './FormStep';
+import { CommitStep } from './CommitStep';
 import { GoalStep } from './survey/GoalStep';
 import { BodyStep } from './survey/BodyStep';
 import { ActivityStep } from './survey/ActivityStep';
@@ -20,7 +21,7 @@ import { WellnessStep } from './survey/WellnessStep';
 import { PpCheckStep, ppCapacity } from './survey/PpCheckStep';
 
 export type StepId = 'register' | 'sex' | 'goal' | 'body' | 'activity' | 'lifestyle' | 'food' | 'lifeStage' | 'profile' | 'health' | 'wellness'
-  | 'form' | 'why' | 'setup' | 'baseMode' | 'baseline' | 'questSetup' | 'ppCheck' | 'ready';
+  | 'form' | 'why' | 'setup' | 'commit' | 'baseMode' | 'baseline' | 'questSetup' | 'ppCheck' | 'ready';
 
 export const STEPS: Record<StepId, { title: string; sub: string }> = {
   register: { title: 'SYSTEM ALERT', sub: 'You have been chosen' },
@@ -37,6 +38,7 @@ export const STEPS: Record<StepId, { title: string; sub: string }> = {
   form: { title: 'YOUR FORM', sub: 'The System has found you' },
   why: { title: 'YOUR WHY', sub: 'Why and the Bad Ending' },
   setup: { title: 'SETUP', sub: 'Frame and equipment' },
+  commit: { title: 'YOUR QUEST DAYS', sub: 'Commit to your week' },
   baseMode: { title: 'HUNTER ASSESSMENT', sub: 'Home or gym' },
   baseline: { title: 'BASELINE CIRCUIT', sub: '20 minutes, as many rounds as you can' },
   questSetup: { title: 'YOUR DAILY QUEST', sub: 'Home or gym routine' },
@@ -48,7 +50,7 @@ export function stepList(d: OnboardingData): StepId[] {
   const stage = d.sex === 'female' ? d.survey?.lifeStage ?? 'none' : 'none';
   const tests: StepId[] = stage === 'pregnant' ? [] : stage === 'postpartum' ? ['ppCheck'] : ['baseMode', 'baseline', 'questSetup'];
   return ['register', 'sex', 'goal', 'body', 'activity', 'lifestyle', 'food', ...(d.sex === 'female' ? ['lifeStage' as const] : []),
-    'profile', 'health', 'wellness', 'form', 'why', 'setup', ...tests, 'ready'];
+    'profile', 'health', 'wellness', 'form', 'why', 'setup', 'commit', ...tests, 'ready'];
 }
 
 const ok = (n: number, lo: number, hi: number) => Number.isFinite(n) && n >= lo && n <= hi;
@@ -59,6 +61,7 @@ export function stepValid(id: StepId, d: OnboardingData, today: string, ppMonths
     case 'goal': case 'body': case 'activity': case 'lifestyle': case 'food': return !!a && surveyPageReady[id](a);
     case 'lifeStage': return !!a && ppReady(a.lifeStage, d.postpartum, ppMonths);
     case 'profile': return ok(d.heightCm, 120, 230) && ok(d.startWeightKg, 30, 300) && ok(d.goalWeightKg, 30, 300) && ok(d.startWaistCm, 40, 250) && ok(d.age, 13, 100);
+    case 'commit': return (d.questDays?.length ?? 0) >= 3;
     case 'baseMode': return !!d.baseline;
     case 'questSetup': return d.training?.mode !== 'gym' || routineReady(d.training.routine);
     case 'ppCheck': return checkReady(d.postpartum?.check ?? emptyCheck(), ppCapacity(d, today));
@@ -84,6 +87,7 @@ export function stepBody(id: StepId, p: StepProps, h: FlowHandlers): ReactNode {
     case 'form': return <FormStep {...p} />;
     case 'why': return <WhyStep {...p} />;
     case 'setup': return <SetupStep {...p} />;
+    case 'commit': return <CommitStep {...p} />;
     case 'baseMode': return <BaselineModeStep {...p} />;
     case 'baseline': return <BaselineStep {...p} />;
     case 'questSetup': return <QuestSetupStep {...p} />;

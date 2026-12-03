@@ -17,6 +17,8 @@ export interface MealActions {
   eatMeal: (mealId: string) => Promise<void>;
   undoEat: (mealId: string) => Promise<void>;
   claimOnPlan: () => Promise<void>;
+  /** Honest log: "I ate off plan today". Never costs XP by itself; 4 days in a row open the Penalty Zone (a walk). */
+  setOffPlan: (on: boolean) => Promise<void>;
   /** Weekly check: last week's on-plan days → Reward Meal token. Safe to call often. */
   settleMealRewards: () => Promise<void>;
   addStarterDish: (name: string, foods: string[]) => Promise<boolean>;
@@ -133,6 +135,19 @@ export function mealActions(get: GetFn, set: SetFn): MealActions {
         w.today.xpAwarded['nutrition:day'] = 0;
         w.today.xpAwarded['meal:nday'] = 0;
         w.game.counters.nutritionDays += 1;
+      }
+      await s.commit(w);
+    },
+
+    setOffPlan: async (on) => {
+      const s = get();
+      if (!!s.today.offPlan === on) return;
+      const w = start();
+      w.today.offPlan = on || undefined;
+      // Off plan and "only what I planned" can't both be true: the on-plan claim is undone (its XP only).
+      if (on && s.today.onPlan) {
+        w.today.onPlan = false;
+        reverse(w, 'meal:onplan');
       }
       await s.commit(w);
     },

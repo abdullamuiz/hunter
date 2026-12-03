@@ -8,23 +8,22 @@ import {
 const mv = (iso: string) => Date.parse(iso + '+05:00');
 
 describe('time', () => {
-  it('03:59 belongs to the previous game day', () => {
-    expect(gameDayKey(mv('2026-12-03T03:59:59'))).toBe('2026-12-02');
-  });
-  it('04:00 starts the new game day', () => {
-    expect(gameDayKey(mv('2026-12-03T04:00:00'))).toBe('2026-12-03');
+  it('23:59 belongs to the day, 00:00 starts the next one', () => {
+    expect(gameDayKey(mv('2026-12-02T23:59:59'))).toBe('2026-12-02');
+    expect(gameDayKey(mv('2026-12-03T00:00:00'))).toBe('2026-12-03');
+    expect(gameDayKey(mv('2026-12-03T03:59:59'))).toBe('2026-12-03');
   });
   it('late evening stays on the same game day', () => {
     expect(gameDayKey(mv('2026-12-02T23:30:00'))).toBe('2026-12-02');
   });
   it('zonedToUtc round-trips the local clock', () => {
     expect(zonedToUtc('2026-12-02', 4)).toBe(mv('2026-12-02T04:00:00'));
-    expect(gameDayStart('2026-12-02')).toBe(mv('2026-12-02T04:00:00'));
+    expect(gameDayStart('2026-12-02')).toBe(mv('2026-12-02T00:00:00'));
   });
   it('next reset and countdown', () => {
     const now = mv('2026-12-02T22:00:00');
-    expect(nextResetMs(now)).toBe(mv('2026-12-03T04:00:00'));
-    expect(msToReset(now)).toBe(6 * 3600_000);
+    expect(nextResetMs(now)).toBe(mv('2026-12-03T00:00:00'));
+    expect(msToReset(now)).toBe(2 * 3600_000);
   });
   it('addDays / diffDays cross month boundaries', () => {
     expect(addDays('2026-12-31', 1)).toBe('2027-01-01');
@@ -36,9 +35,9 @@ describe('time', () => {
     expect(weekKeyOfDay('2026-12-11')).toBe('2026-12-05'); // Friday
     expect(weekKeyOfDay('2026-12-12')).toBe('2026-12-12');
   });
-  it('Saturday 03:59 is still last week', () => {
-    expect(weekKey(mv('2026-12-12T03:59:00'))).toBe('2026-12-05');
-    expect(weekKey(mv('2026-12-12T04:00:00'))).toBe('2026-12-12');
+  it('Friday 23:59 is still last week; Saturday 00:00 starts the new one', () => {
+    expect(weekKey(mv('2026-12-11T23:59:00'))).toBe('2026-12-05');
+    expect(weekKey(mv('2026-12-12T00:00:00'))).toBe('2026-12-12');
   });
   it('cut-off and eating window helpers', () => {
     expect(hhmmToMin('20:00')).toBe(1200);

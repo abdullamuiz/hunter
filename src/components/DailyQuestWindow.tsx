@@ -3,7 +3,7 @@ import { useNow } from '@/lib/hooks';
 import { claimState, dqSetRank, overallPct, stepsFor } from '@/engine/dailyQuest';
 import { formatHms, msToReset } from '@/engine/time';
 import { RANKS } from '@/data';
-import { activeRoutine, dqItems, inRecovery, questWhere } from '@/store/selectors';
+import { activeRoutine, commitmentInfo, dqItems, inRecovery, questWhere } from '@/store/selectors';
 import { Segmented } from './Segmented';
 import { Goal, PenaltyWarning, SystemWindow } from './SystemWindow';
 import { PortalRing } from './PortalRing';
@@ -15,7 +15,7 @@ import { SessionBar } from './quest/SessionBar';
 import { useState } from 'react';
 
 const CLAIM_LABEL = {
-  incomplete: 'Complete all to claim', claimable: 'Claim rewards', claimed: 'Claimed ✓ — see you after 04:00',
+  incomplete: 'Complete all to claim', claimable: 'Claim rewards', claimed: 'Claimed ✓ — see you after midnight',
   locked: 'Locked — survive the Penalty Zone', excused: 'Rest Day Pass used',
 } as const;
 
@@ -28,7 +28,8 @@ export function DailyQuestWindow() {
   const st = claimState(p, items, s.today.penalty.active);
   const firstOpen = items.find((i) => p[i.key] < i.target)?.key;
   const fromC = RANKS.indexOf(s.game.rank) >= RANKS.indexOf('C');
-  const optional = s.game.rank === 'M';
+  const restDay = !commitmentInfo(s.snapshot()).questToday;
+  const optional = s.game.rank === 'M' || restDay;
   const [swap, setSwap] = useState(false);
   const [help, setHelp] = useState<string | null>(null);
   const swapped = !!p.walkSwap;
@@ -37,11 +38,11 @@ export function DailyQuestWindow() {
   // Pregnancy and postpartum recovery: a gentle set with no indoor swap (the walk is already the gentle option).
   const recovery = inRecovery(s.profile, s.today.date);
   return (
-    <SystemWindow header="QUEST INFO" subtitle="Daily Quest: Preparation to Become Powerful has arrived." footer={optional ? 'The System is no longer needed. The quest is optional; your streak still counts.' : <PenaltyWarning />}>
+    <SystemWindow header="QUEST INFO" subtitle="Daily Quest: Preparation to Become Powerful has arrived." footer={restDay ? 'Rest day: not one of your committed days. Train if you like for XP; nothing is lost if you rest.' : optional ? 'The System is no longer needed. The quest is optional; your streak still counts.' : <PenaltyWarning />}>
       <div className="portal">
         <PortalRing pct={pct} big={`${Math.round(pct * 100)}%`} small={`RESET ${formatHms(msToReset(t))}`} label="Daily Quest progress" />
         <div className="dq-head">
-          <div className="dq-name">Daily Quest</div>
+          <div className="dq-name">{restDay ? 'Rest day' : 'Daily Quest'}</div>
           <div className="dq-meta">{recovery ? 'Gentle recovery set' : `${dqSetRank(s.game.rank)}-Rank ${where === 'gym' ? 'gym' : 'home'} set`} · counts all day</div>
           <div className="dq-meta">Reward: Recovery · +3 stat pts · Loot box</div>
         </div>

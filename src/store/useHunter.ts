@@ -12,7 +12,8 @@ import { isDungeonBreak } from '@/engine/gates';
 import { now } from '@/lib/clock';
 import { RANKS } from '@/data';
 import type { RunState } from '@/lib/gateRun';
-import { avgs, inRecovery, journey, kneePainNow, rankInputs, type Snapshot } from './selectors';
+import { avgs, inRecovery, journey, kneePainNow, menuRuleFor, rankInputs, type Snapshot } from './selectors';
+import { gatesOpen, questDaysOf } from '@/engine/commitment';
 import { addGold, award, begin, type Work } from './work';
 import { emptyKv, type DataState, type KvState, type Toast } from './types';
 import { questActions, type QuestActions } from './actions/quest';
@@ -178,6 +179,7 @@ export const useHunter = create<HunterState>()((set, get) => {
       const r = engineRollover({
         game: s.game, habits: s.habits, days, now: t, trainingDays: s.settings.trainingDays, kneePain: kneePainNow(s.snapshot()),
         jointHotSwollen: false, gentle: inRecovery(s.profile, today),
+        questDays: questDaysOf(s.settings), menuRule: menuRuleFor(s.profile),
       });
       if (!r.changed && s.today.date === today) return;
       const kv: KvState = { ...s.kv };
@@ -195,13 +197,15 @@ export const useHunter = create<HunterState>()((set, get) => {
           else w.toasts.push({ text: `Redemption: one Penalty Mark cleared. ${e.count} left.`, tone: 'teal' });
         }
         if (e.type === 'sealExpired') w.toasts.push({ text: `${e.lost} sealed gold crumbled (older than 7 days).`, tone: 'red' });
+        if (e.type === 'penalty' && e.reason === 'menu') w.overlays.push({ kind: 'message', title: 'MENU DEVIATION', body: "Four off-plan days in a row. The Penalty Zone is open today: a 15-minute walk, never less food. Eat your planned meals as normal. Logging honestly is always right." });
+        if (e.type === 'gatesUnlocked') w.overlays.push({ kind: 'message', title: 'GATES UNLOCKED', body: 'Fourteen days kept and 1,500 XP earned. The Gates are open. Enter your first one from the Gates tab.' });
         if (e.type === 'faded') w.toasts.push({ text: `${habitName(e.habitId)} has faded. Build it back, one day at a time.`, tone: 'violet' });
       }
       const clearDays = s.sessions.filter((x) => x.rewarded).map((x) => x.date);
       if (s.profile.onboardingDone)
         for (const f of r.finalized) {
           const d = addDays(f, -1);
-          if (d >= s.game.programStartDate && !inRecovery(s.profile, d) && s.settings.trainingDays.includes(weekdayOfKey(d)) && isDungeonBreak(d, clearDays)) {
+          if (d >= s.game.programStartDate && gatesOpen(w.game) && !inRecovery(s.profile, d) && s.settings.trainingDays.includes(weekdayOfKey(d)) && isDungeonBreak(d, clearDays)) {
             kv.dungeonBreaks += 1;
             kv.raidHealed += 15;
           }

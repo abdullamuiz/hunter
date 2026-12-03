@@ -23,10 +23,10 @@ function run(game: GameState, days: Record<string, DayLog>, iso: string, knee = 
 describe('rollover', () => {
   const g0 = { ...initialGame('2026-12-02'), streak: 5, bestStreak: 5, shields: 1 };
 
-  it('03:59 does not roll over; 04:00 does', () => {
+  it('23:59 does not roll over; 00:00 does', () => {
     const days = { '2026-12-02': day('2026-12-02') };
-    expect(run(g0, days, '2026-12-03T03:59:00').finalized).toEqual([]);
-    expect(run(g0, days, '2026-12-03T04:00:00').finalized).toEqual(['2026-12-02']);
+    expect(run(g0, days, '2026-12-02T23:59:00').finalized).toEqual([]);
+    expect(run(g0, days, '2026-12-03T00:00:00').finalized).toEqual(['2026-12-02']);
   });
 
   it('a claimed day keeps the streak and opens no penalty', () => {

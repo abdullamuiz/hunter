@@ -8,6 +8,8 @@ import { DoubleDungeonCard } from '@/components/gate/DoubleDungeonCard';
 import { gateSections, jobChangeState, missionsFor } from '@/lib/gateView';
 import { newRun } from '@/lib/gateRun';
 import { findGate } from '@/engine/gates';
+import { gatesOpen } from '@/engine/commitment';
+import { GatesSealed } from '@/components/gate/GatesSealed';
 import { inRecovery, programInfo } from '@/store/selectors';
 import { navigate } from '@/lib/router';
 import { Button } from '@/components/Button';
@@ -28,6 +30,7 @@ export function GatesScreen() {
       </SystemWindow>
     );
   }
+  if (!gatesOpen(s.game)) return <GatesSealed />;
   const sec = gateSections(s);
   const prog = programInfo(s.snapshot());
   const job = jobChangeState(s);

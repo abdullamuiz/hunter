@@ -21,6 +21,7 @@ export function initialGame(dayKey: string): GameState {
     counters: emptyCounters(), prs: {}, titles: [],
     weeklyXp: { weekKey: weekKeyOfDay(dayKey), xp: 0, gates: 0, quests: 0 },
     lastRolloverDay: dayKey,
+    gatesUnlocked: false, cleanRun: { count: 0 }, menuRun: 0,
   };
 }
 

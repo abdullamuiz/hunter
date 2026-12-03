@@ -117,7 +117,7 @@ export function ReadyStep({ onPhoto, count }: { onPhoto: (pose: string, f: File)
 
 export function HowStep() {
   const rows = [
-    { Icon: ShieldCheck, t: 'Daily Quest', d: 'Four counters every day. Claim before 04:00 or enter the Penalty Zone.' },
+    { Icon: ShieldCheck, t: 'Daily Quest', d: 'Four counters every day. Claim before midnight or enter the Penalty Zone.' },
     { Icon: Target, t: 'Gates', d: 'Every workout is a gate across the atolls.' },
     { Icon: WaterDrop, t: 'Vitals', d: 'Water and safe fasting (Stealth Mode) earn XP.' },
     { Icon: TrendingUp, t: 'Rank up for real', d: 'Rank only moves with real results — weight, waist, strength, streak.' },

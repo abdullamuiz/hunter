@@ -50,7 +50,7 @@ export function LiveGuild({ uid, gid, onLeft }: { uid: string; gid: string; onLe
     <>
       <GuildHeader name={b.guild.name} members={b.guild.memberUids.length} gm={names[b.guild.ownerUid] ?? '—'} code={b.guild.inviteCode}
         onShare={() => void shareInvite('Hunter Protocol', `Join my guild "${b.guild.name}" with code ${b.guild.inviteCode}`, `${location.origin}/join/${b.guild.inviteCode}`).then((r) => r === 'copied' && s.toast('Invite copied', 'teal'))} />
-      <RaidWindow boss={raidBossFor(wk)} view={raidState(b.guild.memberUids.length, damage)} myDamage={dmg} resetLabel={`resets Sat 04:00 · ${hrsToReset} h today`} />
+      <RaidWindow boss={raidBossFor(wk)} view={raidState(b.guild.memberUids.length, damage)} myDamage={dmg} resetLabel={`resets Sat 00:00 · ${hrsToReset} h today`} />
       <Leaderboard rows={rows} metric={metric} onMetric={setMetric} nudged={nudged}
         onNudge={canNudge(nowMin, false, false) ? (r) => { setNudged([...nudged, r.uid]); void g().then((m) => m.postFeed(gid, uid, 'nudge', `⚔️ The gate is closing, ${r.name}`, r.uid)); } : undefined} />
       {duel && rival ? (

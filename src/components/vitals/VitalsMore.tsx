@@ -1,11 +1,6 @@
 import { useHunter } from '@/store/useHunter';
 import { SystemWindow, SysLines } from '@/components/SystemWindow';
-import { ProgressBar } from '@/components/ProgressBar';
 import { Button } from '@/components/Button';
-import { Segmented } from '@/components/Segmented';
-import { TickRow } from '@/components/SideQuests';
-import { QUESTS } from '@/data';
-import { hydroStatus, litres, maxCups } from '@/engine/hydration';
 import { fastHours, MIN_CUPS } from '@/engine/fasting';
 import { localHHMM } from '@/engine/time';
 import { buildHydrationIcs, buildQuestIcs, downloadText } from '@/lib/ics';
@@ -13,12 +8,11 @@ import { QUEST_ALERTS } from '@/lib/questAlerts';
 import { requestNotifications } from '@/lib/reminders';
 import { todayCupTarget } from '@/store/selectors';
 import { now } from '@/lib/clock';
-import { MealSection } from '@/components/meals/Dishes';
 
-export function VitalsScreen() {
+/** The quieter vitals: XP rules, reminders (calendar files, notifications) and fasting history. */
+export function VitalsMore() {
   const s = useHunter();
   const target = todayCupTarget(s.snapshot());
-  const cups = s.today.cups;
   const exportIcs = () => {
     const rw = s.settings.hydroReminderWindow;
     downloadText('hunter-hydration.ics', buildHydrationIcs({ startDate: s.today.date, start: rw.start, end: rw.end, everyMin: s.settings.hydroReminderEveryMin, nowMs: now(), cupsTarget: target }));
@@ -31,40 +25,6 @@ export function VitalsScreen() {
   };
   return (
     <>
-      <SystemWindow tab="HYDRATION">
-        <div style={{ display: 'flex', alignItems: 'flex-end', gap: 12 }}>
-          <div>
-            <div className="disp c-cyan num" style={{ fontSize: 40, lineHeight: 1 }} aria-label={`${cups} cups`}>{cups}</div>
-            <div className="sub">/ {target} cups · {litres(target)} L</div>
-          </div>
-          <div style={{ flex: 1 }}>
-            <ProgressBar value={cups / target} label="Water progress" height={9} />
-            <div className="mono" style={{ fontSize: 11, color: 'var(--muted)', marginTop: 5 }}>{hydroStatus(cups, target)}{s.today.hydratedBuff ? ' · BUFF HYDRATED' : ''}</div>
-          </div>
-        </div>
-        <div className="cups" role="group" aria-label="Cups">
-          {Array.from({ length: Math.max(target, cups) }, (_, i) => (
-            <button key={i} type="button" className={`cup ${i < cups ? 'on' : ''}`} aria-label={i < cups ? `Cup ${i + 1} logged` : `Log cup ${i + 1}`} onClick={() => i >= cups && void s.addCup()} />
-          ))}
-        </div>
-        <div className="row">
-          <Button variant="primary" style={{ flex: 1 }} disabled={cups >= maxCups(target)} onClick={() => void s.addCup()}>+ Cup (250 ml)</Button>
-          <Button aria-label="Remove a cup" disabled={cups === 0} onClick={() => void s.removeCup()}>−</Button>
-        </div>
-        <div style={{ marginTop: 10 }}>
-          <Segmented label="Day type" value={s.today.trainingDay ? 'T' : 'R'} onChange={(v) => void s.setTrainingDay(v === 'T')}
-            options={[{ value: 'T', label: `Training day · ${s.settings.hydroTargetTraining}` }, { value: 'R', label: `Rest day · ${s.settings.hydroTargetRest}` }]} />
-        </div>
-      </SystemWindow>
-
-      <MealSection />
-
-      <SystemWindow tight label="Water ticks">
-        {QUESTS.vitals.map((q) => (
-          <TickRow key={q.id} id={q.id} label={q.label} detail={q.detail ?? (q.id === 'morning_500' ? 'First thing, before coffee' : undefined)} xp={q.xp} on={!!s.today.ticks[q.id]} onToggle={() => void s.toggleTick(q.id)} />
-        ))}
-      </SystemWindow>
-
       <SystemWindow tab="XP RULES" tabTone="v">
         <SysLines lines={[
           { tag: 'WATER', text: '+5 XP per cup up to target · +30 at target' },

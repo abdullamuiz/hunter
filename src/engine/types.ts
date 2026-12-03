@@ -5,6 +5,7 @@ import type { Postpartum } from './postpartum';
 import type { PlacementState } from './placement';
 import type { RankCheckState } from './rankCheck';
 import type { TrainMode, Training } from './gymQuest';
+import type { CleanRun, EscapeState, MissRecord } from './commitment';
 // Domain state shared by engine, db and stores (see docs/DATA_MODEL.md).
 import type { AttrId, Equipment, Rank } from '@/data';
 
@@ -67,6 +68,8 @@ export interface Settings {
   hydroReminderEveryMin: number;
   hydroReminderWindow: { start: string; end: string };
   notifications: boolean;
+  /** Committed Daily Quest days (0 = Sunday). Missing = every day. Other days are rest days. */
+  questDays?: number[];
 }
 
 export interface Counters {
@@ -102,6 +105,16 @@ export interface GameState {
   placement?: PlacementState;
   /** The 12-weekly Rank Check (missing = first one due 12 weeks after the program start). */
   rankCheck?: RankCheckState;
+  /** Penalty Escape Shields spent this week. */
+  escapes?: EscapeState;
+  /** The miss behind today's Penalty Zone, so an escape can turn it into a rest day. */
+  lastMiss?: MissRecord;
+  /** Days in a row with every committed quest day kept (gate unlock). */
+  cleanRun?: CleanRun;
+  /** Gates earned (14 kept days + 1,500 XP). Missing on older saves: see gatesOpen(). */
+  gatesUnlocked?: boolean;
+  /** Off-plan days in a row (menu-deviation rule). */
+  menuRun?: number;
 }
 
 import type { WalkSwap } from './indoorSwap';
@@ -117,7 +130,13 @@ export interface DailyQuestProgress {
   session?: QuestSession;
 }
 
-export interface PenaltyState { active: boolean; startedAt?: number; done: boolean; mode: 'walk' | 'mobility' }
+export interface PenaltyState {
+  active: boolean; startedAt?: number; done: boolean; mode: 'walk' | 'mobility';
+  /** Why it opened: a missed quest day (default) or 4 off-plan days in a row. */
+  reason?: 'quest' | 'menu';
+  /** Escaped with a Penalty Escape Shield (counts as rest, no rewards). */
+  escaped?: boolean;
+}
 
 export interface DayLog {
   date: string;
@@ -138,6 +157,8 @@ export interface DayLog {
   meals?: PlannedMeal[];
   /** "I ate only what I planned today" was claimed. */
   onPlan?: boolean;
+  /** Honest log: "I ate off plan today" (never punished by itself). */
+  offPlan?: boolean;
 }
 
 /** A dish the hunter built from the food list. */

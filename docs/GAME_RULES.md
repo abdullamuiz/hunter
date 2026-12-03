@@ -46,7 +46,7 @@ Levels: `xpToNext(level) = 400 + 100 × level`. Each level-up: +2 stat points. X
 - Placement = the **lower** of body and strength tier, **capped at C** (B+ needs time-proven results: 60-day streak, skills, phases). No XP, gold or stat points. Skip any time to start at E. Unfinished after 14 days → stays at the current rank.
 
 ## 3. Daily Quest: "Preparation to Become Powerful"
-Arrives every game day (reset **04:00 local**, Indian/Maldives). Cannot be declined. **Fixed per rank**; it never scales inside a rank, so it gets visibly easier as he gets stronger (habit becomes automatic). Steps up only on rank-up. Table in `data/daily_quest.json`:
+Arrives every game day (window **00:00–23:59 local**, Indian/Maldives; unfinished quests are judged at 23:59). Cannot be declined. **Fixed per rank**; it never scales inside a rank, so it gets visibly easier as he gets stronger (habit becomes automatic). Steps up only on rank-up. Table in `data/daily_quest.json`:
 
 | Rank | Push | Core | Legs | Engine |
 |---|---|---|---|---|
@@ -96,15 +96,19 @@ The Daily Quest can be timed as one session: Start → Rest/Resume → Finish (a
 Every quest row, Gate mission and recovery move has a how-to: an animated original mannequin (good form), red "avoid" animations for common faults, steps, cues, breathing, and stop signs.
 
 ## 4. Streak, shields, Penalty Zone
-- A day **counts** if the Daily Quest was claimed **or** a Rest Day Pass was used.
-- On rollover, if the day did not count:
+- **Committed quest days** (`engine/commitment.ts`, Settings → QUEST DAYS, onboarding step "YOUR QUEST DAYS"): the hunter commits to 3, 5, 6 or 7 days a week (at least 3; days can be picked). Only those days need the Daily Quest. Other days are **rest days**: no miss, no penalty, the streak and marks are untouched, and the gate run keeps going. Older saves without a choice = every day.
+- **Penalty Escape Shields:** 5 days → 1 a week, 6–7 days → 2, fewer → 0. Refill every Saturday 00:00. When the Penalty Zone is open the hunter may spend one instead of walking: the zone closes with **no rewards**, and the missed day becomes a rest day (streak and gate run restored; a streak shield used on that miss comes back). Separate from **streak shields** (earned by claims, max 2, used automatically on a miss).
+- **Menu deviation:** 4 honest "I ate off plan" days in a row → Penalty Zone the next day (the walk; never less food). A day with a Reward meal eaten is never off plan. Logging off plan never costs XP by itself. Off for pregnancy, postpartum/breastfeeding, an eating-disorder history and diabetes. An escape shield can close it.
+- **Gate unlock:** Gates stay sealed until **14 days in a row** with every committed quest day kept (rest and escaped days count) **and 1,500 total XP**. Once open they stay open. Hunters who cleared a gate or ranked above E before this rule keep them.
+- A quest day **counts** if the Daily Quest was claimed **or** a Rest Day Pass was used.
+- On rollover, if a quest day did not count:
   - If shields > 0 → consume 1 shield, streak frozen.
   - Else → streak resets to 0 ("Dungeon break").
   - Either way, **Penalty Zone** activates for the new day.
 - Two consecutive misses always break the streak, even with shields (shield can't cover back-to-back days).
 - **Penalty Zone:** Home turns red. Penalty Quest = **survive 15 min brisk walking** (timer; button enables at 00:00). Knee pain ≥ 4 or joint flag → **10 min seated mobility** instead. While active: Daily Quest claim is locked. On survival: +3 stat points + loot box + 40 XP, **no recovery** (no shield). Never food restriction, never extra-hard training, never shaming copy.
 - **Whole-app theme:** while the Penalty Zone is open the whole app turns crimson (`html[data-zone="penalty"]`); while a Penalty Mark is pending it keeps a red edge (`data-zone="marked"`).
-- **Penalty Marks** (`engine/marks.ts`): a Penalty Zone not survived by the 04:00 reset becomes **1 Penalty Mark** (max 3). The normal Daily Quest resumes the next day; the Penalty Zone does not chain.
+- **Penalty Marks** (`engine/marks.ts`): a Penalty Zone not survived by the 00:00 reset becomes **1 Penalty Mark** (max 3). The normal Daily Quest resumes the next day; the Penalty Zone does not chain.
   - While any mark is pending: **WEAKENED** debuff, all XP ×0.5 (after buffs). Gold earned is **sealed** (kept aside, not spendable).
   - Sealed gold is released when the **last** mark is cleared. Sealed gold older than **7 days** is lost.
   - **3 marks:** the Shop closes until one is cleared.

@@ -16,9 +16,19 @@ describe('Gates & session (RTL, fake timers)', () => {
   beforeEach(async () => {
     await freshStore('2026-12-05T09:00:00'); // Saturday = training day
     await S().completeOnboarding(onboarding);
+    useHunter.setState({ game: { ...S().game, gatesUnlocked: true } }); // earned (14 kept days + 1,500 XP)
     vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
   });
   afterEach(() => vi.useRealTimers());
+
+  it('a new hunter sees the Gates sealed with progress toward the unlock', () => {
+    useHunter.setState({ game: { ...S().game, gatesUnlocked: false, totalXp: 300, cleanRun: { count: 5 } } });
+    ui();
+    expect(screen.getByText('GATES SEALED')).toBeInTheDocument();
+    expect(screen.getByText(/Days kept in a row · 5 \/ 14/)).toBeInTheDocument();
+    expect(screen.getByText(/XP · 300 \/ 1,500/)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Enter Artificial Beach Gate' })).toBeNull();
+  });
 
   it('lists gates with sealed states', () => {
     ui();

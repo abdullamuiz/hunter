@@ -6,12 +6,12 @@ import { ProgressBar } from '@/components/ProgressBar';
 import { HPLogo } from '@/components/HPLogo';
 
 const NOTES = [
-  ['08:00', 'Daily Quest is live', 'E-Rank: 30 push-ups · 3 min plank · 40 sit-to-stands · 3 km walk. Reset 04:00.'],
+  ['08:00', 'Daily Quest is live', 'E-Rank: 30 push-ups · 3 min plank · 40 sit-to-stands · 3 km walk. Reset 00:00.'],
   ['20:00', 'Daily Quest · 4 hours left', '2 of 4 done. Walk 3 km and 40 sit-to-stands to clear it.'],
-  ['22:00', 'Warning: 1 hour before phone-off', 'Penalty Zone opens at 04:00 if the quest is not claimed. Quick finish ≈ 14 min.'],
+  ['22:00', 'Warning: 1 hour before phone-off', 'Penalty Zone opens at midnight if the quest is not claimed. Quick finish ≈ 14 min.'],
   ['22:45', 'Final warning', 'Claim now or the System opens the Penalty Zone at dawn.'],
   ['08:00', '⚠ PENALTY ZONE', 'Yesterday’s quest was not cleared. Survive 15 min of walking to return. Rewards are sealed until then.'],
-  ['20:00', 'Penalty Zone still open', 'Walk 15 min before 04:00 or it becomes a Penalty Mark (XP halved).'],
+  ['20:00', 'Penalty Zone still open', 'Walk 15 min before midnight or it becomes a Penalty Mark (XP halved).'],
 ];
 
 function Notifications() {

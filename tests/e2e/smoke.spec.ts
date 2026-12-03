@@ -58,6 +58,13 @@ test('full hunter loop', async ({ page }) => {
   await expect(page.getByText('Beginner', { exact: true })).toBeVisible();
   await shot(page, '01c-wellness');
   for (let i = 0; i < 4; i++) await next(); // wellness, form, why, setup
+  // Commit to quest days: 6 days earns 2 Penalty Escape Shields a week.
+  await expect(page.getByText('YOUR QUEST DAYS', { exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Continue', exact: true })).toBeDisabled();
+  await page.getByRole('group', { name: 'Days per week' }).getByRole('button', { name: '6 days' }).click();
+  await expect(page.getByText('Penalty Escape Shields a week')).toBeVisible();
+  await shot(page, '01d-commit');
+  await next();
   // Baseline: home or gym, then a 20-minute circuit built from moves that are safe for this body.
   await page.getByRole('radio', { name: /No equipment/ }).click();
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
@@ -116,8 +123,27 @@ test('full hunter loop', async ({ page }) => {
   await page.getByText('SESSION COMPLETE').scrollIntoViewIfNeeded();
   await shot(page, '04a-session-feedback');
 
-  // Gate session.
+  // A new hunter's Gates are sealed until 14 kept days and 1,500 XP.
   await page.getByRole('button', { name: 'Gates' }).click();
+  await expect(page.getByText('GATES SEALED', { exact: true })).toBeVisible();
+  await shot(page, '05a-gates-sealed');
+  // Fast-forward: mark the unlock as earned on this device, then reload.
+  await page.evaluate(() => new Promise<void>((res, rej) => {
+    const r = indexedDB.open('hunter-protocol');
+    r.onerror = () => rej(r.error);
+    r.onsuccess = () => {
+      const db = r.result;
+      const tx = db.transaction('game', 'readwrite');
+      const st = tx.objectStore('game');
+      const g = st.get('game');
+      g.onsuccess = () => { st.put({ ...g.result, gatesUnlocked: true }); };
+      tx.oncomplete = () => { db.close(); res(); };
+      tx.onerror = () => rej(tx.error);
+    };
+  }));
+  await page.reload();
+  await page.getByRole('button', { name: 'Gates' }).click();
+  await expect(page.getByRole('button', { name: 'Enter Artificial Beach Gate' })).toBeVisible();
   await shot(page, '05-gates');
   await page.getByRole('button', { name: 'Enter Artificial Beach Gate' }).click();
   await expect(page.getByText('GATE · E-RANK', { exact: true })).toBeVisible();
@@ -135,16 +161,20 @@ test('full hunter loop', async ({ page }) => {
   await expect(page.getByText('GATE CLEARED', { exact: true })).toBeVisible();
   while (await page.getByRole('button', { name: 'Continue' }).isVisible()) await page.getByRole('button', { name: 'Continue' }).click();
 
-  // Vitals: log a cup.
-  await page.getByRole('button', { name: 'Vitals' }).click();
+  // Meals tab.
+  await page.getByRole('button', { name: 'Meals', exact: true }).click();
+  await expect(page.getByText('MY DISHES', { exact: false }).first()).toBeVisible();
+  await shot(page, '07-meals');
+
+  // Hunter tab: the License on top, vitals inside. Log a cup there.
+  await page.getByRole('button', { name: 'Hunter', exact: true }).click();
+  await expect(page.getByRole('heading', { name: /HUNTER LICENSE/ })).toBeVisible();
+  await shot(page, '08-hunter');
   await page.getByRole('button', { name: '+ Cup (250 ml)' }).click();
   await expect(page.getByLabel('2 cups')).toBeVisible();
+  await page.getByLabel('2 cups').scrollIntoViewIfNeeded();
   await shot(page, '07-vitals');
-
-  // Hunter tab, then Shop from the License.
-  await page.getByRole('button', { name: 'Hunter', exact: true }).click();
-  await expect(page.getByText('◆ HUNTER LICENSE')).toBeVisible();
-  await shot(page, '08-hunter');
+  await page.evaluate(() => window.scrollTo(0, 0));
   await page.getByRole('button', { name: 'Open Hunter’s Shop' }).click();
   await expect(page.getByText("◆ HUNTER'S SHOP")).toBeVisible();
   await shot(page, '09-shop');
@@ -154,13 +184,11 @@ test('full hunter loop', async ({ page }) => {
   await expect(page.getByText('DEMO', { exact: true })).toBeVisible();
   await shot(page, '10-guild-demo');
 
-  // Quick settings: the corner handle opens appearance and links to the rest.
-  await page.getByRole('button', { name: 'Quick settings' }).click();
-  const qs = page.getByRole('dialog', { name: 'QUICK SETTINGS' });
-  await qs.getByRole('button', { name: 'Light', exact: true }).click();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  await shot(page, '11-quick-settings');
-  await qs.getByRole('button', { name: /^All settings/ }).click();
+  // Settings sits in the bottom bar: appearance first.
+  await page.getByRole('button', { name: 'Settings', exact: true }).click();
   await expect(page).toHaveURL(/\/settings$/);
+  await page.getByRole('button', { name: 'Light', exact: true }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await shot(page, '11-settings');
   expect(errors).toEqual([]);
 });

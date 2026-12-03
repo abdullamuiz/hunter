@@ -34,7 +34,7 @@ export function DemoGuild() {
   return (
     <>
       <GuildHeader name="Reef Raiders" members={5} gm={me.name} code="REEF7Q" demo onShare={() => void shareInvite('Hunter Protocol', 'Join my guild "Reef Raiders" with code REEF7Q', `${location.origin}/join/REEF7Q`).then((r) => s.toast(r === 'copied' ? 'Invite copied (demo)' : r === 'shared' ? 'Invite shared (demo)' : 'Code: REEF7Q', 'teal'))} />
-      <RaidWindow boss={raidBossFor(wk)} view={raidState(5, dmg, s.kv.raidHealed)} myDamage={dmg[me.name]} resetLabel="resets Sat 04:00" />
+      <RaidWindow boss={raidBossFor(wk)} view={raidState(5, dmg, s.kv.raidHealed)} myDamage={dmg[me.name]} resetLabel="resets Sat 00:00" />
       <Leaderboard rows={[...FRIENDS, me]} metric={metric} onMetric={setMetric} nudged={nudged}
         onNudge={(r) => { setNudged([...nudged, r.uid]); s.toast(`Nudge sent: "The gate is closing" → ${r.name} (demo)`, 'cyan'); }} />
       <DuelCard me={me.name} rival="Nash" myScore={me.quests} rivalScore={3} day={3} metricLabel="Daily Quests claimed" />
