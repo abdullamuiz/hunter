@@ -45,14 +45,14 @@ export function sealGold(m: Marks, gold: number, day: string): Marks {
  * - Otherwise, while marked: a claimed day counts towards redemption (3 in a row clears a mark); a miss resets it.
  * - Sealed gold older than SEAL_DAYS is lost.
  */
-export function finalizeMarksDay(m0: Marks | undefined, day: string, o: { counted: boolean; penaltyUnsurvived: boolean }): { marks: Marks; released: number; events: MarkEvent[] } {
+export function finalizeMarksDay(m0: Marks | undefined, day: string, o: { counted: boolean; penaltyUnsurvived: boolean; rest?: boolean }): { marks: Marks; released: number; events: MarkEvent[] } {
   let m = m0 ?? emptyMarks();
   let released = 0;
   const events: MarkEvent[] = [];
   if (o.penaltyUnsurvived) {
     m = { ...m, count: Math.min(MAX_MARKS, m.count + 1), redemption: 0 };
     events.push({ type: 'mark', day, count: m.count });
-  } else if (m.count > 0) {
+  } else if (m.count > 0 && !o.rest) {
     if (o.counted) {
       m = { ...m, redemption: m.redemption + 1 };
       if (m.redemption >= REDEMPTION_DAYS) {

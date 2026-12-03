@@ -13,6 +13,8 @@ import { validateBackup, type Backup } from '@/lib/backup';
 import { navigate } from '@/lib/router';
 import { useCloud } from '@/cloud/state';
 import { ThemePicker } from '@/components/ThemeSwitch';
+import { CommitPicker } from '@/components/settings/CommitPicker';
+import { questDaysOf } from '@/engine/commitment';
 import type { Settings } from '@/engine/types';
 
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -63,8 +65,11 @@ export function SettingsScreen() {
       <SystemWindow tab="APPEARANCE">
         <ThemePicker inSettings />
       </SystemWindow>
+      <SystemWindow tab="QUEST DAYS · COMMITMENT">
+        <CommitPicker value={questDaysOf(st)} onChange={(d) => set({ questDays: d })} />
+      </SystemWindow>
       <SystemWindow tab="SCHEDULE">
-        <div className="fld"><span className="fl">Training days</span>
+        <div className="fld"><span className="fl">Gate training days</span>
           <div className="row">{DAYS.map((d, i) => (
             <button key={d} type="button" className="chip" style={{ minHeight: 44, minWidth: 44 }} aria-pressed={st.trainingDays.includes(i)}
               onClick={() => set({ trainingDays: st.trainingDays.includes(i) ? st.trainingDays.filter((x) => x !== i) : [...st.trainingDays, i].sort() })}>

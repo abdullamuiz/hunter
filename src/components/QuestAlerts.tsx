@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useHunter } from '@/store/useHunter';
 import { markCount } from '@/engine/marks';
 import { notify } from '@/lib/reminders';
+import { commitmentInfo } from '@/store/selectors';
 import { dueAlert, type QuestAlert } from '@/lib/questAlerts';
 import { Button } from './Button';
 
@@ -41,6 +42,9 @@ export function QuestAlerts() {
   useEffect(() => {
     const st = useHunter.getState();
     if (!st.profile.onboardingDone) return;
+    // Rest days (not a committed quest day): no quest warnings, only an open Penalty Zone can alert.
+    const rest = !commitmentInfo(st.snapshot()).questToday && !pen.active;
+    if (rest) return;
     const a = dueAlert(now, { claimed: dq.claimed, excused: dq.excused, penaltyActive: pen.active, penaltyDone: pen.done, marks }, shownFor(day));
     if (!a) return;
     markShown(day, a.id);

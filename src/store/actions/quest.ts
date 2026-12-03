@@ -12,7 +12,8 @@ import { now, rng } from '@/lib/clock';
 import { endSession } from '@/engine/questSession';
 import type { JournalEntry } from '@/engine/types';
 import { SYSTEM } from '@/data';
-import { baseDqItems, dqItems, inRecovery, kneePainNow, mults, questWhere, weekKeyNow } from '../selectors';
+import { escapeGame } from '@/engine/commitment';
+import { baseDqItems, commitmentInfo, dqItems, inRecovery, kneePainNow, mults, questWhere, weekKeyNow } from '../selectors';
 import type { TrainMode } from '@/engine/gymQuest';
 import { planSwap, type SwapKey } from '@/engine/indoorSwap';
 import { addGold, applyLoot, award, begin, reverse, type Work } from '../work';
@@ -27,6 +28,8 @@ export interface QuestActions {
   setQuestWhere: (where: TrainMode) => Promise<void>;
   enterPenalty: () => Promise<void>;
   survivePenalty: () => Promise<boolean>;
+  /** Spend a Penalty Escape Shield: today's Penalty Zone closes and the missed day counts as rest. */
+  escapePenalty: () => Promise<boolean>;
   toggleTick: (id: string) => Promise<void>;
   setJointFlag: (on: boolean) => Promise<void>;
   saveJournal: (j: Omit<JournalEntry, 'date'>) => Promise<void>;
@@ -151,6 +154,21 @@ export function questActions(get: GetFn, _set: SetFn): QuestActions {
       const w = begin(s);
       w.today.penalty = startPenalty(w.today.penalty, now());
       await s.commit(w);
+    },
+
+    escapePenalty: async () => {
+      const s = get();
+      const p = s.today.penalty;
+      if (!p.active || p.done) return false;
+      const c = commitmentInfo(s.snapshot());
+      const g = escapeGame(s.game, weekKeyNow(s.snapshot()), c.allowance);
+      if (!g) return false;
+      const w = begin(s);
+      w.game = { ...g, counters: { ...g.counters } };
+      w.today.penalty = { ...p, active: false, done: true, escaped: true };
+      w.toasts.push({ text: `Escape shield used. Yesterday counts as a rest day. ${c.left - 1} left this week.`, tone: 'teal' });
+      await s.commit(w);
+      return true;
     },
 
     survivePenalty: async () => {

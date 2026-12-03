@@ -31,6 +31,8 @@ export interface OnboardingData {
   /** Onboarding survey answers and, after childbirth, the recovery program. */
   survey?: SurveyAnswers;
   postpartum?: Postpartum;
+  /** Committed Daily Quest days (0 = Sunday). */
+  questDays?: number[];
 }
 
 export interface ProfileActions {
@@ -79,6 +81,7 @@ export function profileActions(get: GetFn, set: SetFn): ProfileActions {
       if (fresh && est !== 'E') w.game = { ...w.game, placement: { status: 'trial', startDay: day, estimate: est } };
       set({ profile, skills });
       await get().commit(w);
+      if (d.questDays && d.questDays.length >= 3) await get().updateSettings({ questDays: [...d.questDays] });
       // First run: start the schedule from the survey (usual meal times, water habit). Re-runs keep custom settings.
       if (fresh && d.survey) {
         const win = eatWindowFrom(d.survey);

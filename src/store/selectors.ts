@@ -1,3 +1,4 @@
+import { escapeAllowance, escapesLeft, isQuestDay, menuRuleOn, questDaysOf } from '@/engine/commitment';
 import { applyVariants } from '@/engine/questSession';
 // Derived values computed from store state via engine functions only.
 import { withSwap } from '@/engine/indoorSwap';
@@ -175,4 +176,16 @@ export function kcalTarget(p: Snapshot['profile'], kg: number): number {
   const base = goalCalories(p.goalType, kg, p.heightCm, p.age, p.sex, p.activityFactor);
   if (p.survey?.lifeStage !== 'postpartum' || !p.postpartum?.breastfeeding) return base;
   return ppCalories(maintenance(kg, p.heightCm, p.age, p.sex, p.activityFactor), p.goalType, true);
+}
+
+/** Committed quest days and this week's Penalty Escape Shields. */
+export function commitmentInfo(s: Pick<Snapshot, 'settings' | 'game' | 'now' | 'profile'>) {
+  const days = questDaysOf(s.settings);
+  const allowance = escapeAllowance(days.length);
+  return { days, allowance, left: escapesLeft(s.game.escapes, weekKeyNow(s), allowance), questToday: isQuestDay(days, todayKey(s)) };
+}
+
+/** The menu rule (4 off-plan days → Penalty Zone) is off for pregnancy, postpartum, breastfeeding and food-sensitive flags. */
+export function menuRuleFor(p: Pick<Profile, 'survey' | 'healthFlags'>): boolean {
+  return menuRuleOn({ lifeStage: p.survey?.lifeStage, eatingHistory: p.healthFlags.eatingHistory, diabetes: p.healthFlags.diabetes, pregnancy: p.healthFlags.pregnancy });
 }

@@ -1,5 +1,7 @@
 import { Goal, SystemWindow } from '@/components/SystemWindow';
 import { Button } from '@/components/Button';
+import { MENU_DEVIATION_DAYS } from '@/engine/commitment';
+import { menuRuleFor } from '@/store/selectors';
 import { countTreats, MAX_MEALS_PER_DAY, MEAL_XP, onPlanState, REWARD_DAYS, TREATS_PER_WEEK } from '@/engine/meals';
 import { weekKeyOfDay } from '@/engine/time';
 import { localHHMM } from '@/engine/time';
@@ -18,6 +20,7 @@ export function MealPlan({ onBuild }: { onBuild: () => void }) {
   const s = useHunter();
   const meals = s.today.meals ?? [];
   const dishes = s.kv.dishes ?? [];
+  const menuRule = menuRuleFor(s.profile);
   const st = onPlanState(meals, !!s.today.onPlan);
   const full = meals.length >= MAX_MEALS_PER_DAY;
   const week = weekKeyOfDay(s.today.date);
@@ -72,6 +75,10 @@ export function MealPlan({ onBuild }: { onBuild: () => void }) {
       )}
       <Button variant="gold" full style={{ marginTop: 14 }} disabled={st !== 'ready'} onClick={() => void s.claimOnPlan()}>{ON_PLAN_LABEL[st]}</Button>
       <p className="it-d center" style={{ marginTop: 6 }}>Honest check: tap only if nothing else was eaten today outside the plan.</p>
+      <Button full style={{ marginTop: 10 }} aria-pressed={!!s.today.offPlan} onClick={() => void s.setOffPlan(!s.today.offPlan)}>
+        {s.today.offPlan ? 'Logged: off plan today ✓ (tap to undo)' : 'I ate off plan today'}
+      </Button>
+      <p className="it-d center" style={{ marginTop: 6 }}>Honest logs never cost XP. {menuRule ? `${MENU_DEVIATION_DAYS} off-plan days in a row open the Penalty Zone (a 15-min walk, never less food). A Reward meal is never off plan.` : 'The off-plan rule is off for you: just log, no penalty.'}{menuRule && (s.game.menuRun ?? 0) > 0 ? ` Off-plan run: ${s.game.menuRun} day${s.game.menuRun === 1 ? '' : 's'} before today.` : ''}</p>
     </SystemWindow>
   );
 }

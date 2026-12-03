@@ -62,6 +62,8 @@ test('postpartum: clearance, custom baseline, recovery plan', async ({ page }) =
   await profile(page);
   await expect(page.getByText(/postpartum/i).first()).toBeVisible();
   for (let i = 0; i < 4; i++) await next(page); // wellness, form, why, setup
+  await page.getByRole('group', { name: 'Days per week' }).getByRole('button', { name: '5 days' }).click();
+  await next(page);
   await expect(page.getByText('RECOVERY CHECK', { exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Continue', exact: true })).toBeDisabled();
   await page.getByLabel('Glute bridges in 60 seconds', { exact: true }).fill('12');
@@ -99,6 +101,8 @@ test('pregnant: gentle quest, no tests, gates sealed', async ({ page }) => {
   await next(page);
   await profile(page);
   for (let i = 0; i < 4; i++) await next(page);
+  await page.getByRole('group', { name: 'Days per week' }).getByRole('button', { name: '7 days' }).click();
+  await next(page);
   // No baseline or quest setup: straight to the last page.
   await page.getByRole('button', { name: 'Enter the System' }).click();
   await expect(page.getByText('QUEST INFO', { exact: true })).toBeVisible();
@@ -118,6 +122,8 @@ test('pregnant: gentle quest, no tests, gates sealed', async ({ page }) => {
   await expect(page.getByText(/Status: healing time/)).toBeVisible();
   await pick(page, 'Life stage', 'None of these');
   await page.getByRole('button', { name: /Gates/ }).first().click();
-  await expect(page.getByText('GATES SEALED', { exact: true })).toHaveCount(0);
+  // Recovery no longer seals them; the normal 14-day unlock does (a brand-new hunter).
+  await expect(page.getByText(/Recovery comes first/)).toHaveCount(0);
+  await expect(page.getByText(/Prove the habit first/)).toBeVisible();
   expect(errors).toEqual([]);
 });

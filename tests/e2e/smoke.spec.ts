@@ -58,6 +58,13 @@ test('full hunter loop', async ({ page }) => {
   await expect(page.getByText('Beginner', { exact: true })).toBeVisible();
   await shot(page, '01c-wellness');
   for (let i = 0; i < 4; i++) await next(); // wellness, form, why, setup
+  // Commit to quest days: 6 days earns 2 Penalty Escape Shields a week.
+  await expect(page.getByText('YOUR QUEST DAYS', { exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Continue', exact: true })).toBeDisabled();
+  await page.getByRole('group', { name: 'Days per week' }).getByRole('button', { name: '6 days' }).click();
+  await expect(page.getByText('Penalty Escape Shields a week')).toBeVisible();
+  await shot(page, '01d-commit');
+  await next();
   // Baseline: home or gym, then a 20-minute circuit built from moves that are safe for this body.
   await page.getByRole('radio', { name: /No equipment/ }).click();
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
@@ -116,8 +123,27 @@ test('full hunter loop', async ({ page }) => {
   await page.getByText('SESSION COMPLETE').scrollIntoViewIfNeeded();
   await shot(page, '04a-session-feedback');
 
-  // Gate session.
+  // A new hunter's Gates are sealed until 14 kept days and 1,500 XP.
   await page.getByRole('button', { name: 'Gates' }).click();
+  await expect(page.getByText('GATES SEALED', { exact: true })).toBeVisible();
+  await shot(page, '05a-gates-sealed');
+  // Fast-forward: mark the unlock as earned on this device, then reload.
+  await page.evaluate(() => new Promise<void>((res, rej) => {
+    const r = indexedDB.open('hunter-protocol');
+    r.onerror = () => rej(r.error);
+    r.onsuccess = () => {
+      const db = r.result;
+      const tx = db.transaction('game', 'readwrite');
+      const st = tx.objectStore('game');
+      const g = st.get('game');
+      g.onsuccess = () => { st.put({ ...g.result, gatesUnlocked: true }); };
+      tx.oncomplete = () => { db.close(); res(); };
+      tx.onerror = () => rej(tx.error);
+    };
+  }));
+  await page.reload();
+  await page.getByRole('button', { name: 'Gates' }).click();
+  await expect(page.getByRole('button', { name: 'Enter Artificial Beach Gate' })).toBeVisible();
   await shot(page, '05-gates');
   await page.getByRole('button', { name: 'Enter Artificial Beach Gate' }).click();
   await expect(page.getByText('GATE · E-RANK', { exact: true })).toBeVisible();

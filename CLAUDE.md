@@ -13,7 +13,7 @@ User: 35, male, 160 cm (5'3"), Malé, Maldives. Start: 86 kg, ~35.5% body fat, v
 ## Non-negotiables
 1. **Health guardrails override game rules.** Never reward what a guardrail flags.
 2. **Ranks come from real outcomes** (7-day avg weight, waist, strength steps, streak, skills). XP/gold can't buy rank. The Shop never sells XP, stat points or stats.
-3. **Daily Quest is fixed per rank** (`daily_quest.json`), claim before 04:00 reset; missing it → Penalty Zone (15 min walk, never food restriction).
+3. **Daily Quest is fixed per rank** (`daily_quest.json`), the quest day runs 00:00–23:59 and only the hunter's committed quest days count (3/5/6/7 a week); missing one → Penalty Zone (15 min walk, never food restriction), escapable with a weekly Penalty Escape Shield (5 days → 1, 6–7 → 2). Gates open after 14 kept days in a row + 1,500 XP.
 4. **Local-first + Firebase.** Dexie (IndexedDB) is the device source of truth and the app works fully offline and signed-out (guest mode). Signing in (Google) syncs to Firestore and unlocks **Guilds** with friends (`docs/MULTIPLAYER.md`). No analytics.
 5. **Privacy: effort is public, the body stays private.** Weight, waist, scans, photos, health flags, journal, meal and fasting details live only under `users/{uid}/private` (owner-only rules). Friends see only the public hunter card. Never add a leaderboard on body metrics.
 6. **Every user is their own protagonist.** Guardrails read each user's own health flags; rank weight thresholds are % of each user's journey (see MULTIPLAYER.md §3). The app ships with no one's data: `profile.seed.json` is a blank profile (numbers 0, no flags); every hunter enters their own in onboarding and each account keeps its own data.
@@ -53,7 +53,7 @@ src/
 ```
 
 ## Time & schedule
-- Timezone `Indian/Maldives` (UTC+5). Game day resets **04:00**. Week starts Saturday.
+- Timezone `Indian/Maldives` (UTC+5). Game day resets **00:00** (quest window 00:00–23:59; owner decision 2026-12-03, was 04:00). The kitchen day still runs to 04:00 for an overnight fast. Week starts Saturday.
 - Work 13:00–21:00 (classes 16:00–20:00, Sun–Thu). Mornings free. Training default Sat/Mon/Wed 09:30.
 - Eating window 12:30–14:00, hard cut-off 20:00 (Stealth auto-starts then). Phone off 23:00.
 - Equipment default: chair + table, **no pull-up bar** (pull tree uses `no_bar` track until changed).

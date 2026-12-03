@@ -25,5 +25,6 @@ Hashes refer to the commits on GitHub (`abdullamuiz/hunter`, one PR per step); S
 | Clean UI | ☑ | 395 unit + 4 e2e | feat/clean-ui | Onboarding draft autosave (localStorage) + scroll to top; bigger, brighter questions and figures; onboarding progress bar; spacing pass; quick-settings corner handle (auto-tucks) with Appearance and links; header theme button removed |
 | Fix: missing starting numbers | ☑ | 401 unit + 4 e2e | fix/nan-profile | Onboarding can't resume past an unanswered page or finish without numbers; store guard; FINISH YOUR PROFILE repair window for affected hunters |
 | Phase 1 nav shell | ☑ | 401 unit + 4 e2e | feat/nav-shell | Bottom bar Quest · Gates · Meals · Hunter · Guild · Settings; quick-settings corner button removed; Vitals inside the Hunter page; Hunter License redesigned as a dark ID card on top |
+| Phase 2 quest rules | ☑ | 419 unit + 4 e2e | feat/quest-rules | Quest day 00:00–23:59; committed quest days (onboarding + Settings) with rest days; weekly Penalty Escape Shields; 4-day menu-deviation Penalty Zone with guardrails; Gates sealed until 14 kept days + 1,500 XP |
 
 Quality gate per step: `npm run typecheck` · `npm run lint` · `npm test` · `npm run build`.

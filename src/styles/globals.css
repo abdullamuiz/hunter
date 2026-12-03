@@ -645,3 +645,8 @@ main.app-main { padding-top: 20px; }
 .lic2 .buff.de { color: #ff8f9a; border-color: rgb(255 90 106 / .5); background: rgb(255 90 106 / .12); }
 .lic2 .buff.off { color: #8fb0bb; border-color: rgb(120 200 225 / .25); background: transparent; }
 .lic2 .btn.g, html[data-theme="light"] .lic2 .btn.g { color: #1a1300; border-color: #f2b92c; background: linear-gradient(180deg, #ffe08a, #f2b92c); box-shadow: 0 0 18px rgb(242 185 44 / .35); }
+.esc { margin-top: 12px; padding-top: 12px; border-top: 1px dashed rgb(var(--c-red) / .35); }
+.esc .note { margin-top: 6px; }
+.commit-sh { display: flex; align-items: center; gap: 6px; margin: 12px 0 4px; font-family: var(--f-m); color: var(--hi-teal); }
+.commit-sh b { font-family: var(--f-d); font-size: 18px; }
+.esc-l { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }

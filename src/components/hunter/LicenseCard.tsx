@@ -1,6 +1,6 @@
 import { useHunter } from '@/store/useHunter';
 import { rankDef, rankDisplay } from '@/engine/ranks';
-import { currentForm, mults } from '@/store/selectors';
+import { commitmentInfo, currentForm, mults } from '@/store/selectors';
 import { navigate } from '@/lib/router';
 import { Bolt, Fire, Shield, Toll, Verified } from '@/components/icons';
 import { HunterFigure, RANK_HUE } from '../character/HunterFigure';
@@ -13,6 +13,7 @@ export function LicenseCard() {
   const g = s.game, p = s.profile;
   const buffs = mults(s.snapshot()).buffs;
   const form = currentForm(s.snapshot());
+  const c = commitmentInfo(s.snapshot());
   const hue = RANK_HUE[g.rank];
   const owns = (id: string) => s.inventory.some((i) => i.itemId === id);
   const claimed = s.inventory.some((i) => i.realLifeClaimedAt);
@@ -42,8 +43,8 @@ export function LicenseCard() {
 
       <div className="lic2-tiles">
         <div className="lic2-t"><Toll size={18} aria-hidden="true" /><span className="t-l">Gold</span><b className="num c-gold">{g.gold.toLocaleString()}</b></div>
-        <div className="lic2-t"><Fire size={18} aria-hidden="true" /><span className="t-l">Streak</span><b className="num">{g.streak}</b><small>best {g.bestStreak}</small></div>
-        <div className="lic2-t"><Shield size={18} aria-hidden="true" /><span className="t-l">Shields</span><b className="num c-teal">{g.shields}<small>/2</small></b></div>
+        <div className="lic2-t"><Fire size={18} aria-hidden="true" /><span className="t-l">Streak</span><b className="num">{g.streak}</b><small>best {g.bestStreak}</small><small>streak shield {g.shields}/2</small></div>
+        <div className="lic2-t"><Shield size={18} aria-hidden="true" /><span className="t-l">Shields</span><b className="num c-teal" aria-label={`${c.left} of ${c.allowance} escape shields left this week`}>{c.left}<small>/{c.allowance}</small></b><small>{c.days.length} days/wk</small></div>
       </div>
 
       {claimed && <span className="lic2-stamp disp" aria-label="Real-life reward redeemed">REWARD REDEEMED</span>}

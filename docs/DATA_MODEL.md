@@ -1,6 +1,6 @@
 # Data Model (v2)
 
-Dexie (IndexedDB) database `hunter-protocol`. Game-day keys `YYYY-MM-DD` with boundary **04:00** Indian/Maldives.
+Dexie (IndexedDB) database `hunter-protocol`. Game-day keys `YYYY-MM-DD` with boundary **00:00** Indian/Maldives. Settings `questDays?`; GameState `escapes?`, `lastMiss?`, `cleanRun?`, `gatesUnlocked?`, `menuRun?`; DayLog `offPlan?`; PenaltyState `reason?`, `escaped?`.
 
 ```ts
 type Rank = 'E'|'D'|'C'|'B'|'A'|'S'|'N'|'M';

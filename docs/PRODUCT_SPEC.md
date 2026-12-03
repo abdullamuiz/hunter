@@ -26,7 +26,7 @@ Disclaimer line on the last step.
 Order top→bottom:
 1. **System window**: 1–3 dynamic lines (`[SYSTEM]`, `[ALERT]`, `[WATER]`, `[GUARD]`, `[BUFF]`, `[RANK]`).
 2. **Penalty Zone window** (only when active): red theme, 15:00 timer, "Enter the Penalty Zone" → walking countdown → "I survived — return".
-3. **Daily Quest window**: portal ring (% complete + countdown to 04:00 reset), title "Preparation to Become Powerful", rank set note, reward line; 4 counters with +small/+big buttons and mini progress bars; **Claim** button (gold) with states: incomplete / claimable / claimed / locked by penalty / rest pass used; hidden-quest line.
+3. **Daily Quest window**: portal ring (% complete + countdown to the 00:00 reset), title "Preparation to Become Powerful", rank set note, reward line; 4 counters with +small/+big buttons and mini progress bars; **Claim** button (gold) with states: incomplete / claimable / claimed / locked by penalty / rest pass used; hidden-quest line.
 4. **Stealth Mode window**: violet ring (hours, 20 h = full), state, next stage, start time, water-during-fast counter (x/4), 4 stage tiles (12/16/18/20 h), Last bite / Break fast / Hunger SOS.
 5. **Boss window**: name, XP+gold, lore, HP bar, HP text, 7-day avg, weight input + Log.
 6. **Side quests** (habits → shadows): tick rows with XP.
@@ -66,7 +66,7 @@ Plus: "Joint hot/swollen?" quick toggle in the System window menu (G4).
 Gold balance; item cards (icon, name, rarity pill COMMON/UNCOMMON/RARE/LEGENDARY/UTILITY, description, price, Buy); add-your-own reward (name + gold); Inventory with Use (Rest Day Pass, Shield, XP Potion) or "Claimed in real life ✓".
 
 ## 9. Global
-- Game day boundary **04:00**, timezone Indian/Maldives, week starts Saturday.
+- Game day boundary **00:00** (quest window 00:00–23:59), timezone Indian/Maldives, week starts Saturday.
 - Overlays: Level Up, Quest Complete (rewards + loot reveal), Boss Defeated, Re-Assessment (rank up), Arise (shadow risen), Penalty Cleared.
 - Toasts: "+20 XP · source" rising in gold.
 - Offline-first; all writes persisted immediately; reduced-motion respected.
