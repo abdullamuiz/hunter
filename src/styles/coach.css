@@ -36,3 +36,9 @@
 .qs-fb ul { margin: 6px 0 10px 18px; padding: 0; font-size: 13px; line-height: 1.5; }
 .qs-fb.tooEasy .qs-k { color: var(--ok); } .qs-fb.tooHard .qs-k { color: var(--gold); }
 .water-q { display: flex; align-items: center; gap: 10px; padding: 10px 12px; margin: 10px 0; } .water-q .btn { min-height: 44px; min-width: 44px; }
+
+.pain-lights { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 6px; font-size: 13px; line-height: 1.4; }
+.pain-lights li { display: grid; grid-template-columns: 12px 1fr; gap: 8px; align-items: start; }
+.pl-dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 4px; }
+.pl-green .pl-dot { background: var(--ok); } .pl-amber .pl-dot { background: #fbbf24; } .pl-red .pl-dot { background: #ff5470; }
+.coach-more { margin-top: 10px; font-size: 13px; }

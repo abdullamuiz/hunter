@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { DAILY_QUEST, EXERCISES } from '@/data';
 import { GYM_MOVES } from './gymQuest';
 import { WORKOUTS, recoveryItems, newPostpartum } from './postpartum';
-import { GUIDES, guideFor, movesIn, patternFor, propFor } from './form';
+import { DAREBEE_GUIDES, GUIDES, PAIN_LIGHTS, guideFor, movesIn, patternFor, propFor } from './form';
+import { bodyParts } from '@/components/form/body';
 import { faultMotions, goodMotion, motionBox, poseAt, solve } from '@/components/form/poses';
 
 const dq = Object.values(DAILY_QUEST.ranks).flat().flatMap((i) => [i.label, ...(i.alt ? [i.alt.label] : [])]);
@@ -47,10 +48,38 @@ describe('Form Coach animations', () => {
           for (let ms = 0; ms < mo.period; ms += mo.period / 7) {
             const sk = solve(poseAt(mo, ms));
             for (const pt of [sk.hip, sk.shoulder, sk.head, ...sk.elbows, ...sk.hands, ...sk.knees, ...sk.toes]) expect(pt.every(Number.isFinite)).toBe(true);
+            const b = bodyParts(sk);
+            for (const d of [b.torso, b.head, ...b.arms, ...b.legs]) expect(d).not.toMatch(/NaN|Infinity/);
           }
           expect(motionBox(mo, p, prop).every(Number.isFinite)).toBe(true);
         }
       }
     }
+  });
+});
+
+describe('Form Coach v2 guidance', () => {
+  it('links out to a DAREBEE guide (never copied) for the main home moves', () => {
+    for (const name of ['Incline push-ups', 'Plank / dead bug', 'Sit-to-stands', 'Walk', 'Glute Bridge', 'Split squats (count both legs)']) {
+      const g = guideFor(movesIn(name)[0]);
+      expect(g.more?.url, name).toMatch(/^https:\/\/darebee\.com\/fitness\/[a-z0-9-]+\.html$/);
+    }
+    for (const g of Object.values(DAREBEE_GUIDES)) expect(g!.url.startsWith('https://darebee.com/')).toBe(true);
+  });
+  it('the pain check is a three-step traffic light and sharp pain or a hot joint always stops the move', () => {
+    expect(PAIN_LIGHTS.map((p) => p.level)).toEqual(['green', 'amber', 'red']);
+    const stop = guideFor('Squats').stop.join(' ');
+    expect(stop).toMatch(/Sharp/);
+    expect(stop).toMatch(/gout/);
+  });
+  it('squat cues allow the knees past the toes when the heels stay down', () => {
+    expect(GUIDES.squat.cues.join(' ')).toMatch(/past the toes/);
+  });
+  it('the body faces the right way: chest up when lying face up, down in a push-up', () => {
+    const up = solve(poseAt(goodMotion('bridge', 'none'), 0));
+    const down = solve(poseAt(goodMotion('pushup', 'none'), 0));
+    const chestY = (sk: typeof up) => sk.shoulder[1] + sk.face * sk.d[0]; // y of the chest normal (face × left-hand normal) from the shoulder
+    expect(chestY(up)).toBeLessThan(up.shoulder[1]);
+    expect(chestY(down)).toBeGreaterThan(down.shoulder[1]);
   });
 });

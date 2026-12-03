@@ -88,6 +88,10 @@ test('full hunter loop', async ({ page }) => {
   await page.getByRole('button', { name: 'Avoid', exact: true }).click();
   await expect(page.getByText('✕ Hips sagging')).toBeVisible();
   await shot(page, '03b-form-avoid');
+  // Pain check traffic light, and a link out to the matching DAREBEE guide (never copied into the app).
+  await expect(page.getByRole('link', { name: /DAREBEE/ })).toHaveAttribute('href', 'https://darebee.com/fitness/pushups-guide.html');
+  await page.getByRole('link', { name: /DAREBEE/ }).scrollIntoViewIfNeeded();
+  await shot(page, '03c-form-pain-check');
   await page.keyboard.press('Escape');
   await add('Add 5 reps to Incline push-ups', 3)();
   await page.getByRole('button', { name: '❚❚ Rest' }).click();

@@ -26,9 +26,11 @@ export interface Pose {
   elbow?: [Bend, Bend];
   /** Explicit knee points (overrides IK; for side-lying moves). */
   knees?: [P, P];
+  /** 1 = chest on the torso's left-hand normal (standing facing right, prone, sitting up); -1 = lying face up. */
+  face?: 1 | -1;
 }
 
-export type Mark = 'hip' | 'back' | 'head' | 'knee' | 'heel' | 'belly';
+export type Mark = 'hip' | 'back' | 'head' | 'knee' | 'heel' | 'belly' | 'elbow';
 export interface Motion { frames: Pose[]; mode: 'pingpong' | 'cycle'; period: number; floor?: boolean; mark?: Mark }
 
 export const L = { torso: 44, neck: 4, headR: 8, upper: 22, fore: 21, thigh: 27, shin: 26, foot: 9 };
@@ -101,14 +103,14 @@ const lowerHip = (mo: Motion, dy: number, mark: Mark = 'hip') => patch(mo, (p) =
 
 // ---------- lying ----------
 const deadbug = m([
-  { hip: [88, 97], torso: 0, hands: [[134, 54], [131, 54]], feet: [[114, 70], [112, 70]], knee: ['u', 'u'], elbow: ['u', 'u'] },
-  { hip: [88, 97], torso: 0, hands: [[172, 92], [131, 54]], feet: [[114, 70], [38, 84]], knee: ['u', 'u'], elbow: ['u', 'u'] },
+  { face: -1, hip: [88, 97], torso: 0, hands: [[134, 54], [131, 54]], feet: [[114, 70], [112, 70]], knee: ['u', 'u'], elbow: ['u', 'u'] },
+  { face: -1, hip: [88, 97], torso: 0, hands: [[172, 92], [131, 54]], feet: [[114, 70], [38, 84]], knee: ['u', 'u'], elbow: ['u', 'u'] },
 ]);
 const hollow = m([
-  { hip: [95, 96], torso: -15, hands: [[178, 74], [175, 74]], feet: [[45, 84], [44, 85]], knee: ['u', 'u'], elbow: ['u', 'u'] },
-  { hip: [95, 96.6], torso: -14, hands: [[178, 75], [175, 75]], feet: [[45, 85], [44, 86]], knee: ['u', 'u'], elbow: ['u', 'u'] },
+  { face: -1, hip: [95, 96], torso: -15, hands: [[178, 74], [175, 74]], feet: [[45, 84], [44, 85]], knee: ['u', 'u'], elbow: ['u', 'u'] },
+  { face: -1, hip: [95, 96.6], torso: -14, hands: [[178, 75], [175, 75]], feet: [[45, 85], [44, 86]], knee: ['u', 'u'], elbow: ['u', 'u'] },
 ], { period: 3000 });
-const bridgeBase: Pose = { hip: [98, 97], torso: 0, head: 0, hands: [[112, 102], [109, 102]], feet: [[64, 101], [62, 101]], knee: ['u', 'u'], elbow: ['d', 'd'] };
+const bridgeBase: Pose = { face: -1, hip: [98, 97], torso: 0, head: 0, hands: [[99, 102], [97, 102]], feet: [[64, 101], [62, 101]], knee: ['u', 'u'], elbow: ['u', 'u'] };
 const bridge = m([bridgeBase, { ...bridgeBase, hip: [100, 74], torso: 28.7, head: -28 }]);
 const situp = m([
   { hip: [104, 96], torso: -172, head: 0, hands: [{ rel: [-12, 7] }, { rel: [-11, 8] }], feet: [[150, 101], [147, 101]], knee: ['u', 'u'], elbow: ['f', 'f'] },
@@ -119,16 +121,16 @@ const press = m([
   { hip: [118, 64], torso: 180, hands: [[78, 45], [75, 45]], feet: [[150, 101], [147, 101]], knee: ['u', 'u'], elbow: ['d', 'd'] },
 ]);
 const curl = m([
-  { hip: [100, 92], torso: 180, hands: [[48, 100], [46, 100]], feet: [[152, 94], [150, 94]], knee: ['d', 'd'], elbow: ['d', 'd'] },
-  { hip: [100, 92], torso: 180, hands: [[48, 100], [46, 100]], feet: [[120, 66], [118, 66]], knee: ['d', 'd'], elbow: ['d', 'd'] },
+  { face: -1, hip: [100, 92], torso: 180, hands: [[20, 101], [18, 101]], feet: [[152, 94], [150, 94]], knee: ['d', 'd'], elbow: ['u', 'u'] },
+  { face: -1, hip: [100, 92], torso: 180, hands: [[20, 101], [18, 101]], feet: [[120, 66], [118, 66]], knee: ['d', 'd'], elbow: ['u', 'u'] },
 ]);
 const breathing = m([
-  { hip: [90, 97], torso: 0, belly: 0, hands: [[112, 89], [100, 90]], feet: [[64, 101], [62, 101]], knee: ['u', 'u'], elbow: ['u', 'u'] },
-  { hip: [90, 97], torso: -1.5, belly: 4, hands: [[112, 87], [100, 88]], feet: [[64, 101], [62, 101]], knee: ['u', 'u'], elbow: ['u', 'u'] },
+  { face: -1, hip: [90, 97], torso: 0, belly: 0, hands: [[112, 89], [100, 90]], feet: [[64, 101], [62, 101]], knee: ['u', 'u'], elbow: ['u', 'u'] },
+  { face: -1, hip: [90, 97], torso: -1.5, belly: 4, hands: [[112, 87], [100, 88]], feet: [[64, 101], [62, 101]], knee: ['u', 'u'], elbow: ['u', 'u'] },
 ], { period: 5000 });
 const clamshell = m([
-  { hip: [88, 92], torso: 0, hands: [[120, 101], [174, 98]], feet: [[62, 96], [62, 99]], knees: [[76, 92], [77, 97]], elbow: ['d', 'd'] },
-  { hip: [88, 92], torso: 0, hands: [[120, 101], [174, 98]], feet: [[62, 96], [62, 99]], knees: [[74, 70], [77, 97]], elbow: ['d', 'd'] },
+  { hip: [88, 92], torso: 0, hands: [[120, 101], [174, 98]], feet: [[62, 96], [62, 99]], knees: [[76, 92], [77, 97]], elbow: ['u', 'u'] },
+  { hip: [88, 92], torso: 0, hands: [[120, 101], [174, 98]], feet: [[62, 96], [62, 99]], knees: [[74, 70], [77, 97]], elbow: ['u', 'u'] },
 ]);
 
 // ---------- quadruped ----------
@@ -178,7 +180,7 @@ const run = m(walkFrames(-78, true), { mode: 'cycle', period: 760 });
 // ---------- pulling ----------
 const rowTop = rigid([132, 67], 100, 97, 53, 41);
 const rowBot = rigid([138, 96], 100, 97, 53, 41);
-const rowPose = (r: ReturnType<typeof rigid>): Pose => ({ hip: r.hip, torso: r.torso, hands: [[142, 54], [139, 54]], feet: [r.ankle, [r.ankle[0] - 2, r.ankle[1] - 1]], elbow: ['d', 'd'], knee: ['d', 'd'] });
+const rowPose = (r: ReturnType<typeof rigid>): Pose => ({ face: -1, hip: r.hip, torso: r.torso, hands: [[142, 54], [139, 54]], feet: [r.ankle, [r.ankle[0] - 2, r.ankle[1] - 1]], elbow: ['d', 'd'], knee: ['d', 'd'] });
 const row = m([rowBot, rowTop].map(rowPose));
 function hang(name: string): Motion {
   const p = (hy: number, ay: number): Pose => ({ hip: [100, hy], torso: -90, hands: [[100, -28], [97, -28]], feet: [[100, ay], [98, ay]], elbow: ['f', 'f'], knee: ['f', 'f'] });
@@ -225,7 +227,7 @@ export function faultMotions(pattern: FormPattern, prop: FormProp, name = ''): R
     case 'pike': return { drop: lowerHip(g, 14), headDrop: patch(g, () => ({ head: 45 }), { mark: 'head' }) };
     case 'press': return { arch: last(() => ({ hip: [118, 52], torso: 164.7, spine: 6 }), 'back') };
     case 'overhead': return { arch: last(() => ({ torso: -103, spine: 6, hands: [[88, -36], [86, -36]] }), 'back') };
-    case 'plank': return { sag: lowerHip(g, 10), pike: lowerHip(g, -14) };
+    case 'plank': return { sag: lowerHip(g, 10), pike: lowerHip(g, -14), reach: patch(g, () => ({ hands: [[163, 102], [160, 102]] }), { mark: 'elbow' }) };
     case 'sidePlank': return { sag: lowerHip(g, 8) };
     case 'deadbug': return { arch: last((p) => ({ spine: -7, feet: [p.feet[0], [36, 99]] }), 'back') };
     case 'hollow': return { arch: patch(g, (p) => ({ spine: -8, feet: [[44, 96], [43, 97]], hip: p.hip }), { mark: 'back' }) };
@@ -243,7 +245,7 @@ export function faultMotions(pattern: FormPattern, prop: FormProp, name = ''): R
       { hip: [106, 57], torso: -96, hands: [[100, -28], [97, -28]], feet: [[124, 106], [122, 106]], elbow: ['f', 'f'], knee: ['b', 'b'] },
       { hip: [94, 57], torso: -84, hands: [[100, -28], [97, -28]], feet: [[78, 104], [76, 104]], elbow: ['f', 'f'], knee: ['b', 'b'] },
     ], { floor: false, period: 1400, mark: 'hip' }) };
-    case 'hinge': return { rounded: last(() => ({ spine: -9, head: 35 }), 'back') };
+    case 'hinge': return { rounded: last(() => ({ spine: -9, head: 35 }), 'back'), squatting: last(() => ({ hip: [90, 68], torso: -48, head: 10 }), 'knee') };
     case 'clamshell': return { rollBack: last(() => ({ torso: -12, hip: [90, 86], knees: [[90, 66], [77, 97]] }), 'hip') };
     case 'birddog': return { arch: last((p) => ({ spine: 7, feet: [p.feet[0], [42, 48]] }), 'back') };
     case 'breathing': return { doming: last(() => ({ belly: 9 }), 'belly') };
@@ -255,6 +257,8 @@ export function faultMotions(pattern: FormPattern, prop: FormProp, name = ''): R
 // ---------- solving ----------
 export interface Skeleton {
   hip: P; shoulder: P; spineCtrl: P; head: P; belly?: { c: P; r: number };
+  /** Torso direction (hip → shoulder) and which side the chest is on. */
+  d: P; face: 1 | -1;
   elbows: [P, P]; hands: [P, P]; knees: [P, P]; ankles: [P, P]; toes: [P, P];
 }
 
@@ -284,8 +288,8 @@ export function solve(p: Pose): Skeleton {
   const knees: [P, P] = p.knees ?? [joint(p.hip, p.feet[0], L.thigh, L.shin, kb[0]), joint(p.hip, p.feet[1], L.thigh, L.shin, kb[1])];
   // Feet point the way the figure faces (right), pitched by `toe`.
   const toes = p.feet.map((a, i) => along(a, dir(p.toe?.[i] ?? 0), L.foot)) as [P, P];
-  const belly = p.belly ? { c: along(along(p.hip, d, L.torso * 0.42), n, -5), r: p.belly } : undefined;
-  return { hip: p.hip, shoulder, spineCtrl, head, belly, elbows, hands, knees, ankles: p.feet, toes };
+  const belly = p.belly ? { c: along(along(p.hip, d, L.torso * 0.42), n, (p.face ?? 1) * 5), r: p.belly } : undefined;
+  return { hip: p.hip, shoulder, spineCtrl, head, belly, d, face: p.face ?? 1, elbows, hands, knees, ankles: p.feet, toes };
 }
 
 const lerpN = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -323,6 +327,7 @@ export function markPoint(sk: Skeleton, mark: Mark): P {
     case 'knee': return sk.knees[0];
     case 'heel': return sk.ankles[0];
     case 'belly': return sk.belly?.c ?? sk.spineCtrl;
+    case 'elbow': return sk.elbows[0];
   }
 }
 
