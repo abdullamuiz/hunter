@@ -3,16 +3,12 @@
 Read this first instead of the old build chat. Then read `CLAUDE.md`, and `BUILD_LOG.md` only if you need step history.
 Updated 2026-12-03.
 
-## Open draft PRs (owner reviews and merges; Claude never merges)
-| PR | Branch → base | What |
-|---|---|---|
-| #21 | `fix/google-signin-loop` → `main` | Google sign-in loop on phones: popup sign-in (redirect only if the popup is blocked), onboarding step kept in sessionStorage (`hp-onboarding-step`), auto-advance to PROFILE when signed in. **Merge first.** |
-| #19 | `feat/meal-plan` → `main` | Meal plan: dish builder from `foods.json`, plan +10 / eat +25 / on-plan day +30, flexible meals 2/week, reward meals (5 on-plan days in a week → 1 token, max 2, +40 XP), desi starter plates. GAME_RULES §13c. |
-| #20 | `feat/character` → `feat/meal-plan` | Line-art mannequin (`components/character`), shaped by sex/BMI/rank; GlowUp onboarding step "YOUR FORM"; @username + photo or rank portrait; Hunter Profile + Since Day 1. Final onboarding button "Enter the System". |
-| #22 | `feat/penalty-zone` → `feat/character` | Penalty Marks (`engine/marks.ts`), crimson theme (`html[data-zone]`), MarksWindow, QuestAlerts (08:00/20:00/22:00/22:45), Daily Quest .ics. GAME_RULES §4. |
-
-Merge order: **#21 → #19 → #20 → #22**. After #21 merges, `feat/character` will conflict in `src/screens/Onboarding.tsx` (both edit it): keep #21's `STEP_KEY` / sessionStorage step + `signedIn` auto-advance, and #20's 11-step flow with FormStep and the "Enter the System" button. In `BLOCKERS.md`, #21 adds item 5 and #22 adds item 6, so keep both.
-When GitHub retargets a stacked PR after its base merges, rebase it onto `main` (no force-push by Claude: create a new branch name if history must change).
+## PR state (2026-12-03)
+- Merged into `main`: #21 (Google sign-in loop fix: popup sign-in, onboarding step kept in sessionStorage `hp-onboarding-step`, auto-advance when signed in) and #19 (meal plan + reward meals, GAME_RULES §13c).
+- #20 (character) and #22 (Penalty Zone) were merged into their stacked bases, not into `main`. **#24** (`feat/character` → `main`) carries both, with the Onboarding.tsx and BLOCKERS.md conflicts already resolved. Merge #24 next.
+- #23: this file.
+- What #24 adds: line-art mannequin (`components/character`), GlowUp "YOUR FORM" step, @username + photo/rank portrait, Hunter Profile + Since Day 1; Penalty Marks (`engine/marks.ts`), crimson theme (`html[data-zone]`), MarksWindow, QuestAlerts (08:00/20:00/22:00/22:45), Daily Quest .ics. GAME_RULES §4.
+- Lesson: with stacked PRs, merge the bottom one into `main` first, then retarget the next PR to `main` before merging it. Prefer branching new work off `main`.
 
 ## Working conventions (learned the hard way)
 - e2e: run with blank Firebase env, then revert screenshots:
