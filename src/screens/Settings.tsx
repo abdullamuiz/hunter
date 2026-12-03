@@ -12,6 +12,7 @@ import { downloadText } from '@/lib/ics';
 import { validateBackup, type Backup } from '@/lib/backup';
 import { navigate } from '@/lib/router';
 import { useCloud } from '@/cloud/state';
+import { ThemePicker } from '@/components/ThemeSwitch';
 import type { Settings } from '@/engine/types';
 
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -59,6 +60,9 @@ export function SettingsScreen() {
 
   return (
     <>
+      <SystemWindow tab="APPEARANCE">
+        <ThemePicker inSettings />
+      </SystemWindow>
       <SystemWindow tab="SCHEDULE">
         <div className="fld"><span className="fl">Training days</span>
           <div className="row">{DAYS.map((d, i) => (

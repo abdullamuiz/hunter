@@ -5,6 +5,7 @@ import { hunterTitle, nextRank, rankDef } from '@/engine/ranks';
 import { xpToNext } from '@/engine/xp';
 import { ProgressBar } from './ProgressBar';
 import { navigate } from '@/lib/router';
+import { ThemeToggle } from './ThemeSwitch';
 
 export function Header() {
   const name = useHunter((s) => s.profile.hunterName);
@@ -33,7 +34,7 @@ export function Header() {
           </div>
         </div>
         <div className="h-right">
-          <div className="lv num" aria-label={`Level ${g.level}`}>{g.level}</div>
+          <div className="lv-row"><ThemeToggle /><div className="lv num" aria-label={`Level ${g.level}`}>{g.level}</div></div>
           <div className="lv-l">LEVEL</div>
           <div className="chips">
             <button type="button" className="chip g num" aria-label={`Gold ${g.gold}. Open shop`} onClick={() => navigate('shop')}>◈ {g.gold.toLocaleString()}</button>

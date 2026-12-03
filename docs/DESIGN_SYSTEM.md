@@ -5,34 +5,29 @@ Visual reference: `prototype/index.html`. Two layers:
 2. **System windows = holographic HUD**: every quest/gate/penalty/info panel is a glowing "System window" floating over the slate, as if the System is speaking.
 **Everything is rounded.** No sharp or chamfered corners. System windows add glowing light rails and a top notch inside their rounded frame.
 
-## 1. Colour tokens (`src/styles/tokens.css`), single committed dark look
-```css
-:root {
-  color-scheme: dark;
-  /* App chrome (Hi palette) */
-  --bg:#232a47; --bg-2:#1c2240; --card:#2b3355; --card-2:#323b62; --card-3:#3a4470;
-  --border:#3d4773; --border-glow:#4f5b8f;
-  --cream:#f2ede4;      /* active nav pill, light chips */
-  --hi-teal:#6db3bf;    /* section labels, title line, chrome accents */
-  /* System HUD */
-  --hud-top:rgba(12,36,71,.93);  /* #0C2447 */
-  --hud-bot:rgba(5,13,28,.93);   /* #050D1C */
-  --hud-border:#22d3ee;          /* bright cyan frame */
-  --hud-glow:#00a3ff;            /* outer glow */
-  --hud-inner:#38bdf8;           /* inner glow, headers, bracket text */
-  --hud-div:rgba(29,78,216,.55); /* #1D4ED8 dividers */
-  --hud-acc:#67e8f9;             /* corner dots, top notch */
-  --ice:#f0f9ff;                 /* body text — never pure white */
-  /* Penalty / Red System */
-  --pen-border:#ef4444; --pen-bg:#2a0808; --pen-text:#f87171;
-  /* Semantic */
-  --gold:#f7c948; --violet:#a084ff; --teal:#5fd4c4; --red:#ef4444;
-  --text:#f0f9ff; --muted:#a9b4d6; --dim:#7480ab;
-  /* Radius */
-  --r-xs:8px; --r-sm:12px; --r-md:16px; --r-hud:18px; --r-lg:22px; --r-pill:999px;
-}
-body { background: radial-gradient(1000px 520px at 50% -10%, #313a63 0%, var(--bg) 60%) fixed, var(--bg); color: var(--text); }
-```
+## 1. Colour tokens (`src/styles/tokens.css`): two themes
+The source of truth is `src/styles/tokens.css`; this section is the summary.
+
+- **Dark · Reef** (default, `:root`). Deep navy surfaces (`--bg #1f2e43`, `--card #283a52`) with the Reef accents
+  `#0B749C` (deep teal: HUD glow, gradients), `#1FBAC0` (teal: frames, primary, `--cyan`) and `#61D3AB` (mint: `--teal`, `--ok`, rank D).
+  `#9CEE8D` from the Reef set is **not** used (owner's choice). Text `#effcfc`, muted `#a6bfcd`.
+- **Light · Glacier** (`html[data-theme="light"]`). Glacier Mist `#EAF4F7` background, white cards, Tech Teal `#32C7C7`
+  for frames and the primary button, and `#0B749C` for accent text, headings, rails and the active nav pill. Body text `#0b2d3c`.
+  Semantic colours are darkened for contrast on light (gold `#a96a06`, violet `#6a4cd6`, ok `#0d8a70`, red `#d42a3b`).
+  Neon text glows are removed in light; windows get a soft drop shadow instead.
+- **Penalty Zone.** Dark stays exactly as before (red on near-black). Light gets crimson on rose
+  (`html[data-theme="light"][data-zone="penalty"]`): rose background, crimson frames, red primary button, red nav pill.
+- **Tints.** Every translucent colour is written `rgb(var(--c-<name>) / a)`. The `--c-*` tokens hold RGB channels and switch with the theme.
+- **Rank hues.** `--rank-E … --rank-M` per theme; `RANK_HUE` in `HunterFigure.tsx` points at them.
+- **Figures.** SVG fills use `--fig-*` (body gradient, far limbs, props, eyes, flame, fault red). Gradient stops set colour through `style`, not the attribute.
+- **Not themed on purpose.** The launch splash and the HP badge are always the dark brand look. Guild colours are a user choice.
+
+**Switching.** The preference is `dark | light | auto` in localStorage `hp-theme` (a device setting, not synced). An inline script in
+`index.html` sets `data-theme` before first paint, so there is no flash. Auto follows `prefers-color-scheme` live.
+Where the user switches:
+- a sun/moon button next to the level in the header (home);
+- Dark / Light / Auto on the first onboarding step;
+- Settings → APPEARANCE.
 
 ## 2. Typography (self-hosted, all SIL OFL)
 | Role | Font | Use |

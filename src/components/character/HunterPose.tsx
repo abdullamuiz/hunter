@@ -110,11 +110,11 @@ export function HunterPose({ pose, sex, fat = 0.2, height = 90, animate = true, 
     <svg viewBox="30 10 150 95" style={{ width: '100%', maxWidth: (height * 150) / 95, height: 'auto' }} role="img" aria-label={label} className="hpose">
       <defs><filter id={`pg${id}`} x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2" /></filter></defs>
       <line x1={34} y1={100} x2={176} y2={100} stroke={hue} strokeOpacity={0.25} strokeWidth={1} />
-      {s.props && <g stroke={hue} strokeWidth={1.4} fill="#0b1830">{s.props}</g>}
+      {s.props && <g stroke={hue} strokeWidth={1.4} fill="var(--fig-prop-fill)">{s.props}</g>}
       {parts(hue, 4, true)}
       {parts(hue, 2.6)}
-      {parts('#0d1d38', 0)}
-      {s.front && <g stroke={hue} strokeWidth={1.4} fill="#0b1830">{s.front}</g>}
+      {parts('var(--fig-top)', 0)}
+      {s.front && <g stroke={hue} strokeWidth={1.4} fill="var(--fig-prop-fill)">{s.front}</g>}
     </svg>
   );
 }

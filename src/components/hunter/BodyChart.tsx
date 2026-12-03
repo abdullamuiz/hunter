@@ -14,12 +14,12 @@ export default function BodyChart({ body, metric }: { body: BodyEntry[]; metric:
     <div style={{ width: '100%', height: 180 }} role="img" aria-label={`${metric} chart, ${data.length} entries, latest ${data[data.length - 1].v}`}>
       <ResponsiveContainer>
         <LineChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: -18 }}>
-          <CartesianGrid stroke="#3d4773" strokeDasharray="3 3" />
-          <XAxis dataKey="d" stroke="#a9b4d6" fontSize={10} />
-          <YAxis stroke="#a9b4d6" fontSize={10} domain={['dataMin - 1', 'dataMax + 1']} />
-          <Tooltip contentStyle={{ background: '#1c2240', border: '1px solid #3d4773', borderRadius: 12 }} />
-          <Line type="monotone" dataKey="v" name={metric === 'weight' ? 'kg' : 'cm'} stroke="#22d3ee" dot={{ r: 2 }} strokeWidth={1.5} />
-          {metric === 'weight' && <Line type="monotone" dataKey="avg" name="7-day avg" stroke="#f7c948" dot={false} strokeWidth={2.5} />}
+          <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" />
+          <XAxis dataKey="d" stroke="var(--muted)" fontSize={10} />
+          <YAxis stroke="var(--muted)" fontSize={10} domain={['dataMin - 1', 'dataMax + 1']} />
+          <Tooltip contentStyle={{ background: 'var(--card)', border: '1px solid var(--border)', borderRadius: 12, color: 'var(--text)' }} />
+          <Line type="monotone" dataKey="v" name={metric === 'weight' ? 'kg' : 'cm'} stroke="var(--cyan)" dot={{ r: 2 }} strokeWidth={1.5} />
+          {metric === 'weight' && <Line type="monotone" dataKey="avg" name="7-day avg" stroke="var(--gold)" dot={false} strokeWidth={2.5} />}
         </LineChart>
       </ResponsiveContainer>
     </div>

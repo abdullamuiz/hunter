@@ -10,7 +10,7 @@ export default function DevForm() {
   const big = typeof location !== 'undefined' && location.search.includes('big');
   const h = big ? 280 : 120;
   return (
-    <main style={{ padding: 12, display: 'grid', gridTemplateColumns: `repeat(${big ? 2 : 4}, 1fr)`, gap: 8, background: '#050c1a' }}>
+    <main style={{ padding: 12, display: 'grid', gridTemplateColumns: `repeat(${big ? 2 : 4}, 1fr)`, gap: 8, background: 'var(--bg-2)' }}>
       {rows.map(([p, prop, name]) => {
         const f = faultMotions(p, prop, name);
         return [

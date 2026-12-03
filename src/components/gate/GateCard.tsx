@@ -17,7 +17,7 @@ export function GateCard({ gate, status, onEnter, note, orb, resume }: { gate: G
     <div className={`gate ${t.cls} ${lock ? 'lock' : ''}`} aria-label={`${gate.name}: ${STATUS_LABEL[status] ?? 'open'}`}>
       <div className="orb" aria-hidden="true">{orb ?? gate.rank ?? '◆'}</div>
       <div className="g-t">
-        <div className={`g-ty ${t.tone}`} style={{ color: t.tone === 'cyan' ? 'var(--hud-inner)' : t.tone === 'red' ? 'var(--pen-text)' : t.tone === 'vio' ? '#c4b5fd' : 'var(--gold)' }}>{t.label}{gate.place ? ` · ${gate.place.toUpperCase()}` : ''}</div>
+        <div className={`g-ty ${t.tone}`} style={{ color: t.tone === 'cyan' ? 'var(--hud-inner)' : t.tone === 'red' ? 'var(--pen-text)' : t.tone === 'vio' ? 'var(--violet-2)' : 'var(--gold)' }}>{t.label}{gate.place ? ` · ${gate.place.toUpperCase()}` : ''}</div>
         <div className="g-n">{gate.name}</div>
         <div className="g-d">{gate.desc}</div>
         {gate.lore && <div className="g-lore">{gate.lore}</div>}
