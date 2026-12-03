@@ -5,7 +5,7 @@ import { db } from '@/db/schema';
 import { useCloud } from './state';
 import { completeRedirect, watchAuth } from './auth';
 import { firestoreTarget } from './firestoreTarget';
-import { pullAll, pushQueue } from './sync';
+import { pullAll, pushQueue, wipeCloud } from './sync';
 import { createThrottledWriter, type PublicCard } from './publicCard';
 import { buildCard } from './cardBuilder';
 import { hunterDoc } from './paths';
@@ -72,4 +72,17 @@ export async function startCloud() {
   setInterval(() => void push(), 60_000);
   window.addEventListener('online', () => void push());
   useHunter.subscribe((s, prev) => { if (s.game !== prev.game) void push(); });
+}
+
+/** Delete the signed-in user's private cloud copy (for "Start over"). Throws if offline so local data is never wiped alone. */
+export async function wipeMyCloud(): Promise<void> {
+  const u = useCloud.getState().user;
+  if (!u) return;
+  if (!navigator.onLine) throw new Error('offline');
+  setSyncEnabled(false);
+  try {
+    await wipeCloud(u.uid, firestoreTarget());
+  } finally {
+    setSyncEnabled(true);
+  }
 }
