@@ -1,0 +1,28 @@
+# HANDOFF: resume here (cache for a new Claude session)
+
+Read this first instead of the old build chat. Then read `CLAUDE.md`, and `BUILD_LOG.md` only if you need step history.
+Updated 2026-12-03.
+
+## PR state (2026-12-03)
+- Merged into `main`: #21 (Google sign-in loop fix: popup sign-in, onboarding step kept in sessionStorage `hp-onboarding-step`, auto-advance when signed in) and #19 (meal plan + reward meals, GAME_RULES §13c).
+- #20 (character) and #22 (Penalty Zone) were merged into their stacked bases, not into `main`. **#24** (`feat/character` → `main`) carries both, with the Onboarding.tsx and BLOCKERS.md conflicts already resolved. Merge #24 next.
+- #23: this file.
+- What #24 adds: line-art mannequin (`components/character`), GlowUp "YOUR FORM" step, @username + photo/rank portrait, Hunter Profile + Since Day 1; Penalty Marks (`engine/marks.ts`), crimson theme (`html[data-zone]`), MarksWindow, QuestAlerts (08:00/20:00/22:00/22:45), Daily Quest .ics. GAME_RULES §4.
+- Lesson: with stacked PRs, merge the bottom one into `main` first, then retarget the next PR to `main` before merging it. Prefer branching new work off `main`.
+
+## Working conventions (learned the hard way)
+- e2e: run with blank Firebase env, then revert screenshots:
+  `VITE_FIREBASE_API_KEY= VITE_FIREBASE_PROJECT_ID= VITE_FIREBASE_APP_ID= VITE_FIREBASE_AUTH_DOMAIN= VITE_FIREBASE_STORAGE_BUCKET= VITE_FIREBASE_MESSAGING_SENDER_ID= npm run test:e2e` then `git checkout -- docs/screens`.
+- GitHub: GraphQL is blocked in the cloud box; use REST: `gh api repos/abdullamuiz/hunter/pulls -f title=… -f head=… -f base=… -F draft=true -F body=@file`.
+- Store pattern: `begin(s)` → `award(w, xp, label, key)` (idempotent keys) → `s.commit(w)`. Background updates that run on mount must write KV only (`set({kv}); repo.putKV('state', kv)`), or they race a user action's commit.
+- Zustand selectors must not return fresh `[]`/`{}` (infinite render loop); use a module constant.
+- Dev renders: `/dev/components`, `/dev/character?big&pair`, `/dev/penalty?part=marks|notifications|seal|reward`. In a dev server, `await import('/src/store/useHunter.ts')` inside Playwright `page.evaluate` reaches the live store for screenshots.
+- Never: push to `main`, force-push, merge, `firebase deploy/login`, `sudo`, Anthropic key in source, Solo Leveling names/art.
+
+## Still to build (owner asked, not started)
+1. **Rank tiers:** E-III → E-II → E-I inside each rank, 4-week tier checks, 12-week Re-Assessment. Tie to the real-outcome rank rules (`engine/ranks.ts`, MULTIPLAYER §3 journey %).
+2. **Rank unlock cards:** an original full-screen card per rank-up (crescent-and-wave emblem, rank hue from `HunterFigure` `RANK_HUE`). No "ARISE", no "Shadow Monarch".
+3. **Background push (FCM)**: blocked on the Blaze plan (BLOCKERS 6).
+
+## Owner-only items
+See `BLOCKERS.md` (3 Firebase console checks, 4 deploy secrets, 5 optional auth domain, 6 FCM/Blaze).
