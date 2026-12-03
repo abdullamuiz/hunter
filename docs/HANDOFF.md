@@ -19,6 +19,9 @@ Updated 2026-12-03.
 
 - #26–#29 merged (placement, baseline circuit, start over, indoor swap). `feat/gym-mode` (draft PR): gym Daily Quest from the hunter's own routine, Settings → Training, 12-week Rank Check (GAME_RULES §3).
 
+## 2026-12-03 (survey + postpartum)
+- #31 (no seed data) merged. `feat/survey-postpartum` (draft PR): intake survey onboarding (`engine/survey.ts`, `screens/onboarding/survey/`, step ids in `screens/onboarding/flow.tsx`), WELLNESS PROFILE, pregnancy/postpartum recovery mode (`engine/postpartum.ts`, `store/actions/postpartum.ts`, `components/postpartum/`, docs/POSTPARTUM.md), Settings → Your plan. e2e: `tests/e2e/recovery.spec.ts`.
+
 ## Working conventions (learned the hard way)
 - e2e: run with blank Firebase env, then revert screenshots:
   `VITE_FIREBASE_API_KEY= VITE_FIREBASE_PROJECT_ID= VITE_FIREBASE_APP_ID= VITE_FIREBASE_AUTH_DOMAIN= VITE_FIREBASE_STORAGE_BUCKET= VITE_FIREBASE_MESSAGING_SENDER_ID= npm run test:e2e` then `git checkout -- docs/screens`.

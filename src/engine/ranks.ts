@@ -49,7 +49,8 @@ export function stepIndex(treeId: string, stepId: string): number {
 const stepAtLeast = (tree: string, current: string | undefined, req: string) =>
   current !== undefined && stepIndex(tree, current) >= stepIndex(tree, req);
 
-export interface ReqStatus { label: string; met: boolean; progress: string; weightBased?: boolean }
+/** weightBased: a weight target; body: any body-measure target (weight or waist), hidden during pregnancy and recovery. */
+export interface ReqStatus { label: string; met: boolean; progress: string; weightBased?: boolean; body?: boolean }
 
 const stepName = (id: string) => EXERCISES.trees.flatMap((t) => t.steps).find((s) => s.id === id)?.name ?? id;
 const SKILL_LABEL: Record<string, string> = {
@@ -64,20 +65,20 @@ export function requirementStatus(def: RankDef, i: RankInputs, j: Journey): ReqS
   if (q.onboarding) out.push({ label: 'Finish the Awakening', met: i.onboarding, progress: i.onboarding ? 'done' : 'pending' });
   if (q.avgWeightMax !== undefined && !recomp) {
     const t = weightThreshold(def.id, j)!;
-    out.push({ label: `7-day avg ≤ ${t} kg`, met: i.avg7 !== null && i.avg7 <= t, progress: fmt(i.avg7, 'kg'), weightBased: true });
+    out.push({ label: `7-day avg ≤ ${t} kg`, met: i.avg7 !== null && i.avg7 <= t, progress: fmt(i.avg7, 'kg'), weightBased: true, body: true });
   }
   if (q.streakMin !== undefined) out.push({ label: `${q.streakMin}-day streak`, met: i.streak >= q.streakMin, progress: `${i.streak}/${q.streakMin}` });
   if (q.phaseComplete !== undefined)
     out.push({ label: `Phase ${q.phaseComplete} complete`, met: i.phaseCompleted >= q.phaseComplete, progress: `phase ${i.phaseCompleted}` });
   if (q.waistMax !== undefined) {
     const t = waistThreshold(def.id, j)!;
-    out.push({ label: `Waist ≤ ${t} cm`, met: i.waist !== null && i.waist <= t, progress: fmt(i.waist, 'cm') });
+    out.push({ label: `Waist ≤ ${t} cm`, met: i.waist !== null && i.waist <= t, progress: fmt(i.waist, 'cm'), body: true });
   }
   if (q.waistMaxOrVfl) {
     const t = waistThreshold(def.id, j)!;
     const vfl = q.waistMaxOrVfl[1];
     const met = (i.waist !== null && i.waist <= t) || (i.vfl !== null && i.vfl <= vfl);
-    out.push({ label: `Waist ≤ ${t} cm or scan VFL ≤ ${vfl}`, met, progress: fmt(i.waist, 'cm') });
+    out.push({ label: `Waist ≤ ${t} cm or scan VFL ≤ ${vfl}`, met, progress: fmt(i.waist, 'cm'), body: true });
   }
   if (q.pushStepAtLeast)
     out.push({ label: `Push tree at ${stepName(q.pushStepAtLeast)}`, met: stepAtLeast('push', i.stepByTree.push, q.pushStepAtLeast), progress: stepName(i.stepByTree.push ?? '') });
