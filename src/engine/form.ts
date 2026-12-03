@@ -59,18 +59,50 @@ export function propFor(name: string, pattern: FormPattern | null): FormProp {
 }
 
 const STOP = [
-  'Sharp or joint pain above 2 out of 10, or pain that grows rep by rep.',
+  'Sharp, stabbing or catching pain, or a joint that feels like it may give way: stop that move.',
   'Chest pain, unusual breathlessness, dizziness or a racing heart.',
   'Numbness, tingling or burning (for example down the outer thigh).',
+  'A hot, red or swollen joint (for example a gout flare): rest it today and get it checked.',
 ];
+/** Pain check for an ache during a set (not sharp pain): a common physio traffic light, written in our own words. */
+export interface PainLight { level: 'green' | 'amber' | 'red'; range: string; text: string }
+export const PAIN_LIGHTS: PainLight[] = [
+  { level: 'green', range: '0–2 of 10', text: 'Carry on. You can make it a little harder next time.' },
+  { level: 'amber', range: '3–5 of 10', text: 'Fine if it calms down within a few hours and is no worse the next morning. Stay at this level.' },
+  { level: 'red', range: 'Above 5, or worse the next morning', text: 'Too much. Next time use less depth, fewer reps or an easier move. Do not stop training altogether.' },
+];
+
+/** DAREBEE guides for further reading. Link out only: their material may not be copied into apps (CC BY-NC-ND). */
+export const DAREBEE_GUIDES: Partial<Record<FormPattern, { title: string; url: string }>> = (() => {
+  const g = (title: string, slug: string) => ({ title, url: `https://darebee.com/fitness/${slug}.html` });
+  const core = g('The Complete Guide to Core Training', 'complete-guide-to-core-training');
+  return {
+    pushup: g('Push-Ups Guide', 'pushups-guide'),
+    pike: g('Push-Ups Guide', 'pushups-guide'),
+    plank: g('The Complete Guide to Planks', 'complete-guide-to-planks'),
+    sidePlank: g('The Complete Guide to Planks', 'complete-guide-to-planks'),
+    deadbug: core, hollow: core, situp: core, birddog: core,
+    squat: g('How to Squat Correctly', 'how-to-squat-correctly'),
+    lunge: g('The Complete Guide to Lunges', 'complete-guide-to-lunges'),
+    bridge: g('The Complete Guide to Glute Bridges', 'complete-guide-to-glute-bridges'),
+    walk: g('Guide to Walking for Fat Loss', 'walking-for-fat-loss'),
+    run: g('Running Form', 'running-form'),
+    row: g('How to Build a Strong Back Without Equipment', 'how-to-build-a-strong-back-without-equipment'),
+    hang: g('Guide to Your First Pull-Up', 'guide-to-your-first-pull-up'),
+    hinge: g('The Hip Hinge, Explained', 'hip-hinge-explained'),
+    clamshell: g('How to Build Your Glutes', 'how-to-build-your-glutes'),
+    pallof: g('Standing Core Training, Explained', 'standing-core-training-explained'),
+  };
+})();
+
 export const RECOVERY_STOP = 'Leaking, heaviness or a bulge, doming down the middle of the tummy, bleeding, or a C-section scar that pulls.';
 
 export const GUIDES: Record<FormPattern, PatternGuide> = {
   pushup: {
     title: 'Push-up', tempo: 'Down 2 s · pause · up 1 s', breathe: 'Breathe in on the way down, out as you push up.',
     steps: ['Hands just wider than your shoulders, fingers spread.', 'Step back until your body is one straight line from head to heels.', 'Lower your chest towards your hands, elbows about 45° from your body.', 'Push the floor away until your arms are straight.'],
-    cues: ['Squeeze your glutes and brace your tummy like a plank.', 'Chest, not chin, leads the way down.', 'Too hard? Raise your hands (table, counter, wall).'],
-    faults: [f('sag', 'Hips sagging', 'Squeeze glutes and tuck the tailbone; raise your hands if you cannot hold the line.'), f('pike', 'Hips piked up', 'Lower the hips into one straight line.'), f('headDrop', 'Head dropping first', 'Keep your neck long; look at the floor just ahead of your hands.'), f('flare', 'Elbows flared straight out', 'Tuck the elbows to about 45°: an arrow, not a T.', false)],
+    cues: ['A push-up is a plank that moves: squeeze your glutes and brace your tummy.', 'Chest, not chin, leads the way down.', 'Push the floor away rather than lifting yourself.', 'Sore wrists? Press on your fists or raise your hands.', 'Too hard? Raise your hands (table, counter, wall).'],
+    faults: [f('sag', 'Hips sagging', 'Squeeze glutes and tuck the tailbone; raise your hands if you cannot hold the line.'), f('pike', 'Hips piked up', 'Lower the hips into one straight line.'), f('headDrop', 'Head dropping first', 'Keep your neck long; look at the floor just ahead of your hands.'), f('flare', 'Elbows flared straight out', 'Tuck the elbows to about 45°: an arrow, not a T (check from the front, in a mirror).', false), f('half', 'Half reps to hit the number', 'Full range on an easier version beats half range on a hard one. Raise the hands.', false)],
     stop: ['Wrist or shoulder pain: use fists or a raised surface, or stop.'],
   },
   pike: {
@@ -97,8 +129,8 @@ export const GUIDES: Record<FormPattern, PatternGuide> = {
   plank: {
     title: 'Plank', tempo: 'Hold · breathe slowly', breathe: 'Slow breaths in and out; never hold your breath.',
     steps: ['Forearms on the floor, elbows under shoulders.', 'Step the feet back, body in one straight line.', 'Squeeze glutes, brace the tummy, push the floor away.', 'Hold in sets (for example 4 × 45 s) until the total is done.'],
-    cues: ['Too hard? Drop to the knees, or put your forearms on a bench.', 'Stop the set when the line breaks, not when you collapse.'],
-    faults: [f('sag', 'Hips sagging', 'Tuck the tailbone and squeeze the glutes; take a short break and restart.'), f('pike', 'Hips too high', 'Lower the hips until your body is straight.')],
+    cues: ['Eyes on the floor a little ahead of your hands; neck long.', 'Several clean short holds beat one long shaky one.', 'Too hard? Drop to the knees, or put your forearms on a bench.', 'Stop the set when the line breaks, not when the timer does.'],
+    faults: [f('sag', 'Hips sagging', 'Tuck the tailbone and squeeze the glutes; take a short break and restart.'), f('pike', 'Hips too high', 'Lower the hips until your body is straight.'), f('reach', 'Elbows creeping in front of the shoulders', 'Stack the elbows right under the shoulders.'), f('shrug', 'Shoulders shrugged up to the ears', 'Push the floor away and let the shoulder blades spread.', false)],
     stop: ['Lower-back pain during the hold.'],
   },
   sidePlank: {
@@ -125,22 +157,22 @@ export const GUIDES: Record<FormPattern, PatternGuide> = {
   squat: {
     title: 'Squat', tempo: 'Down 2 s · up 1 s', breathe: 'In on the way down, out as you stand.',
     steps: ['Feet shoulder-width apart, toes turned out a little.', 'Sit the hips back and down, knees following the toes.', 'Go to chair height or as deep as you can keep heels down and back flat.', 'Drive through the whole foot to stand tall.'],
-    cues: ['Chest proud, weight in mid-foot and heels.', 'Use a chair to tap and stand (sit-to-stand) if your knees complain.'],
-    faults: [f('heels', 'Heels lifting', 'Sit back more and shorten the depth; keep weight in the heels.'), f('rounded', 'Back rounding, chest falling forward', 'Lift the chest and only go as deep as you can stay flat.'), f('cave', 'Knees caving inwards', 'Push the knees out over the toes (front view).', false)],
+    cues: ['Chest proud, weight spread over the whole foot: you should be able to wiggle your toes at the bottom.', 'Knees may travel past the toes. What matters is that the heels stay down and the knees point the same way as the toes.', 'Reach the arms forward as a counterweight.', 'Hips and chest rise together.', 'Use a chair to tap and stand (sit-to-stand) if your knees complain.'],
+    faults: [f('heels', 'Heels lifting', 'Sit back more and shorten the depth; a thin book under the heels helps while your ankles loosen up.'), f('rounded', 'Back rounding, chest falling forward', 'Lift the chest and only go as deep as you can stay flat.'), f('cave', 'Knees caving inwards', 'Push the floor apart with your feet so the knees stay over the toes (front view).', false), f('hipsFirst', 'Hips shooting up first on the way up', 'Lead with the chest: hips and chest rise at the same speed.', false), f('bounce', 'Dropping and bouncing out of the bottom', 'Lower over about 2 seconds and pause.', false)],
     stop: ['Knee pain above 2/10: use sit-to-stands or glute bridges today.'],
   },
   lunge: {
     title: 'Split squat / lunge', tempo: 'Down 2 s · up 1 s', breathe: 'In on the way down, out as you rise.',
     steps: ['Long split stance, back heel up.', 'Lower the back knee straight down towards the floor.', 'Front shin stays fairly upright, weight in the front heel.', 'Push up through the front foot. Count both legs.'],
-    cues: ['Hold a wall or chair for balance.', 'Torso tall and slightly forward.'],
-    faults: [f('kneeForward', 'Front knee shooting forward, heel lifting', 'Lengthen the stance and sink the back knee straight down.'), f('cave', 'Front knee falling inwards', 'Keep the knee over the middle toes (front view).', false)],
+    cues: ['Feet on two train tracks, hip-width apart, not on a tightrope.', 'The front knee may pass the toes if the front heel stays down. Sore knees? Take a longer step.', 'The front leg does the lifting; the back leg balances.', 'Hold a wall or chair for balance.'],
+    faults: [f('kneeForward', 'Front knee shooting forward, heel lifting', 'Lengthen the stance and sink the back knee straight down.'), f('cave', 'Front knee falling inwards', 'Keep the knee over the middle toes (front view).', false), f('drop', 'Crashing onto the back knee', 'Lower under control and stop just above the floor.', false)],
     stop: ['Pain in the front of the knee.'],
   },
   bridge: {
     title: 'Glute bridge', tempo: 'Up 1 s · squeeze 2 s · down 2 s', breathe: 'Breathe out as you lift.',
     steps: ['Lie on your back, knees bent, feet flat, hip-width apart.', 'Press through the heels and lift the hips.', 'Stop when knees, hips and shoulders form a straight line.', 'Squeeze the glutes, then lower slowly.'],
     cues: ['Ribs down; the glutes do the work, not the lower back.', 'A band above the knees helps you push the knees out.'],
-    faults: [f('arch', 'Over-arching the lower back at the top', 'Lift only to a straight line and tuck the tailbone.'), f('cave', 'Knees falling in', 'Push the knees out gently (front view).', false)],
+    faults: [f('arch', 'Over-arching the lower back at the top', 'Lift only to a straight line and tuck the tailbone.'), f('cave', 'Knees falling in', 'Push the knees out gently (front view).', false), f('toes', 'Pushing through the toes or the neck', 'Whole foot down, drive through the heels; weight on the upper back, chin slightly tucked.', false)],
     stop: ['Lower-back or hamstring cramp: move the feet closer.'],
   },
   situp: {
@@ -160,29 +192,29 @@ export const GUIDES: Record<FormPattern, PatternGuide> = {
   run: {
     title: 'Run / run-walk', tempo: 'Easy: you could still talk in short sentences', breathe: 'Rhythmic, relaxed breathing.',
     steps: ['Tall posture, slight forward lean from the ankles.', 'Short, quick steps landing under your hips.', 'Arms bent about 90°, swing front to back.', 'Walk breaks are part of the plan.'],
-    cues: ['Soft, quiet feet.', 'Build distance slowly.'],
-    faults: [f('overstride', 'Over-striding onto the heel', 'Shorten the step and land under your hips.')],
+    cues: ['Soft, quiet feet. Land however feels natural: do not force a toe landing.', 'Shoulders and hands loose; look ahead, not down.', 'Start slower than you think: the first 10 minutes set the pace.', 'Build distance slowly.'],
+    faults: [f('overstride', 'Over-striding onto the heel', 'Shorten the step and land under your hips. Sore knees? Take slightly quicker, shorter steps.'), f('loud', 'Loud, slapping landings', 'Quicker, lighter steps; slow down or walk for a minute.', false), f('shrug', 'Shoulders creeping up', 'Drop the shoulders and shake out the hands every few minutes.', false)],
     stop: ['Joint pain, shin pain that grows, or a gout flare.'],
   },
   row: {
     title: 'Row', tempo: 'Pull 1 s · squeeze 1 s · lower 2 s', breathe: 'Breathe out as you pull.',
     steps: ['Hold the edge (or handles) with arms straight.', 'Keep the body in one line, glutes squeezed.', 'Pull the chest to the hands, elbows close to your sides.', 'Squeeze the shoulder blades, then lower slowly.'],
     cues: ['Bend the knees to make it easier.', 'Make sure the table is sturdy and will not tip.'],
-    faults: [f('sag', 'Hips sagging', 'Squeeze the glutes and keep one straight line.'), f('neck', 'Poking the chin forward', 'Lead with the chest; keep the neck long.')],
+    faults: [f('sag', 'Hips sagging', 'Squeeze the glutes and keep one straight line.'), f('neck', 'Poking the chin forward', 'Lead with the chest; keep the neck long.'), f('arms', 'Pulling with the arms only', 'Squeeze the shoulder blades together first, then bend the elbows.', false)],
     stop: ['Elbow or shoulder pain.'],
   },
   hang: {
     title: 'Hang / pull-up', tempo: 'Up 1–2 s · down 3 s', breathe: 'Breathe out as you pull.',
     steps: ['Grip the bar shoulder-width apart.', 'Pull the shoulders down away from the ears first.', 'Pull the chest towards the bar, elbows down to the ribs.', 'Lower slowly all the way.'],
     cues: ['Feet on a chair or a band makes it easier.', 'A dead hang builds grip first.'],
-    faults: [f('swing', 'Swinging and kicking', 'Squeeze glutes, legs together, slow the lowering.')],
+    faults: [f('swing', 'Swinging and kicking', 'Squeeze glutes, legs together, slow the lowering.'), f('half', 'Stopping short at the bottom', 'Lower all the way to straight arms; that part counts most.', false)],
     stop: ['Shoulder or elbow pain.'],
   },
   hinge: {
     title: 'Hip hinge', tempo: 'Down 2–3 s · up 1 s', breathe: 'In on the way down, out as you stand.',
     steps: ['Feet hip-width, soft knees.', 'Push the hips back as if closing a door with your bottom.', 'Keep the back flat; lower until you feel the hamstrings.', 'Squeeze the glutes to stand tall.'],
     cues: ['A broomstick on your back should touch head, upper back and tailbone.', 'Weights stay close to the legs.'],
-    faults: [f('rounded', 'Rounded back', 'Shorten the range and keep the chest proud.')],
+    faults: [f('rounded', 'Rounded back', 'Shorten the range and keep the chest proud.'), f('squatting', 'Squatting instead of hinging', 'Hips go back, not down; shins stay nearly vertical. Practise tapping a wall behind you with your bottom.'), f('leanBack', 'Leaning back at the top', 'Stand tall and squeeze the glutes; stop at upright.', false)],
     stop: ['Lower-back pain.'],
   },
   clamshell: {
@@ -229,6 +261,8 @@ export interface FormGuide {
   /** A how-to line from a gym move or a recovery cue. */
   note?: string;
   stop: string[];
+  /** A DAREBEE guide on the same movement, opened in the browser (never copied into the app). */
+  more?: { title: string; url: string };
 }
 
 const STEPS = EXERCISES.trees.flatMap((t) => t.steps);
@@ -243,6 +277,7 @@ export function guideFor(name: string, opts: { stepId?: string; note?: string; r
     step: step ? { setup: step.setup, cues: step.cues, mistakes: step.mistakes, safety: step.safety } : undefined,
     note: opts.note,
     stop: [...(guide?.stop ?? []), ...STOP, ...(opts.recovery ? [RECOVERY_STOP] : [])],
+    more: pattern ? DAREBEE_GUIDES[pattern] : undefined,
   };
 }
 

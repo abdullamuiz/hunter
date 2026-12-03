@@ -1,5 +1,5 @@
 import { useMemo, useState, type ReactNode } from 'react';
-import { guideFor, movesIn } from '@/engine/form';
+import { guideFor, movesIn, PAIN_LIGHTS } from '@/engine/form';
 import { useHunter } from '@/store/useHunter';
 import { inRecovery } from '@/store/selectors';
 import { Sheet } from '../Sheet';
@@ -60,10 +60,8 @@ export function FormCoachSheet({ name, stepId, note, open, onClose, footer }: { 
             const mo = faults[ft.id];
             return (
               <div key={ft.id} className="coach-fault">
-                {mo && g.pattern ? (
+                {mo && g.pattern && (
                   <div className="coach-fig bad"><MoveFigure motion={mo} pattern={g.pattern} prop={g.prop} label={`Avoid: ${ft.label}, animated`} fault maxHeight={150} /><span className="coach-tag bad">✕ AVOID</span></div>
-                ) : (
-                  <p className="mono" style={{ fontSize: 11, color: 'var(--muted)', margin: '0 0 4px' }}>Front view, best checked in a mirror.</p>
                 )}
                 <p className="c-red" style={{ margin: '6px 0 2px', fontWeight: 700 }}>✕ {ft.label}</p>
                 <p style={{ margin: 0, color: "var(--ok)" }}>✓ Fix: {ft.fix}</p>
@@ -77,7 +75,18 @@ export function FormCoachSheet({ name, stepId, note, open, onClose, footer }: { 
         <div className="lbl c-red">STOP AND REST IF YOU NOTICE</div>
         <ul className="coach-list">{g.stop.map((x) => <li key={x}>{x}</li>)}</ul>
         {g.step?.safety && <p className="guide" style={{ marginTop: 4 }}>{g.step.safety}</p>}
+        <div className="lbl" style={{ marginTop: 10 }}>PAIN CHECK · FOR AN ACHE, NOT SHARP PAIN</div>
+        <ul className="pain-lights">
+          {PAIN_LIGHTS.map((p) => (
+            <li key={p.level} className={`pl-${p.level}`}><span className="pl-dot" aria-hidden="true" /><span><b>{p.level === 'green' ? 'Green' : p.level === 'amber' ? 'Amber' : 'Red'} · {p.range}.</b> {p.text}</span></li>
+          ))}
+        </ul>
       </div>
+      {g.more && (
+        <p className="guide coach-more">
+          More on this move: <a className="link" href={g.more.url} target="_blank" rel="noopener noreferrer">{g.more.title} (DAREBEE) ↗</a>
+        </p>
+      )}
       {footer}
     </Sheet>
   );
