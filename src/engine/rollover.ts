@@ -1,5 +1,6 @@
 import { RANKS } from '@/data';
 import { emptyProgress } from './dailyQuest';
+import { finalizeMarksDay, type MarkEvent } from './marks';
 import { activatePenalty, inactivePenalty } from './penalty';
 import { finalizeHabit, type HabitEvent } from './shadows';
 import { finalizeStreak, type MissOutcome } from './streak';
@@ -10,6 +11,7 @@ export type RolloverEvent =
   | { type: 'miss'; day: string; outcome: Exclude<MissOutcome, 'counted'> }
   | { type: 'penalty'; day: string }
   | { type: 'week'; weekKey: string }
+  | MarkEvent
   | (HabitEvent & { day: string });
 
 export function newDayLog(date: string, trainingDays: number[]): DayLog {
@@ -73,6 +75,10 @@ export function rollover(inp: RolloverInput): RolloverResult {
     if (res.outcome !== 'counted') {
       events.push({ type: 'miss', day: d, outcome: res.outcome });
     }
+    // Penalty Marks: an unsurvived Penalty Zone becomes a mark; claimed days redeem marks; old sealed gold is lost.
+    const mk = finalizeMarksDay(game.marks, d, { counted, penaltyUnsurvived: !!log?.penalty.active && !log.penalty.done });
+    if (mk.events.length || game.marks) game = { ...game, marks: mk.marks, gold: game.gold + mk.released };
+    events.push(...mk.events);
     habits = habits.map((h) => {
       const r = finalizeHabit(h, !!log?.ticks[h.id], d);
       if (r.event) events.push({ ...r.event, day: d });

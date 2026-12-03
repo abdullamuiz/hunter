@@ -7,7 +7,7 @@ export interface Route { screen: Screen; joinCode?: string }
 
 const MAP: Record<string, Screen> = {
   '/': 'quest', '/quest': 'quest', '/gates': 'gates', '/vitals': 'vitals', '/hunter': 'hunter', '/guild': 'guild',
-  '/shop': 'shop', '/settings': 'settings', '/credits': 'credits', '/privacy': 'privacy', '/dev/components': 'dev', '/dev/character': 'dev',
+  '/shop': 'shop', '/settings': 'settings', '/credits': 'credits', '/privacy': 'privacy', '/dev/components': 'dev', '/dev/character': 'dev', '/dev/penalty': 'dev',
 };
 
 export function parsePath(path: string): Route {

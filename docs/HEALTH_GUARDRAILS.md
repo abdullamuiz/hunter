@@ -59,6 +59,7 @@ The app is not medical advice. These rules keep the game from rewarding things t
 - Substitutions (same target, safer move) apply automatically: knee pain ≥ 4 → legs item becomes glute bridges; thigh tingling > 2 (14-day max) → sit-ups become plank seconds; running locked (G6) → run items become brisk walk.
 - Hidden Quest (200%) max once per week, from C-Rank, never on legs when knee pain ≥ 3.
 - Penalty Zone never adds training volume beyond 15 min walking (or 10 min mobility).
+- Penalty Marks only halve XP and seal gold. They never remove meals, never add training volume (the optional Penalty Quest is the same 15 min walk / 10 min mobility, and knee pain or a joint flag picks mobility), and never block the Daily Quest. "Extra effort" (150%) is optional and still respects the knee and thigh substitutions.
 
 ## G8 — Sleep
 - Lights out after 01:00 three nights in a row → `info`: "Most recovery hormones release in deep sleep. Tonight: phone off 23:00."

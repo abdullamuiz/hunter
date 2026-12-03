@@ -35,12 +35,14 @@ interface GameState {
   programStartDate: string;
   counters: { gates: number; km: number; hydroDays: number; journals: number; cleanFasts: number; lightsOutNights: number; nutritionDays: number };
   prs: Record<string, { reps?: number; seconds?: number; date: string }>;
+  marks?: { count: number; redemption: number; sealed: { gold: number; day: string }[]; effortDay?: string }; // Penalty Marks, max 3
 }
 
 interface DayLog {
   date: string;
   dailyQuest: { push: number; core: number; legs: number; walk: number; claimed: boolean; excused: boolean; substitutions: string[] };
   penalty: { active: boolean; startedAt?: number; done: boolean; mode: 'walk'|'mobility' };
+  markQuest?: { active: boolean; startedAt?: number; done: boolean; mode: 'walk'|'mobility' }; // optional, clears one mark
   cups: number; trainingDay: boolean;
   ticks: Record<string, boolean>;          // quests.json ids + shadow habit ids
   hydratedBuff: boolean;

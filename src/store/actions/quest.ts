@@ -2,6 +2,8 @@ import { QUESTS, type DqKey } from '@/data';
 import { claimRewards, dqSetRank, hiddenQuestTriggered, isClaimable, addToCounter } from '@/engine/dailyQuest';
 import { rollHiddenQuestLoot, rollLoot } from '@/engine/loot';
 import { PENALTY_REWARDS, startPenalty, survivePenalty } from '@/engine/penalty';
+import { effortMet } from '@/engine/marks';
+import { applyMarkClear } from './marks';
 import { habitTickXp } from '@/engine/shadows';
 import { countDay } from '@/engine/streak';
 import { hhmmToMin } from '@/engine/time';
@@ -82,10 +84,15 @@ export function questActions(get: GetFn, _set: SetFn): QuestActions {
       if (dqSetRank(w.game.rank) === 'S') w.game.dqRankSCompleted += 1;
       const lines = [
         r.shield ? 'Status Recovery: +1 streak shield' : 'Status Recovery: shields full → +30 gold',
-        `+${r.statPoints} stat points`, `+${xp} XP · +${gold} gold`,
+        `+${r.statPoints} stat points`, `+${xp} XP · +${gold} gold${(w.game.marks?.count ?? 0) > 0 ? ' (sealed)' : ''}`,
       ];
       w.overlays.push({ kind: 'questComplete', lines, loot });
       feed(w, `${s.profile.hunterName} claimed the Daily Quest`);
+      // Extra effort: every item at 150 % clears one Penalty Mark (once a day).
+      if ((w.game.marks?.count ?? 0) > 0 && w.game.marks!.effortDay !== w.today.date && effortMet(w.today.dailyQuest, items.map((i) => ({ key: i.key, target: i.target })))) {
+        w.game = { ...w.game, marks: { ...w.game.marks!, effortDay: w.today.date } };
+        applyMarkClear(w, 'Extra effort');
+      }
       checkHidden(w);
       await s.commit(w);
       return true;
