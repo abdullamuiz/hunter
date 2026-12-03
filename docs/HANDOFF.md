@@ -10,6 +10,11 @@ Updated 2026-12-03.
 - What #24 adds: line-art mannequin (`components/character`), GlowUp "YOUR FORM" step, @username + photo/rank portrait, Hunter Profile + Since Day 1; Penalty Marks (`engine/marks.ts`), crimson theme (`html[data-zone]`), MarksWindow, QuestAlerts (08:00/20:00/22:00/22:45), Daily Quest .ics. GAME_RULES §4.
 - Lesson: with stacked PRs, merge the bottom one into `main` first, then retarget the next PR to `main` before merging it. Prefer branching new work off `main`.
 
+## 2026-12-03 (later)
+- #24 merged and deployed: main has meals, sign-in fix, character, Penalty Zone.
+- `feat/onboarding-v2` (draft PR): 9-step onboarding, CHOOSE YOUR HUNTER, morphing profile figure, (i) help on fields, PAR-Q+ health flags (`engine/healthFlags.ts`), starting stats, recomp calories fix, Sabzi → Veggies.
+- App audit (Playwright crawl of every screen): no runtime errors or console errors; only fix needed was the header gold chip touch area.
+
 ## Working conventions (learned the hard way)
 - e2e: run with blank Firebase env, then revert screenshots:
   `VITE_FIREBASE_API_KEY= VITE_FIREBASE_PROJECT_ID= VITE_FIREBASE_APP_ID= VITE_FIREBASE_AUTH_DOMAIN= VITE_FIREBASE_STORAGE_BUCKET= VITE_FIREBASE_MESSAGING_SENDER_ID= npm run test:e2e` then `git checkout -- docs/screens`.
@@ -20,6 +25,7 @@ Updated 2026-12-03.
 - Never: push to `main`, force-push, merge, `firebase deploy/login`, `sudo`, Anthropic key in source, Solo Leveling names/art.
 
 ## Still to build (owner asked, not started)
+0. Visual audit of the onboarding on a real phone after onboarding-v2 merges.
 1. **Rank tiers:** E-III → E-II → E-I inside each rank, 4-week tier checks, 12-week Re-Assessment. Tie to the real-outcome rank rules (`engine/ranks.ts`, MULTIPLAYER §3 journey %).
 2. **Rank unlock cards:** an original full-screen card per rank-up (crescent-and-wave emblem, rank hue from `HunterFigure` `RANK_HUE`). No "ARISE", no "Shadow Monarch".
 3. **Background push (FCM)**: blocked on the Blaze plan (BLOCKERS 6).

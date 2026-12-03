@@ -332,7 +332,7 @@
     },
     {
       "id": "sabzi",
-      "name": "Sabzi (mixed cooked vegetables)",
+      "name": "Veggies (mixed cooked vegetables)",
       "group": "volume",
       "purine": "low"
     },
@@ -432,7 +432,7 @@
     },
     {
       "tag": "PLATE",
-      "text": "Example: 150 g tandoori chicken + 150 g basmati + sabzi with 1 tsp oil ≈ 530 kcal, ~50 g protein."
+      "text": "Example: 150 g tandoori chicken + 150 g basmati + veggies with 1 tsp oil ≈ 530 kcal, ~50 g protein."
     }
   ],
   "starters": [
@@ -457,7 +457,7 @@
       ]
     },
     {
-      "name": "Dal + sabzi bowl",
+      "name": "Dal + veggies bowl",
       "foods": [
         "dal",
         "sabzi",

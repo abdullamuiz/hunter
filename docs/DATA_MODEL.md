@@ -10,7 +10,9 @@ type Equipment = 'pullup_bar'|'park_bar'|'table'|'chair'|'backpack'|'band';
 interface Profile {
   id: 'me'; hunterName: string; age: number; sex: 'male'|'female';
   heightCm: number; startWeightKg: number; goalWeightKg: number; startWaistCm: number;
-  activityFactor: number; frame: 'V'|'H'|'A'; equipment: Equipment[];
+  activityFactor: number; frame: 'V'|'H'|'A'; equipment: Equipment[]; goalType: 'lose'|'recomp';
+  healthFlags: { gout; knee; nerve; other: string;   // private; booleans unless noted
+    heart?; chestPain?; dizziness?; bloodPressure?; medication?; back?; shoulder?; diabetes?; eatingHistory?; pregnancy?; asthma? };
   why: string; badEnding: string; onboardingDone: boolean; createdAt: string;
   username?: string;          // public @handle
   avatarPhoto?: string;       // 256px JPEG data URL, device only (stripped from cloud sync)

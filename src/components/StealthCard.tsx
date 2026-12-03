@@ -1,5 +1,6 @@
 import { useHunter } from '@/store/useHunter';
 import { useNow } from '@/lib/hooks';
+import { fastingOff } from '@/engine/healthFlags';
 import { HUNGER_SOS_LABEL, MIN_CUPS, STAGES, XP_CAP_HOURS, evaluateStages, fastHours, nextStage, shouldBreakNow } from '@/engine/fasting';
 import { localHHMM } from '@/engine/time';
 import { SystemWindow } from './SystemWindow';
@@ -10,7 +11,13 @@ export function StealthCard() {
   const f = useHunter((s) => s.activeFast);
   const cutoff = useHunter((s) => s.settings.cutoff);
   const { lastBite, breakFast, hungerSos } = useHunter.getState();
+  const off = useHunter((s) => fastingOff(s.profile.healthFlags));
   const t = useNow(30_000);
+  if (off) return (
+    <SystemWindow tab="STEALTH MODE · FASTING" tabTone="v">
+      <p className="sub">Stealth Mode is off for your health flags. Eat on a regular schedule inside your eating window; nothing here rewards going without food.</p>
+    </SystemWindow>
+  );
   const h = f ? fastHours(f, t) : 0;
   const pending = f ? evaluateStages(f, t).pending.map((x) => x.h) : [];
   const ns = f ? nextStage(f, t) : undefined;

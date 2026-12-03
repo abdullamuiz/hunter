@@ -4,26 +4,52 @@ import { OnboardingScreen } from '@/screens/Onboarding';
 import { useCloud } from '@/cloud/state';
 import { freshStore } from './helpers';
 
-describe('onboarding survives a reload (Google sign-in return)', () => {
+describe('onboarding', () => {
   beforeEach(async () => {
     sessionStorage.clear();
     useCloud.setState({ user: null });
     await freshStore('2026-12-05T09:00:00');
   });
 
-  it('remembers the step after a remount', () => {
+  it('remembers the step after a remount (Google sign-in return)', () => {
     render(<OnboardingScreen />);
-    fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
-    expect(screen.getByText('HUNTER REGISTRATION')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Continue as guest' }));
+    expect(screen.getByText('CHOOSE YOUR HUNTER')).toBeInTheDocument();
     cleanup();
     render(<OnboardingScreen />);
-    expect(screen.getByText('HUNTER REGISTRATION')).toBeInTheDocument();
+    expect(screen.getByText('CHOOSE YOUR HUNTER')).toBeInTheDocument();
   });
 
-  it('moves past registration once signed in', async () => {
-    sessionStorage.setItem('hp-onboarding-step', '1');
+  it('moves past registration once signed in, and Back still works', async () => {
     render(<OnboardingScreen />);
     await act(async () => { useCloud.setState({ user: { uid: 'u1', name: 'Muiz' } }); });
-    expect(await screen.findByText('PROFILE')).toBeInTheDocument();
+    expect(await screen.findByText('CHOOSE YOUR HUNTER')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Back' }));
+    expect(screen.getByText('SYSTEM ALERT')).toBeInTheDocument();
+  });
+
+  it('picks a hunter visually and explains fields on demand', () => {
+    sessionStorage.setItem('hp-onboarding-step', '1');
+    render(<OnboardingScreen />);
+    fireEvent.click(screen.getByRole('radio', { name: /Female/ }));
+    expect(screen.getByRole('radio', { name: /Female/ })).toHaveAttribute('aria-checked', 'true');
+    fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+    const info = screen.getByRole('button', { name: 'How to set waist (cm)' });
+    expect(info).toHaveAttribute('aria-expanded', 'false');
+    fireEvent.click(info);
+    expect(screen.getByText(/belly button/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('radio', { name: /Recomposition/ }));
+    expect(screen.getByRole('radio', { name: /Recomposition/ })).toHaveAttribute('aria-checked', 'true');
+    expect(screen.getByRole('radio', { name: /Fat loss/ })).toHaveTextContent('Suggested for you');
+  });
+
+  it('health check shows what each flag changes and asks for clearance', () => {
+    sessionStorage.setItem('hp-onboarding-step', '3');
+    render(<OnboardingScreen />);
+    fireEvent.click(screen.getByRole('switch', { name: /Chest pain on effort/ }));
+    expect(screen.getByText(/stop rule shows on every gate/i)).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent(/doctor/);
+    fireEvent.click(screen.getByRole('switch', { name: /Diabetes/ }));
+    expect(screen.getByText(/Stealth Mode fasting off/)).toBeInTheDocument();
   });
 });

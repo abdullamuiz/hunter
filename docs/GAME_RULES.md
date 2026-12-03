@@ -175,7 +175,7 @@ Daily quest 40 + loot ~100 avg · gate 60–400 · boss 100–800. A disciplined
 
 ## 13c. Meal plan (Vitals tab) — `data/foods.json`
 - Build dishes from five groups: **protein** (≥ 1), **volume** foods (≥ 1), exactly **one measured fat serving**, an optional **measured carb** (≤ 1: 150 g cooked rice, 1 roti or 1 roshi) and free extras. A **flexible (treat)** dish has no food rules.
-- Starter plates (one tap): tandoori chicken plate, tandoori chicken without rice, dal + sabzi bowl, chicken/potato/broccoli, fish curry + roshi, egg-white veg omelette.
+- Starter plates (one tap): tandoori chicken plate, tandoori chicken without rice, dal + veggies bowl, chicken/potato/broccoli, fish curry + roshi, egg-white veg omelette.
 - Plan a dish for today: **+10 XP** (reversed if removed). Eat a planned meal: **+25 XP**. Flexible meals: 0 XP, kind note instead.
 - Up to **3 planned meals a day** (no snacking between meals).
 - **19 of 21:** **2 flexible meals a week** (Sat–Fri) are always part of the plan (family dinner, takeaway, dessert). They never get taken away, not even by the Penalty Zone.

@@ -34,7 +34,7 @@ export function missionsFor(s: HunterState, g: GateDef): { missions: Mission[]; 
   if (!tpl) return { missions: [], notes: [] };
   return fillTemplate(tpl, {
     skills: s.skills, equipment: s.profile.equipment, strFocus: s.game.focus.STR, agiFocus: s.game.focus.AGI, deload,
-    guard: { kneePain: kneePainNow(snap), jointHotSwollen: jointActive(snap), phase: prog.phase, nerveFlag: s.profile.healthFlags.nerve, runningLocked: !isRunningUnlocked(snap) },
+    guard: { kneePain: kneePainNow(snap), jointHotSwollen: jointActive(snap), phase: prog.phase, nerveFlag: s.profile.healthFlags.nerve || !!s.profile.healthFlags.back, runningLocked: !isRunningUnlocked(snap) },
   });
 }
 

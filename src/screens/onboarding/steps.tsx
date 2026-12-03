@@ -8,7 +8,9 @@ import { BASE_TESTS } from '@/engine/program';
 import { DISCLAIMER } from '@/engine/guardrails';
 import type { Equipment } from '@/engine/types';
 import type { OnboardingData } from '@/store/actions/profile';
-import { NumField, TextField } from './fields';
+import { FieldLabel, NumField, TextField } from './fields';
+import { HealthFlagsForm } from '@/components/HealthFlagsForm';
+import { needsClearance } from '@/engine/healthFlags';
 
 export interface StepProps { d: OnboardingData; up: (p: Partial<OnboardingData>) => void }
 
@@ -27,8 +29,10 @@ export function Registration({ d, up, onGuest, onGoogle }: StepProps & { onGuest
   const bad = !!d.username && !validUsername(d.username);
   return (
     <>
-      <TextField label="Hunter name" value={d.hunterName} onChange={(v) => up({ hunterName: v })} />
-      <TextField label="Username (optional)" value={d.username ?? ''} placeholder="e.g. shadow_muiz" onChange={(v) => up({ username: cleanUsername(v) || undefined })} />
+      <Alert />
+      <TextField label="Hunter name" value={d.hunterName} onChange={(v) => up({ hunterName: v })} help="The name the System calls you. Friends in your Guild see it on your hunter card." />
+      <TextField label="Username (optional)" value={d.username ?? ''} placeholder="e.g. shadow_muiz" onChange={(v) => up({ username: cleanUsername(v) || undefined })}
+        help="A short handle shown as @username: 3–20 characters, lowercase letters, numbers, _ or a dot. Optional." />
       {d.username && !validUsername(d.username) && <p className="mono c-red" style={{ fontSize: 11 }}>[SYSTEM] 3–20 characters: a–z, 0–9, _ or .</p>}
       <button type="button" className="btn p full" style={{ marginTop: 14 }} disabled={!cloud || bad} onClick={onGoogle}>Sign in with Google</button>
       {!cloud && <p className="note">Cloud not configured yet — sign-in and Guilds switch on once Firebase is set up. Guest mode works fully offline.</p>}
@@ -37,33 +41,11 @@ export function Registration({ d, up, onGuest, onGoogle }: StepProps & { onGuest
   );
 }
 
-export function ProfileStep({ d, up }: StepProps) {
-  return (
-    <>
-      <div className="grid3" style={{ gridTemplateColumns: '1fr 1fr' }}>
-        <NumField label="Height" unit="cm" step={1} value={d.heightCm} onChange={(v) => up({ heightCm: v })} />
-        <NumField label="Age" step={1} value={d.age} onChange={(v) => up({ age: v })} />
-        <NumField label="Weight" unit="kg" value={d.startWeightKg} onChange={(v) => up({ startWeightKg: v })} />
-        <NumField label="Waist" unit="cm" value={d.startWaistCm} onChange={(v) => up({ startWaistCm: v })} />
-        <NumField label="Goal weight" unit="kg" value={d.goalWeightKg} onChange={(v) => up({ goalWeightKg: v })} />
-        <NumField label="Activity factor" step={0.05} value={d.activityFactor} onChange={(v) => up({ activityFactor: v })} />
-      </div>
-      <div className="fld"><span className="fl">Sex (for calorie maths)</span><Segmented label="Sex" value={d.sex} onChange={(v) => up({ sex: v })} options={[{ value: 'male', label: 'Male' }, { value: 'female', label: 'Female' }]} /></div>
-      <div className="fld"><span className="fl">Goal type</span><Segmented label="Goal type" value={d.goalType} onChange={(v) => up({ goalType: v })} options={[{ value: 'lose', label: 'Lose fat' }, { value: 'recomp', label: 'Recomp' }]} /></div>
-    </>
-  );
-}
-
 export function HealthStep({ d, up }: StepProps) {
-  const f = d.healthFlags;
-  const set = (p: Partial<typeof f>) => up({ healthFlags: { ...f, ...p } });
   return (
     <>
-      <p className="sub">Private — never shared with friends. These switch on the safety guardrails for you only.</p>
-      <Toggle checked={f.gout} onChange={(v) => set({ gout: v })} label="Gout history" detail="Water, purine and weight-rate guardrails" />
-      <Toggle checked={f.knee} onChange={(v) => set({ knee: v })} label="Knee issues" detail="Low-impact legs, running gate" />
-      <Toggle checked={f.nerve} onChange={(v) => set({ nerve: v })} label="Nerve tingling / numbness" detail="Thigh-nerve care, safer core moves" />
-      <TextField label="Other (optional)" value={f.other} onChange={(v) => set({ other: v })} />
+      <p className="sub">Private: never shared with friends. Answer like a gym intake form. Each switch turns on safety rules for you only.</p>
+      <HealthFlagsForm flags={d.healthFlags} sex={d.sex} onChange={(f) => up({ healthFlags: f })} />
     </>
   );
 }
@@ -71,20 +53,28 @@ export function HealthStep({ d, up }: StepProps) {
 export function WhyStep({ d, up }: StepProps) {
   return (
     <>
-      <TextField area label="Your Why" value={d.why} placeholder="Why does this matter?" onChange={(v) => up({ why: v })} />
-      <TextField area label="The Bad Ending" value={d.badEnding} placeholder="What happens if nothing changes?" onChange={(v) => up({ badEnding: v })} />
+      <TextField area label="Your Why" value={d.why} placeholder="Why does this matter?" onChange={(v) => up({ why: v })}
+        help="One or two honest lines: who or what you are doing this for. Example: “To keep up with my son on the beach.”" />
+      <TextField area label="The Bad Ending" value={d.badEnding} placeholder="What happens if nothing changes?" onChange={(v) => up({ badEnding: v })}
+        help="Where you end up in a year if nothing changes. Be specific, not harsh. Example: “Back at 90 kg and another gout attack.”" />
       <p className="note">Your Why appears after a missed day. The Bad Ending appears if a streak breaks.</p>
     </>
   );
 }
 
-export function FrameStep({ d, up }: StepProps) {
+export function SetupStep({ d, up }: StepProps) {
   return (
     <>
-      <p className="sub">Stand in front of a mirror. Compare the width of your collarbones with your hip bones.</p>
-      <div style={{ marginTop: 10 }}>
+      <div className="fld">
+        <FieldLabel as="span" label="Frame" help="Stand in front of a mirror. Compare the width of your collarbones with your hip bones. This only tunes which muscles the plan builds first." />
+      </div>
+      <div style={{ marginTop: 6 }}>
         <Segmented label="Frame" value={d.frame} onChange={(v) => up({ frame: v })} options={[{ value: 'V', label: 'V · shoulders wider' }, { value: 'H', label: 'H · about equal' }, { value: 'A', label: 'A · hips wider' }]} />
       </div>
+      <div className="fld" style={{ marginTop: 16 }}>
+        <FieldLabel as="span" label="Equipment you have" help="Switch on what you can use most days. No pull-up bar? The plan uses a table and towel rows instead until you get one." />
+      </div>
+      <EquipmentStep d={d} up={up} />
     </>
   );
 }
@@ -103,8 +93,9 @@ export function TestStep({ d, up }: StepProps) {
   return (
     <>
       <p className="sub">Do each test once, with good form. Stop if pain goes above 2/10. Your results set your starting step on each skill tree.</p>
+      {needsClearance(d.healthFlags) && <p className="mono c-red" style={{ fontSize: 12, marginTop: 6 }}>[SYSTEM] Your health check asks for a doctor’s OK first. Stop well before your limit, or enter 0 and the plan starts at step 1.</p>}
       {Object.entries(BASE_TESTS).map(([tree, t]) => (
-        <NumField key={tree} label={t.label} step={1} min={0} value={d.baseTests[tree] ?? 0} onChange={(v) => up({ baseTests: { ...d.baseTests, [tree]: Number.isFinite(v) ? v : 0 } })} />
+        <NumField key={tree} label={t.label} step={1} min={0} help="Count only clean reps (or seconds) with full range. Stop at 2 reps before failure or at any pain above 2/10. Not sure? Enter 0: the plan starts gently and moves you up."  value={d.baseTests[tree] ?? 0} onChange={(v) => up({ baseTests: { ...d.baseTests, [tree]: Number.isFinite(v) ? v : 0 } })} />
       ))}
     </>
   );
@@ -113,7 +104,7 @@ export function TestStep({ d, up }: StepProps) {
 export function PhotoStep({ onPhoto, count }: { onPhoto: (pose: string, f: File) => void; count: number }) {
   return (
     <>
-      <p className="sub">Episode 1 photos (optional). Stored only on this device — never uploaded.</p>
+      <p className="sub">Front, side and back, same light and spot each time. Stored only on this device, never uploaded.</p>
       {['front', 'side', 'back'].map((pose) => (
         <label key={pose} className="how" style={{ cursor: 'pointer' }}>
           <span className="ic"><Camera size={20} /></span>
@@ -122,6 +113,16 @@ export function PhotoStep({ onPhoto, count }: { onPhoto: (pose: string, f: File)
         </label>
       ))}
       <p className="note">{count} photo{count === 1 ? '' : 's'} saved</p>
+    </>
+  );
+}
+
+export function ReadyStep({ onPhoto, count }: { onPhoto: (pose: string, f: File) => void; count: number }) {
+  return (
+    <>
+      <HowStep />
+      <div className="lbl" style={{ marginTop: 16, marginBottom: 8 }}>Episode 1 photos (optional)</div>
+      <PhotoStep onPhoto={onPhoto} count={count} />
     </>
   );
 }
