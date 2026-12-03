@@ -32,3 +32,4 @@ export const Tag = make('Tag'); export const Target = make('Target'); export con
 export const WaterDrop = make('WaterDrop'); export const Waves = make('Waves'); export const Bolt = make('Bolt');
 export const Info = make('Info'); export const ExpandMore = make('ExpandMore');
 export const Sun = make('Sun'); export const DarkMode = make('DarkMode'); export const Contrast = make('Contrast');
+export const Upgrade = make('Upgrade'); export const OfflinePin = make('OfflinePin');

@@ -71,6 +71,9 @@ test('full hunter loop', async ({ page }) => {
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
   await shot(page, '02-how-it-works');
   await page.getByRole('button', { name: 'Enter the System' }).click();
+  // The PWA's first install shows "OFFLINE READY" at the top. It hides itself after 4 s, but the clock is frozen here.
+  const offline = page.getByRole('status').filter({ hasText: 'OFFLINE READY' });
+  if (await offline.waitFor({ timeout: 3000 }).then(() => true, () => false)) await offline.getByRole('button', { name: 'OK' }).click();
 
   // Quest tab: fill the E-Rank Daily Quest and claim.
   await expect(page.getByText('QUEST INFO', { exact: true })).toBeVisible();
