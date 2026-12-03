@@ -1,3 +1,4 @@
+import type { QuestLevel, QuestSession } from './questSession';
 import type { Marks } from './marks';
 import type { SurveyAnswers } from './survey';
 import type { Postpartum } from './postpartum';
@@ -47,6 +48,8 @@ export interface Profile {
   /** Home (bodyweight) or gym Daily Quest, and the gym routine. Missing = home. */
   training?: Training;
   /** Onboarding survey answers (private). Missing on profiles made before the survey. */
+  /** Easier/harder Daily Quest moves the hunter chose (targets unchanged). */
+  questLevel?: QuestLevel;
   survey?: SurveyAnswers;
   /** Postpartum recovery program (private). */
   postpartum?: Postpartum;
@@ -110,6 +113,8 @@ export interface DailyQuestProgress {
   walkSwap?: WalkSwap;
   /** Where today's quest is done (gym hunters can take a home day). Missing = the profile's training mode. */
   where?: TrainMode;
+  /** Today's timed quest session (engine/questSession.ts). */
+  session?: QuestSession;
 }
 
 export interface PenaltyState { active: boolean; startedAt?: number; done: boolean; mode: 'walk' | 'mobility' }

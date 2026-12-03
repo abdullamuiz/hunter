@@ -1,3 +1,4 @@
+import type { QuestSessionLog } from '@/engine/questSession';
 import type { Rank } from '@/data';
 import type { RunState } from '@/lib/gateRun';
 import type {
@@ -33,6 +34,8 @@ export interface KvState {
   rewardMeals?: { tokens: number; checkedWeek?: string };
   /** The 20-minute Baseline from onboarding (moves, rounds). */
   baseline?: Baseline;
+  /** Rated Daily Quest sessions, newest last (max 14). */
+  questSessions?: QuestSessionLog[];
 }
 
 export const emptyKv = (): KvState => ({ jointFlagDays: [], supplements: [], baseTests: {}, dungeonBreaks: 0, raidHealed: 0, feed: [] });

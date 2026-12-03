@@ -25,6 +25,7 @@ import { IntroSplash } from './components/IntroSplash';
 const DevComponents = lazy(() => import('./screens/DevComponents'));
 const DevCharacter = lazy(() => import('./screens/DevCharacter'));
 const DevPenalty = lazy(() => import('./screens/DevPenalty'));
+const DevForm = lazy(() => import('./screens/DevForm'));
 
 const NAV_TAB: Partial<Record<Screen, Screen>> = { shop: 'hunter', settings: 'hunter', credits: 'hunter', privacy: 'hunter' };
 
@@ -72,7 +73,7 @@ export function App() {
   if (route.screen === 'dev' && import.meta.env.DEV) {
     return (
       <Suspense fallback={null}>
-        {location.pathname === '/dev/character' ? <DevCharacter /> : location.pathname === '/dev/penalty' ? <DevPenalty /> : <DevComponents />}
+        {location.pathname === '/dev/character' ? <DevCharacter /> : location.pathname === '/dev/penalty' ? <DevPenalty /> : location.pathname === '/dev/form' ? <DevForm /> : <DevComponents />}
       </Suspense>
     );
   }

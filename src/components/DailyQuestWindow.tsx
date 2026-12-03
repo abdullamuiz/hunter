@@ -10,6 +10,8 @@ import { PortalRing } from './PortalRing';
 import { QuestRow } from './QuestRow';
 import { Button } from './Button';
 import { IndoorSwapSheet } from './IndoorSwapSheet';
+import { FormCoachSheet } from './form/FormCoachSheet';
+import { SessionBar } from './quest/SessionBar';
 import { useState } from 'react';
 
 const CLAIM_LABEL = {
@@ -28,6 +30,7 @@ export function DailyQuestWindow() {
   const fromC = RANKS.indexOf(s.game.rank) >= RANKS.indexOf('C');
   const optional = s.game.rank === 'M';
   const [swap, setSwap] = useState(false);
+  const [help, setHelp] = useState<string | null>(null);
   const swapped = !!p.walkSwap;
   const gymHunter = !!activeRoutine(s);
   const where = questWhere(s);
@@ -44,6 +47,7 @@ export function DailyQuestWindow() {
         </div>
       </div>
       <Goal />
+      {!p.excused && <SessionBar now={t} claimed={p.claimed} />}
       {gymHunter && !p.claimed && !p.excused && (
         <div style={{ marginBottom: 10 }}>
           <Segmented label="Where today" value={where} onChange={(v) => void s.setQuestWhere(v)} options={[{ value: 'gym', label: 'At the gym' }, { value: 'home', label: 'At home today' }]} />
@@ -51,12 +55,13 @@ export function DailyQuestWindow() {
       )}
       {items.map((it) => (
         <QuestRow key={it.key} label={it.label} value={p[it.key]} target={it.target} unit={it.unit} steps={stepsFor(it.unit)} selected={it.key === firstOpen}
-          altNote={it.substituted ? (it.reason === 'walk swapped indoors' || it.reason?.endsWith('for the walk') ? it.reason : `${it.reason} — same target`) : undefined} onAdd={(n) => void s.addCounter(it.key, n)} />
+          altNote={it.substituted ? (it.reason === 'walk swapped indoors' || it.reason?.endsWith('for the walk') ? it.reason : `${it.reason} — same target`) : undefined} onAdd={(n) => void s.addCounter(it.key, n)} onHelp={() => setHelp(it.label)} />
       ))}
       {!p.claimed && !p.excused && !recovery && (
         <Button variant="ghost" full small className="swap-link" onClick={() => setSwap(true)}>{swapped ? 'Change the indoor swap' : 'Staying in? Swap the walk for indoor work'}</Button>
       )}
       {swap && <IndoorSwapSheet open onClose={() => setSwap(false)} />}
+      {help && <FormCoachSheet key={help} open name={help} onClose={() => setHelp(null)} />}
       <Button variant="gold" full style={{ marginTop: 12 }} disabled={st !== 'claimable'} onClick={() => void s.claimDailyQuest()}>{CLAIM_LABEL[st]}</Button>
       <div className="hidden-q">
         {s.game.hiddenQuestDiscovered ? (

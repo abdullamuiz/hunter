@@ -9,6 +9,7 @@ import { countDay } from '@/engine/streak';
 import { hhmmToMin } from '@/engine/time';
 import { repo } from '@/db/repo';
 import { now, rng } from '@/lib/clock';
+import { endSession } from '@/engine/questSession';
 import type { JournalEntry } from '@/engine/types';
 import { SYSTEM } from '@/data';
 import { baseDqItems, dqItems, inRecovery, kneePainNow, mults, questWhere, weekKeyNow } from '../selectors';
@@ -115,6 +116,8 @@ export function questActions(get: GetFn, _set: SetFn): QuestActions {
       const w = begin(s);
       w.kv = { ...s.kv };
       w.today.dailyQuest.claimed = true;
+      // A running session ends with the claim; the hunter can still rate it.
+      if (w.today.dailyQuest.session && w.today.dailyQuest.session.state !== 'done') w.today.dailyQuest.session = endSession(w.today.dailyQuest.session, now());
       w.today.dailyQuest.substitutions = items.filter((i) => i.substituted).map((i) => `${i.key}: ${i.label}`);
       Object.assign(w.game, countDay(w.game));
       const r = claimRewards(w.game.shields);

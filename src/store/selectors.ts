@@ -1,3 +1,4 @@
+import { applyVariants } from '@/engine/questSession';
 // Derived values computed from store state via engine functions only.
 import { withSwap } from '@/engine/indoorSwap';
 import { gymItems, routineReady, safeRoutine, type GymRoutine, type TrainMode } from '@/engine/gymQuest';
@@ -85,8 +86,12 @@ export function questWhere(s: Pick<Snapshot, 'profile' | 'today' | 'body'>): Tra
 export function baseDqItems(s: Snapshot) {
   if (inRecovery(s.profile, todayKey(s))) return recoveryItems(s.profile.postpartum, todayKey(s), s.profile.survey?.lifeStage === 'pregnant');
   const r = questWhere(s) === 'gym' ? activeRoutine(s) : undefined;
-  return r ? gymItems(s.game.rank, r, questFlags(s)) : questItems(s.game.rank, questFlags(s));
+  if (r) return gymItems(s.game.rank, r, questFlags(s));
+  return applyVariants(questItems(s.game.rank, questFlags(s)), s.profile.questLevel, { knee: !!s.profile.healthFlags.knee || kneePainNow(s) >= 3 });
 }
+
+/** The rank's own home set before the hunter's easier/harder choice (for previews). */
+export const rankDqItems = (s: Snapshot) => questItems(s.game.rank, questFlags(s));
 
 /** Today's quest items: rank set (home or gym), guardrail swaps, then the hunter's own indoor swap for the walk. */
 export const dqItems = (s: Snapshot) => (inRecovery(s.profile, todayKey(s)) ? baseDqItems(s) : withSwap(baseDqItems(s), s.today.dailyQuest.walkSwap));

@@ -17,6 +17,7 @@ interface Profile {
   username?: string;          // public @handle
   avatarPhoto?: string;       // 256px JPEG data URL, device only (stripped from cloud sync)
   training?: { mode: 'home'|'gym'; routine?: { push: string[]; legs: string[]; core: string[] } }; // gym move ids (engine/gymQuest.ts); missing = home
+  questLevel?: { push?: number; legs?: number; core?: number }; // easier(-)/harder(+) Daily Quest moves, ±2
   survey?: SurveyAnswers;     // intake survey (engine/survey.ts), private; lifeStage 'none'|'pregnant'|'postpartum'
   postpartum?: Postpartum;    // recovery program state (engine/postpartum.ts, docs/POSTPARTUM.md), private
 }
@@ -49,6 +50,7 @@ interface GameState {
 interface DayLog {
   date: string;
   dailyQuest: { push: number; core: number; legs: number; walk: number; claimed: boolean; excused: boolean; substitutions: string[];
+    session?: { startedAt; state: 'work'|'rest'|'done'; since; workMs; restMs; rests; endedAt?; feel? };  // quest timer
     walkSwap?: { mode: 'cardio'|'reps'; minutes: number; extra: { push?; core?; legs? }; walkedKm: number };   // walk counts minutes while swapped
     where?: 'home'|'gym' }; // gym hunters' per-day choice; missing = profile.training.mode
   penalty: { active: boolean; startedAt?: number; done: boolean; mode: 'walk'|'mobility' };
@@ -64,6 +66,7 @@ interface DayLog {
 }
 
 // Dish book lives in KV state (kv.dishes). Foods come from data/foods.json.
+// kv.questSessions: last 14 rated quest sessions { date, workMs, restMs, rests, done, feel, verdict } (engine/questSession.ts).
 interface Dish { id: string; name: string; foods: string[]; treat?: boolean; createdAt: string; eatenCount: number }
 interface PlannedMeal { id: string; dishId: string; name: string; foods: string[]; treat?: boolean; plannedAt: number; eatenAt?: number }
 

@@ -75,7 +75,25 @@ test('full hunter loop', async ({ page }) => {
   // Quest tab: fill the E-Rank Daily Quest and claim.
   await expect(page.getByText('QUEST INFO', { exact: true })).toBeVisible();
   const add = (label: string, times: number) => async () => { for (let i = 0; i < times; i++) await page.getByRole('button', { name: label }).click(); };
-  await add('Add 5 reps to Incline push-ups', 6)();
+  // Water straight from the Quest tab.
+  await page.getByRole('button', { name: 'Add a cup of water (250 ml)' }).click();
+  await expect(page.getByLabel(/^1 of \d+ cups$/)).toBeVisible();
+  // One timed session for the whole quest; the how-to opens without leaving it.
+  await page.getByRole('button', { name: '▶ Start' }).click();
+  await expect(page.getByRole('timer', { name: 'Session running' })).toBeVisible();
+  await page.getByRole('button', { name: 'How to do Incline push-ups' }).click();
+  await expect(page.getByText('HOW TO · INCLINE PUSH-UPS')).toBeVisible();
+  await expect(page.getByRole('img', { name: /good form, animated/ })).toBeVisible();
+  await shot(page, '03a-form-coach');
+  await page.getByRole('button', { name: 'Avoid', exact: true }).click();
+  await expect(page.getByText('✕ Hips sagging')).toBeVisible();
+  await shot(page, '03b-form-avoid');
+  await page.keyboard.press('Escape');
+  await add('Add 5 reps to Incline push-ups', 3)();
+  await page.getByRole('button', { name: '❚❚ Rest' }).click();
+  await expect(page.getByRole('timer', { name: 'Resting' })).toBeVisible();
+  await page.getByRole('button', { name: '▶ Resume' }).click();
+  await add('Add 5 reps to Incline push-ups', 3)();
   await add('Add 30 sec to Plank / dead bug', 6)();
   await add('Add 5 reps to Sit-to-stands', 8)();
   await add('Add 1 km to Walk', 3)();
@@ -84,6 +102,12 @@ test('full hunter loop', async ({ page }) => {
   await expect(page.getByText('CLEARED', { exact: true })).toBeVisible();
   await shot(page, '04-quest-complete');
   while (await page.getByRole('button', { name: 'Continue' }).isVisible()) await page.getByRole('button', { name: 'Continue' }).click();
+  // The claim ended the session: rate it and get the System's feedback.
+  await expect(page.getByText('SESSION COMPLETE')).toBeVisible();
+  await page.getByRole('group', { name: 'How did that feel?' }).getByRole('button', { name: 'Just right' }).click();
+  await expect(page.getByText('[SYSTEM] JUST RIGHT')).toBeVisible();
+  await page.getByText('SESSION COMPLETE').scrollIntoViewIfNeeded();
+  await shot(page, '04a-session-feedback');
 
   // Gate session.
   await page.getByRole('button', { name: 'Gates' }).click();
@@ -107,7 +131,7 @@ test('full hunter loop', async ({ page }) => {
   // Vitals: log a cup.
   await page.getByRole('button', { name: 'Vitals' }).click();
   await page.getByRole('button', { name: '+ Cup (250 ml)' }).click();
-  await expect(page.getByLabel('1 cups')).toBeVisible();
+  await expect(page.getByLabel('2 cups')).toBeVisible();
   await shot(page, '07-vitals');
 
   // Hunter tab, then Shop from the License.
