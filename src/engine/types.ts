@@ -1,4 +1,6 @@
 import type { Marks } from './marks';
+import type { SurveyAnswers } from './survey';
+import type { Postpartum } from './postpartum';
 import type { PlacementState } from './placement';
 import type { RankCheckState } from './rankCheck';
 import type { TrainMode, Training } from './gymQuest';
@@ -44,6 +46,10 @@ export interface Profile {
   avatarPhoto?: string;
   /** Home (bodyweight) or gym Daily Quest, and the gym routine. Missing = home. */
   training?: Training;
+  /** Onboarding survey answers (private). Missing on profiles made before the survey. */
+  survey?: SurveyAnswers;
+  /** Postpartum recovery program (private). */
+  postpartum?: Postpartum;
 }
 
 export interface Settings {

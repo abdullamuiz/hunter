@@ -2,7 +2,7 @@ import type { SysLine } from '@/components/SystemWindow';
 import { addDays } from '@/engine/time';
 import { nextRank, rankDef, requirementStatus } from '@/engine/ranks';
 import type { HunterState } from '@/store/useHunter';
-import { guardrails, journey, rankInputs } from '@/store/selectors';
+import { guardrails, inRecovery, journey, rankInputs } from '@/store/selectors';
 
 /** 1–4 dynamic System lines for the Quest tab (guardrails first; never shaming). */
 export function systemLines(s: HunterState): SysLine[] {
@@ -20,7 +20,9 @@ export function systemLines(s: HunterState): SysLine[] {
   out.push({ tag: 'SYSTEM', text: dq.claimed ? 'Daily Quest cleared. The System is satisfied.' : dq.excused ? 'Rest Day Pass active. Recover well.' : 'Daily quests generated.' });
   const nr = nextRank(s.game.rank);
   if (nr) {
-    const pending = requirementStatus(rankDef(nr), rankInputs(snap), journey(s.profile)).filter((r) => !r.met);
+    // Pregnancy and postpartum recovery: no weight targets on screen; effort goals only.
+    const recovery = inRecovery(s.profile, s.today.date);
+    const pending = requirementStatus(rankDef(nr), rankInputs(snap), journey(s.profile)).filter((r) => !r.met && !(recovery && r.body));
     if (pending[0]) out.push({ tag: 'RANK', text: `Next: ${rankDef(nr).title} — ${pending[0].label}${pending[0].progress ? ` (now ${pending[0].progress})` : ''}` });
   }
   return out.slice(0, 5);

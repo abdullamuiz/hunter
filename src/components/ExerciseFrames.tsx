@@ -24,7 +24,7 @@ export function ExerciseFrames({ stepId, name, size = 220 }: { stepId: string; n
   const frame = reduced ? 2 : f;
   return (
     <div className="frames" style={{ maxWidth: size }}>
-      <img src={`/exercises/${slug}/frame-${frame}.png`} alt={`${name} pose, frame ${frame} of 3`} width={size} height={size} loading="lazy" decoding="async" />
+      <img src={`${import.meta.env.BASE_URL}exercises/${slug}/frame-${frame}.png`} alt={`${name} pose, frame ${frame} of 3`} width={size} height={size} loading="lazy" decoding="async" />
     </div>
   );
 }

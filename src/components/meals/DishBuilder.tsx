@@ -5,6 +5,7 @@ import { Toggle } from '@/components/Toggle';
 import { TextField } from '@/screens/onboarding/fields';
 import { FOODS } from '@/data';
 import { checkDish, foodsIn, purineFlags } from '@/engine/meals';
+import { excludedFoods } from '@/engine/survey';
 import type { Dish } from '@/engine/types';
 import { useHunter } from '@/store/useHunter';
 import { GROUP_TONE } from './FoodChips';
@@ -16,6 +17,9 @@ export function DishBuilder({ open, dish, onClose }: Props) {
   const save = useHunter((s) => s.saveDish);
   const remove = useHunter((s) => s.deleteDish);
   const gout = useHunter((s) => s.profile.healthFlags.gout);
+  const survey = useHunter((s) => s.profile.survey);
+  const [all, setAll] = useState(false);
+  const skip = all ? new Set<string>() : excludedFoods(survey?.diet, survey?.avoid);
   const [name, setName] = useState(dish?.name ?? '');
   const [treat, setTreat] = useState(!!dish?.treat);
   const [picked, setPicked] = useState<string[]>(dish?.foods ?? []);
@@ -36,12 +40,15 @@ export function DishBuilder({ open, dish, onClose }: Props) {
     <Sheet open={open} onClose={onClose} title={dish ? 'EDIT DISH' : 'BUILD A DISH'}>
       <TextField label="Dish name" value={name} placeholder="e.g. Chicken potato bowl" onChange={setName} />
       <Toggle checked={treat} onChange={setTreat} label="Flexible meal (treat)" detail="Two a week are part of the plan: family dinner, takeaway, dessert. No food rules. Strong weeks earn an extra Reward Meal." />
+      {!treat && (survey?.diet && survey.diet !== 'everything' || survey?.avoid.length) ? (
+        <Toggle checked={all} onChange={setAll} label="Show every food" detail="Off: only foods that fit the diet you chose (change it in Settings)." />
+      ) : null}
       {!treat && FOODS.groups.map((g) => (
         <fieldset key={g.id} className="fgroup">
           <legend><span className={`fdot ${GROUP_TONE[g.id]}`} aria-hidden="true" />{g.name} <span className="c-muted">· {check.counts[g.id]}</span></legend>
           <p className="it-d" style={{ margin: '0 0 6px' }}>{g.rule}</p>
           <div className="fpick">
-            {foodsIn(g.id).map((f) => (
+            {foodsIn(g.id).filter((f) => !skip.has(f.id) || picked.includes(f.id)).map((f) => (
               <button key={f.id} type="button" className={`fopt ${GROUP_TONE[g.id]}`} aria-pressed={picked.includes(f.id)} onClick={() => toggle(f.id, g.id)}>
                 {picked.includes(f.id) ? '✓ ' : ''}{f.name}{gout && f.purine === 'high' ? ' ⚠' : ''}
               </button>

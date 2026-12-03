@@ -19,11 +19,45 @@ test('full hunter loop', async ({ page }) => {
   await shot(page, '01-awakening');
   await page.getByRole('button', { name: 'Continue as guest' }).click();
   await page.getByRole('button', { name: 'Continue', exact: true }).click(); // choose your hunter
+  // The intake survey: five short pages; each needs its core answers before Continue.
+  const next = () => page.getByRole('button', { name: 'Continue', exact: true }).click();
+  const pick = (q: string, a: string) => page.getByRole('radiogroup', { name: q }).getByRole('radio', { name: a, exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Continue', exact: true })).toBeDisabled();
+  await pick('What is your main goal?', 'Lose weight Drop body fat steadily and keep it off.');
+  await shot(page, '01a-survey-goal');
+  await next();
+  await pick('How would you describe your build now?', 'Plus-sized');
+  await pick('What body are you working towards?', 'Athletic');
+  await pick('How does your weight usually change?', 'I gain fast and lose slowly');
+  await pick('When were you last in your best shape?', 'Not yet');
+  await next();
+  await pick('How often do you exercise now?', 'Rarely or never');
+  await pick('How often do you walk for 15+ minutes?', 'About once a month');
+  await pick('How do you feel after climbing stairs?', 'Very out of breath');
+  await pick('How flexible are you?', 'Not very');
+  await pick('What is a normal day like?', 'Mostly sitting');
+  await pick('What are your working hours?', 'Regular daytime');
+  await pick('How much time can you train most days?', '20 minutes');
+  await next();
+  await pick('How is your energy during the day?', 'Slump after lunch');
+  await pick('How much do you usually sleep?', '5–6 hours');
+  await pick('How much water do you drink a day?', 'About 2 glasses');
+  await next();
+  await pick('When do you usually have breakfast?', 'I skip it');
+  await pick('And lunch?', 'Noon–2 pm');
+  await pick('And dinner?', '6–8 pm');
+  await pick('How do you eat?', 'I eat everything Meat, fish, eggs, dairy, grains.');
+  await next();
   // A new install has no one's data: the profile starts empty and Continue waits for real numbers.
   await expect(page.getByLabel('Height (cm)', { exact: true })).toHaveValue('');
   await expect(page.getByRole('button', { name: 'Continue', exact: true })).toBeDisabled();
   for (const [l, v] of [['Height (cm)', '165'], ['Age', '35'], ['Weight (kg)', '92'], ['Waist (cm)', '100'], ['Goal weight (kg)', '68']]) await page.getByLabel(l, { exact: true }).fill(v);
-  for (let i = 0; i < 5; i++) await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  await next(); // profile
+  await next(); // health check
+  await expect(page.getByText('YOUR WELLNESS PROFILE', { exact: true })).toBeVisible();
+  await expect(page.getByText('Beginner', { exact: true })).toBeVisible();
+  await shot(page, '01c-wellness');
+  for (let i = 0; i < 4; i++) await next(); // wellness, form, why, setup
   // Baseline: home or gym, then a 20-minute circuit built from moves that are safe for this body.
   await page.getByRole('radio', { name: /No equipment/ }).click();
   await page.getByRole('button', { name: 'Continue', exact: true }).click();

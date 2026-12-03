@@ -11,6 +11,9 @@ import { begin } from '../work';
 import { estimatePlacement } from '@/engine/placement';
 import type { Baseline } from '@/engine/baseline';
 import type { Training } from '@/engine/gymQuest';
+import { eatWindowFrom, flagsFromSurvey, hydroFrom, rankCap, type SurveyAnswers } from '@/engine/survey';
+import type { Postpartum } from '@/engine/postpartum';
+import { RANKS } from '@/data';
 import { bodyInput, stepsFromBaseline } from './placement';
 import type { GetFn, SetFn } from '../useHunter';
 
@@ -24,6 +27,9 @@ export interface OnboardingData {
   /** Home or gym Daily Quest, with the gym routine. */
   training?: Training;
   username?: string; avatarPhoto?: string; startNeckCm?: number; startHipCm?: number;
+  /** Onboarding survey answers and, after childbirth, the recovery program. */
+  survey?: SurveyAnswers;
+  postpartum?: Postpartum;
 }
 
 export interface ProfileActions {
@@ -44,7 +50,7 @@ export function profileActions(get: GetFn, set: SetFn): ProfileActions {
       const s = get();
       const t = now();
       const day = gameDayKey(t);
-      const profile: Profile = { ...s.profile, ...d, onboardingDone: true };
+      const profile: Profile = { ...s.profile, ...d, healthFlags: d.survey ? flagsFromSurvey(d.survey, d.healthFlags) : d.healthFlags, onboardingDone: true };
       delete (profile as Partial<OnboardingData>).baseTests;
       delete (profile as Partial<OnboardingData>).baseline;
       const bl = d.baseline && d.baseline.rounds > 0 ? { ...d.baseline, date: day } : undefined;
@@ -63,11 +69,22 @@ export function profileActions(get: GetFn, set: SetFn): ProfileActions {
         w.habits = initialHabits();
       }
       w.kv = { ...s.kv, baseTests: d.baseTests, ...(bl ? { baseline: bl } : {}) };
-      // A fit hunter gets a 7-day Placement Trial instead of an instant rank.
-      const est = estimatePlacement(bodyInput(profile, [], null), bl).rank;
+      // A fit hunter gets a 7-day Placement Trial instead of an instant rank. The survey can only lower the estimate.
+      const raw = estimatePlacement(bodyInput(profile, [], null), bl).rank;
+      const cap = d.survey ? rankCap(d.survey) : raw;
+      const est = RANKS.indexOf(cap) < RANKS.indexOf(raw) ? cap : raw;
       if (fresh && est !== 'E') w.game = { ...w.game, placement: { status: 'trial', startDay: day, estimate: est } };
       set({ profile, skills });
       await get().commit(w);
+      // First run: start the schedule from the survey (usual meal times, water habit). Re-runs keep custom settings.
+      if (fresh && d.survey) {
+        const win = eatWindowFrom(d.survey);
+        const water = hydroFrom(d.survey, d.healthFlags.gout);
+        await get().updateSettings({
+          ...(win ? { eatWindow: win, cutoff: win.end } : {}),
+          ...(water ? { hydroTargetTraining: water.training, hydroTargetRest: water.rest } : {}),
+        });
+      }
     },
 
     updateProfile: async (patch) => {

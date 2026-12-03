@@ -2,7 +2,7 @@
 import { clearMark, markCount } from '@/engine/marks';
 import { activatePenalty, canSurvive, startPenalty } from '@/engine/penalty';
 import { now } from '@/lib/clock';
-import { jointActive, kneePainNow } from '../selectors';
+import { inRecovery, jointActive, kneePainNow } from '../selectors';
 import { begin, type Work } from '../work';
 import type { GetFn, SetFn } from '../useHunter';
 
@@ -31,7 +31,7 @@ export function markActions(get: GetFn, _set: SetFn): MarkActions {
       if (markCount(s.game.marks) === 0 || s.today.penalty.active || s.today.markQuest?.startedAt !== undefined) return;
       const w = begin(s);
       const snap = s.snapshot();
-      w.today.markQuest = startPenalty(activatePenalty(kneePainNow(snap), jointActive(snap)), now());
+      w.today.markQuest = startPenalty(activatePenalty(kneePainNow(snap), jointActive(snap) || inRecovery(snap.profile, snap.today.date)), now());
       await s.commit(w);
     },
 

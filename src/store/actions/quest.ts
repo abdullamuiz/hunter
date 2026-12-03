@@ -11,7 +11,7 @@ import { repo } from '@/db/repo';
 import { now, rng } from '@/lib/clock';
 import type { JournalEntry } from '@/engine/types';
 import { SYSTEM } from '@/data';
-import { baseDqItems, dqItems, kneePainNow, mults, questWhere, weekKeyNow } from '../selectors';
+import { baseDqItems, dqItems, inRecovery, kneePainNow, mults, questWhere, weekKeyNow } from '../selectors';
 import type { TrainMode } from '@/engine/gymQuest';
 import { planSwap, type SwapKey } from '@/engine/indoorSwap';
 import { addGold, applyLoot, award, begin, reverse, type Work } from '../work';
@@ -48,6 +48,7 @@ export function questActions(get: GetFn, _set: SetFn): QuestActions {
     const snap = { ...s.snapshot(), game: w.game, today: w.today };
     const wk = weekKeyNow(snap);
     if (!w.today.dailyQuest.claimed || w.today.hiddenQuestDone) return;
+    if (inRecovery(snap.profile, snap.today.date)) return; // no 'do double' challenge during pregnancy or recovery
     if (!hiddenQuestTriggered(w.today.dailyQuest, dqItems(snap), w.game.rank, kneePainNow(snap), wk, w.game.lastHiddenQuestWeek)) return;
     w.today.hiddenQuestDone = true;
     w.game.lastHiddenQuestWeek = wk;
@@ -62,7 +63,9 @@ export function questActions(get: GetFn, _set: SetFn): QuestActions {
       const s = get();
       const w = begin(s);
       w.today.dailyQuest = addToCounter(w.today.dailyQuest, key, delta);
-      if (key === 'walk' && delta !== 0 && !w.today.dailyQuest.walkSwap) w.game.counters.km = Math.max(0, Math.round((w.game.counters.km + delta) * 10) / 10);
+      // Only a walk counted in km adds to the distance counter (recovery walks count minutes).
+      const walkKm = dqItems(s.snapshot()).find((i) => i.key === 'walk')?.unit === 'km';
+      if (key === 'walk' && walkKm && delta !== 0 && !w.today.dailyQuest.walkSwap) w.game.counters.km = Math.max(0, Math.round((w.game.counters.km + delta) * 10) / 10);
       w.kv = { ...s.kv };
       checkHidden(w);
       await s.commit(w);

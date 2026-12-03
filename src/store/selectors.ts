@@ -7,6 +7,8 @@ import { activeBuffs, gateXpMult, goldMult, xpMult, type BuffContext } from '@/e
 import { latestWaist, prevWeekAvg, sevenDayAvg, avgOver } from '@/engine/bosses';
 import { buildFor } from '@/engine/physique';
 import { questItems, type QuestFlags } from '@/engine/dailyQuest';
+import { ppCalories, ppStatus, recoveryItems } from '@/engine/postpartum';
+import { goalCalories, maintenance } from '@/engine/nutrition';
 import { fastHours } from '@/engine/fasting';
 import { evaluateGuardrails, fastLossActive, jointLockActive, runningUnlocked, type Guardrail } from '@/engine/guardrails';
 import { cupTarget } from '@/engine/hydration';
@@ -66,8 +68,9 @@ export function questFlags(s: Snapshot): QuestFlags {
 
 /** Gym only with a complete routine; a gym hunter can mark a single day as a home day. */
 /** The gym routine with any move a newer health flag holds back removed; undefined if it no longer fills every slot. */
-export function activeRoutine(s: Pick<Snapshot, 'profile' | 'body'>): GymRoutine | undefined {
+export function activeRoutine(s: Pick<Snapshot, 'profile' | 'body' | 'today'>): GymRoutine | undefined {
   const p = s.profile;
+  if (inRecovery(p, s.today.date)) return undefined;
   if (p.training?.mode !== 'gym' || !p.training.routine) return undefined;
   const kg = [...s.body].reverse().find((r) => r.weightKg)?.weightKg ?? p.startWeightKg;
   const r = safeRoutine(p.training.routine, { bmi: bmi(kg, p.heightCm), age: p.age, flags: p.healthFlags, equipment: p.equipment });
@@ -80,12 +83,13 @@ export function questWhere(s: Pick<Snapshot, 'profile' | 'today' | 'body'>): Tra
 
 /** Today's set before the indoor swap: home or gym set for the rank, with guardrail swaps. */
 export function baseDqItems(s: Snapshot) {
+  if (inRecovery(s.profile, todayKey(s))) return recoveryItems(s.profile.postpartum, todayKey(s), s.profile.survey?.lifeStage === 'pregnant');
   const r = questWhere(s) === 'gym' ? activeRoutine(s) : undefined;
   return r ? gymItems(s.game.rank, r, questFlags(s)) : questItems(s.game.rank, questFlags(s));
 }
 
 /** Today's quest items: rank set (home or gym), guardrail swaps, then the hunter's own indoor swap for the walk. */
-export const dqItems = (s: Snapshot) => withSwap(baseDqItems(s), s.today.dailyQuest.walkSwap);
+export const dqItems = (s: Snapshot) => (inRecovery(s.profile, todayKey(s)) ? baseDqItems(s) : withSwap(baseDqItems(s), s.today.dailyQuest.walkSwap));
 
 export function todayCupTarget(s: Pick<Snapshot, 'settings' | 'today' | 'game' | 'body' | 'now'>): number {
   return cupTarget({
@@ -153,4 +157,17 @@ export function currentForm(s: Pick<Snapshot, 'body' | 'now' | 'profile' | 'game
     waistCm: latestWaist(s.body)?.cm ?? s.profile.startWaistCm,
     scanBodyFat: scan?.scan?.bodyFatPct ?? null,
   };
+}
+
+/** Pregnancy, or postpartum until she graduates the 28-day program: gentle Daily Quest, gentle Penalty Zone, no Gates. */
+export function inRecovery(p: Pick<Snapshot['profile'], 'survey' | 'postpartum'>, today: string): boolean {
+  if (p.survey?.lifeStage === 'pregnant') return true;
+  return p.survey?.lifeStage === 'postpartum' && !!p.postpartum && ppStatus(p.postpartum, today) !== 'graduated';
+}
+
+/** Daily calories: the goal's target, adjusted while breastfeeding (small deficit, 1,800 floor). */
+export function kcalTarget(p: Snapshot['profile'], kg: number): number {
+  const base = goalCalories(p.goalType, kg, p.heightCm, p.age, p.sex, p.activityFactor);
+  if (p.survey?.lifeStage !== 'postpartum' || !p.postpartum?.breastfeeding) return base;
+  return ppCalories(maintenance(kg, p.heightCm, p.age, p.sex, p.activityFactor), p.goalType, true);
 }
