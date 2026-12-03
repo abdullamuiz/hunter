@@ -1,5 +1,7 @@
 import type { Marks } from './marks';
 import type { PlacementState } from './placement';
+import type { RankCheckState } from './rankCheck';
+import type { TrainMode, Training } from './gymQuest';
 // Domain state shared by engine, db and stores (see docs/DATA_MODEL.md).
 import type { AttrId, Equipment, Rank } from '@/data';
 
@@ -40,6 +42,8 @@ export interface Profile {
   username?: string;
   /** Optional uploaded profile picture (small JPEG data URL). Stays on this device; friends see the hunter portrait. */
   avatarPhoto?: string;
+  /** Home (bodyweight) or gym Daily Quest, and the gym routine. Missing = home. */
+  training?: Training;
 }
 
 export interface Settings {
@@ -87,6 +91,8 @@ export interface GameState {
   marks?: Marks;
   /** Placement Trial: a fit hunter can be placed at D or C after 7 observed days. */
   placement?: PlacementState;
+  /** The 12-weekly Rank Check (missing = first one due 12 weeks after the program start). */
+  rankCheck?: RankCheckState;
 }
 
 import type { WalkSwap } from './indoorSwap';
@@ -96,6 +102,8 @@ export interface DailyQuestProgress {
   claimed: boolean; excused: boolean; substitutions: string[];
   /** Walk swapped for indoor work today (the walk counter then counts minutes). */
   walkSwap?: WalkSwap;
+  /** Where today's quest is done (gym hunters can take a home day). Missing = the profile's training mode. */
+  where?: TrainMode;
 }
 
 export interface PenaltyState { active: boolean; startedAt?: number; done: boolean; mode: 'walk' | 'mobility' }

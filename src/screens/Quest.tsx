@@ -3,6 +3,7 @@ import { SystemMessages } from '@/components/SystemMessages';
 import { PenaltyWindow } from '@/components/PenaltyWindow';
 import { MarksWindow } from '@/components/MarksWindow';
 import { PlacementCard } from '@/components/PlacementCard';
+import { RankCheckCard } from '@/components/RankCheckCard';
 import { DailyQuestWindow } from '@/components/DailyQuestWindow';
 import { StealthCard } from '@/components/StealthCard';
 import { BossCard } from '@/components/BossCard';
@@ -19,6 +20,7 @@ export function QuestScreen() {
       <PenaltyWindow />
       <MarksWindow />
       <PlacementCard />
+      <RankCheckCard />
       <DailyQuestWindow />
       <StealthCard />
       <BossCard />

@@ -1,5 +1,7 @@
 // Derived values computed from store state via engine functions only.
 import { withSwap } from '@/engine/indoorSwap';
+import { gymItems, routineReady, safeRoutine, type GymRoutine, type TrainMode } from '@/engine/gymQuest';
+import { bmi } from '@/engine/physique';
 import { RANKS } from '@/data';
 import { activeBuffs, gateXpMult, goldMult, xpMult, type BuffContext } from '@/engine/buffs';
 import { latestWaist, prevWeekAvg, sevenDayAvg, avgOver } from '@/engine/bosses';
@@ -62,8 +64,28 @@ export function questFlags(s: Snapshot): QuestFlags {
   return { kneePain: kneePainNow(s), thighTingling14Max: tingling14Max(s), runningLocked: !isRunningUnlocked(s), jointHotSwollen: jointActive(s) };
 }
 
-/** Today's quest items: rank set, guardrail swaps, then the hunter's own indoor swap for the walk. */
-export const dqItems = (s: Snapshot) => withSwap(questItems(s.game.rank, questFlags(s)), s.today.dailyQuest.walkSwap);
+/** Gym only with a complete routine; a gym hunter can mark a single day as a home day. */
+/** The gym routine with any move a newer health flag holds back removed; undefined if it no longer fills every slot. */
+export function activeRoutine(s: Pick<Snapshot, 'profile' | 'body'>): GymRoutine | undefined {
+  const p = s.profile;
+  if (p.training?.mode !== 'gym' || !p.training.routine) return undefined;
+  const kg = [...s.body].reverse().find((r) => r.weightKg)?.weightKg ?? p.startWeightKg;
+  const r = safeRoutine(p.training.routine, { bmi: bmi(kg, p.heightCm), age: p.age, flags: p.healthFlags, equipment: p.equipment });
+  return routineReady(r) ? r : undefined;
+}
+
+export function questWhere(s: Pick<Snapshot, 'profile' | 'today' | 'body'>): TrainMode {
+  return activeRoutine(s) ? s.today.dailyQuest.where ?? 'gym' : 'home';
+}
+
+/** Today's set before the indoor swap: home or gym set for the rank, with guardrail swaps. */
+export function baseDqItems(s: Snapshot) {
+  const r = questWhere(s) === 'gym' ? activeRoutine(s) : undefined;
+  return r ? gymItems(s.game.rank, r, questFlags(s)) : questItems(s.game.rank, questFlags(s));
+}
+
+/** Today's quest items: rank set (home or gym), guardrail swaps, then the hunter's own indoor swap for the walk. */
+export const dqItems = (s: Snapshot) => withSwap(baseDqItems(s), s.today.dailyQuest.walkSwap);
 
 export function todayCupTarget(s: Pick<Snapshot, 'settings' | 'today' | 'game' | 'body' | 'now'>): number {
   return cupTarget({

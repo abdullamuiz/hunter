@@ -67,6 +67,8 @@ export interface DailyQuestData {
   hiddenQuest: { unlockRank: Rank; multiplier: number; maxPerWeek: number; reward: { gold: number } };
   steps: Record<DqUnit, [number, number]>;
   ranks: Record<'E' | 'D' | 'C' | 'B' | 'A' | 'S', DqItem[]>;
+  /** Gym set targets (reps) for the hunter's own moves; the walk comes from the home set. */
+  gymRanks: Record<'E' | 'D' | 'C' | 'B' | 'A' | 'S', Record<'push' | 'legs' | 'core', number>>;
   penaltyQuest: {
     default: { label: string; minutes: number };
     kneeMode: { label: string; minutes: number };

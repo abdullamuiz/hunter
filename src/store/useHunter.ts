@@ -20,6 +20,7 @@ import { markActions, type MarkActions } from './actions/marks';
 import { vitalsActions, type VitalsActions } from './actions/vitals';
 import { mealActions, type MealActions } from './actions/meals';
 import { placementActions, type PlacementActions } from './actions/placement';
+import { rankCheckActions, type RankCheckActions } from './actions/rankCheck';
 import { bodyActions, type BodyActions } from './actions/body';
 import { shopActions, type ShopActions } from './actions/shop';
 import { profileActions, type ProfileActions } from './actions/profile';
@@ -37,7 +38,7 @@ export interface CoreActions {
   toast: (text: string, tone?: Toast['tone']) => void;
 }
 
-export type HunterState = DataState & CoreActions & QuestActions & VitalsActions & BodyActions & ShopActions & ProfileActions & GateActions & MealActions & MarkActions & PlacementActions;
+export type HunterState = DataState & CoreActions & QuestActions & VitalsActions & BodyActions & ShopActions & ProfileActions & GateActions & MealActions & MarkActions & PlacementActions & RankCheckActions;
 
 let toastId = 1;
 const KV_KEY = 'state';
@@ -231,6 +232,7 @@ export const useHunter = create<HunterState>()((set, get) => {
     ...vitalsActions(get2, set2),
     ...mealActions(get2, set2),
     ...placementActions(get2, set2),
+    ...rankCheckActions(get2, set2),
     ...bodyActions(get2, set2),
     ...shopActions(get2, set2),
     ...profileActions(get2, set2),

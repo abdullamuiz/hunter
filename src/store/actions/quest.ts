@@ -11,8 +11,8 @@ import { repo } from '@/db/repo';
 import { now, rng } from '@/lib/clock';
 import type { JournalEntry } from '@/engine/types';
 import { SYSTEM } from '@/data';
-import { dqItems, kneePainNow, mults, questFlags, weekKeyNow } from '../selectors';
-import { questItems } from '@/engine/dailyQuest';
+import { baseDqItems, dqItems, kneePainNow, mults, questWhere, weekKeyNow } from '../selectors';
+import type { TrainMode } from '@/engine/gymQuest';
 import { planSwap, type SwapKey } from '@/engine/indoorSwap';
 import { addGold, applyLoot, award, begin, reverse, type Work } from '../work';
 import type { GetFn, SetFn } from '../useHunter';
@@ -22,6 +22,8 @@ export interface QuestActions {
   claimDailyQuest: () => Promise<boolean>;
   /** Swap today's walk for indoor work (picks = quest items that get extra reps; empty = cardio only). null = back to the walk. */
   swapWalk: (picks: SwapKey[] | null) => Promise<void>;
+  /** Gym hunters: do today's quest at the gym or at home. Counts in the same unit carry over; others restart. */
+  setQuestWhere: (where: TrainMode) => Promise<void>;
   enterPenalty: () => Promise<void>;
   survivePenalty: () => Promise<boolean>;
   toggleTick: (id: string) => Promise<void>;
@@ -78,9 +80,25 @@ export function questActions(get: GetFn, _set: SetFn): QuestActions {
         delete dq.walkSwap;
       } else {
         const walked = p.walkSwap ? p.walkSwap.walkedKm : p.walk;
-        dq.walkSwap = planSwap(questItems(s.game.rank, questFlags(s.snapshot())), walked, picks);
+        dq.walkSwap = planSwap(baseDqItems(s.snapshot()), walked, picks);
         if (!p.walkSwap) dq.walk = 0; // the walk counter now counts indoor minutes
       }
+      w.today.dailyQuest = dq;
+      await s.commit(w);
+    },
+
+    setQuestWhere: async (where) => {
+      const s = get();
+      const p = s.today.dailyQuest;
+      const snap = s.snapshot();
+      if (p.claimed || p.excused || questWhere(snap) === where) return;
+      const before = baseDqItems(snap);
+      const dq = { ...p, where };
+      const after = baseDqItems({ ...snap, today: { ...snap.today, dailyQuest: dq } });
+      if (questWhere({ ...snap, today: { ...snap.today, dailyQuest: dq } }) !== where) return; // no gym routine yet
+      for (const it of after) if (before.find((b) => b.key === it.key)?.unit !== it.unit) dq[it.key] = 0;
+      if (p.walkSwap) dq.walkSwap = planSwap(after, p.walkSwap.walkedKm, Object.keys(p.walkSwap.extra) as SwapKey[]);
+      const w = begin(s);
       w.today.dailyQuest = dq;
       await s.commit(w);
     },

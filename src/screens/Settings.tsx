@@ -5,6 +5,7 @@ import { HealthFlagsForm } from '@/components/HealthFlagsForm';
 import { Button } from '@/components/Button';
 import { TextField } from './onboarding/fields';
 import { EquipmentStep } from './onboarding/steps';
+import { TrainingSettings } from '@/components/training/TrainingSettings';
 import { DISCLAIMER } from '@/engine/guardrails';
 import { downloadText } from '@/lib/ics';
 import { validateBackup, type Backup } from '@/lib/backup';
@@ -85,6 +86,10 @@ export function SettingsScreen() {
           <TimeField label="Reminders from" value={st.hydroReminderWindow.start} onChange={(v) => set({ hydroReminderWindow: { ...st.hydroReminderWindow, start: v } })} />
           <TimeField label="Reminders until" value={st.hydroReminderWindow.end} onChange={(v) => set({ hydroReminderWindow: { ...st.hydroReminderWindow, end: v } })} />
         </div>
+      </SystemWindow>
+
+      <SystemWindow tab="TRAINING · HOME OR GYM">
+        <TrainingSettings />
       </SystemWindow>
 
       <SystemWindow tab="EQUIPMENT · PULL TRACK">

@@ -60,6 +60,22 @@ export function trialEvidence(s: Snapshot & { body: BodyEntry[] }, start: string
   };
 }
 
+/** Move skill trees up to the given steps (never down). Returns the trees that moved. */
+export async function raiseSkills(get: GetFn, set: SetFn, steps: Record<string, string>): Promise<string[]> {
+  const s = get();
+  const moved: string[] = [];
+  const skills = s.skills.map((k) => {
+    const to = steps[k.treeId];
+    if (!to) return k;
+    const ids = treeSteps(k.treeId, s.profile.equipment).map((st) => st.id);
+    if (ids.indexOf(to) <= ids.indexOf(k.currentStepId)) return k;
+    moved.push(k.treeId);
+    return { ...k, currentStepId: to, unlockHits: 0 };
+  });
+  if (moved.length) { await repo.putSkills(skills); set({ skills }); }
+  return moved;
+}
+
 function close(w: Work, p: PlacementState, result: PlacementState['result'], day: string) {
   w.game = { ...w.game, placement: { ...p, status: 'done', result, endDay: day } };
 }
@@ -88,14 +104,7 @@ export function placementActions(get: GetFn, set: SetFn): PlacementActions {
       const w = begin(s);
       close(w, p, r.rank, s.today.date);
       // The observed retest also sets starting steps (only ever raising them). Only a C placement may reach rank-gated steps.
-      const steps = stepsFromBaseline(p.retest, s.profile.equipment, r.rank === 'C');
-      const skills = s.skills.map((k) => {
-        const to = steps[k.treeId];
-        if (!to) return k;
-        const ids = treeSteps(k.treeId, s.profile.equipment).map((st) => st.id);
-        return ids.indexOf(to) > ids.indexOf(k.currentStepId) ? { ...k, currentStepId: to, unlockHits: 0 } : k;
-      });
-      if (skills.some((k, i) => k !== s.skills[i])) { await repo.putSkills(skills); set({ skills }); }
+      await raiseSkills(get, set, stepsFromBaseline(p.retest, s.profile.equipment, r.rank === 'C'));
       const order = ['E', 'D', 'C'];
       if (order.indexOf(r.rank) > order.indexOf(w.game.rank)) {
         w.game.rank = r.rank;
