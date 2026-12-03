@@ -4,13 +4,11 @@ import { Emblem } from '@/components/Emblem';
 import { Segmented } from '@/components/Segmented';
 import { Toggle } from '@/components/Toggle';
 import { isCloudConfigured } from '@/cloud/config';
-import { BASE_TESTS } from '@/engine/program';
 import { DISCLAIMER } from '@/engine/guardrails';
 import type { Equipment } from '@/engine/types';
 import type { OnboardingData } from '@/store/actions/profile';
-import { FieldLabel, NumField, TextField } from './fields';
+import { FieldLabel, TextField } from './fields';
 import { HealthFlagsForm } from '@/components/HealthFlagsForm';
-import { needsClearance } from '@/engine/healthFlags';
 
 export interface StepProps { d: OnboardingData; up: (p: Partial<OnboardingData>) => void }
 
@@ -87,18 +85,6 @@ const EQ: { id: Equipment; label: string }[] = [
 export function EquipmentStep({ d, up }: StepProps) {
   const toggle = (id: Equipment, on: boolean) => up({ equipment: on ? [...d.equipment, id] : d.equipment.filter((x) => x !== id) });
   return <>{EQ.map((e) => <Toggle key={e.id} checked={d.equipment.includes(e.id)} onChange={(v) => toggle(e.id, v)} label={e.label} />)}</>;
-}
-
-export function TestStep({ d, up }: StepProps) {
-  return (
-    <>
-      <p className="sub">Do each test once, with good form. Stop if pain goes above 2/10. Your results set your starting step on each skill tree.</p>
-      {needsClearance(d.healthFlags) && <p className="mono c-red" style={{ fontSize: 12, marginTop: 6 }}>[SYSTEM] Your health check asks for a doctor’s OK first. Stop well before your limit, or enter 0 and the plan starts at step 1.</p>}
-      {Object.entries(BASE_TESTS).map(([tree, t]) => (
-        <NumField key={tree} label={t.label} step={1} min={0} help="Count only clean reps (or seconds) with full range. Stop at 2 reps before failure or at any pain above 2/10. Not sure? Enter 0: the plan starts gently and moves you up."  value={d.baseTests[tree] ?? 0} onChange={(v) => up({ baseTests: { ...d.baseTests, [tree]: Number.isFinite(v) ? v : 0 } })} />
-      ))}
-    </>
-  );
 }
 
 export function PhotoStep({ onPhoto, count }: { onPhoto: (pose: string, f: File) => void; count: number }) {

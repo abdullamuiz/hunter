@@ -3,6 +3,7 @@ import { activeFlags, fastingOff } from '@/engine/healthFlags';
 import { bmi, bmiBand, estBodyFat, healthyTarget } from '@/engine/physique';
 import { goalCalories, maintenance, proteinRange, waistToHeight, weeksToGoal } from '@/engine/nutrition';
 import type { OnboardingData } from '@/store/actions/profile';
+import { bestBodyFat, navyBodyFat } from '@/engine/placement';
 
 const BAND = { under: 'Underweight', healthy: 'Healthy', over: 'Overweight', obese: 'Obese range' } as const;
 const WHTR = { healthy: 'Healthy (under 0.5)', raised: 'Raised risk (aim under 0.5)', high: 'High risk (aim under 0.5)' } as const;
@@ -14,6 +15,7 @@ export function StartingStats({ d }: { d: OnboardingData }) {
   const b = bmi(d.startWeightKg, d.heightCm);
   const h = healthyTarget(d.heightCm, d.sex);
   const w = waistToHeight(d.startWaistCm, d.heightCm);
+  const fat = bestBodyFat(estBodyFat(b, d.age, d.sex), navyBodyFat(d.sex, d.heightCm, d.startWaistCm, d.startNeckCm, d.startHipCm));
   const mt = maintenance(d.startWeightKg, d.heightCm, d.age, d.sex, d.activityFactor);
   const eat = goalCalories(d.goalType, d.startWeightKg, d.heightCm, d.age, d.sex, d.activityFactor);
   const [p0, p1] = proteinRange(d.goalWeightKg);
@@ -21,7 +23,7 @@ export function StartingStats({ d }: { d: OnboardingData }) {
   const flags = activeFlags(d.healthFlags);
   const rows: [string, string, string?][] = [
     ['BMI', `${b}`, `${BAND[bmiBand(b)]} · healthy for your height: ${h.minKg}–${h.maxKg} kg`],
-    ['Body fat', `~${estBodyFat(b, d.age, d.sex)}%`, 'Estimate from BMI, age and sex. A scan is more accurate.'],
+    ['Body fat', `~${fat.pct}%`, fat.source === 'BMI' ? 'Estimate from BMI, age and sex. Add neck and hips, or a scan, for a better one.' : 'Tape measures blended with BMI, so fat on hips and thighs counts too.'],
     ['Waist ÷ height', `${w.ratio}`, WHTR[w.band]],
     ['Maintenance', `${mt.toLocaleString()} kcal`, 'Calories a normal day burns at your activity level.'],
     ['Eat', `${eat.toLocaleString()} kcal`, d.goalType === 'lose' ? 'Fat loss: about 500 below maintenance (never under 1,500).' : 'Recomposition: around maintenance.'],

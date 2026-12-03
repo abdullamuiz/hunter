@@ -9,7 +9,7 @@ type Equipment = 'pullup_bar'|'park_bar'|'table'|'chair'|'backpack'|'band';
 
 interface Profile {
   id: 'me'; hunterName: string; age: number; sex: 'male'|'female';
-  heightCm: number; startWeightKg: number; goalWeightKg: number; startWaistCm: number;
+  heightCm: number; startWeightKg: number; goalWeightKg: number; startWaistCm: number; startNeckCm?: number; startHipCm?: number;
   activityFactor: number; frame: 'V'|'H'|'A'; equipment: Equipment[]; goalType: 'lose'|'recomp';
   healthFlags: { gout; knee; nerve; other: string;   // private; booleans unless noted
     heart?; chestPain?; dizziness?; bloodPressure?; medication?; back?; shoulder?; diabetes?; eatingHistory?; pregnancy?; asthma? };
@@ -37,6 +37,7 @@ interface GameState {
   programStartDate: string;
   counters: { gates: number; km: number; hydroDays: number; journals: number; cleanFasts: number; lightsOutNights: number; nutritionDays: number };
   prs: Record<string, { reps?: number; seconds?: number; date: string }>;
+  placement?: { status: 'trial'|'done'|'skipped'; startDay: string; estimate: Rank; retest?: Record<string, number>; retestDay?: string; result?: Rank; endDay?: string };
   marks?: { count: number; redemption: number; sealed: { gold: number; day: string }[]; effortDay?: string }; // Penalty Marks, max 3
 }
 

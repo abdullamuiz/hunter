@@ -9,6 +9,7 @@ import { SystemWindow } from '../SystemWindow';
 import { Segmented } from '../Segmented';
 import { Button } from '../Button';
 import { NumField } from '@/screens/onboarding/fields';
+import { HIP_HELP, NECK_HELP } from '@/screens/onboarding/tapeHelp';
 
 const BodyChart = lazy(() => import('./BodyChart'));
 
@@ -19,6 +20,9 @@ export function BodyPanel() {
   const [waist, setWaist] = useState(NaN);
   const [bf, setBf] = useState(NaN);
   const [vfl, setVfl] = useState(NaN);
+  const [neck, setNeck] = useState(NaN);
+  const [hip, setHip] = useState(NaN);
+  const f = (x: number) => (Number.isFinite(x) ? x : undefined);
   const a = avgs(s.snapshot());
   const lw = latestWaist(s.body);
   const kcal = goalCalories(s.profile.goalType, a.avg7 ?? s.profile.startWeightKg, s.profile.heightCm, s.profile.age, s.profile.sex, s.profile.activityFactor);
@@ -26,8 +30,8 @@ export function BodyPanel() {
   const delta = a.avg7 !== null && a.prev !== null ? a.prev - a.avg7 : null;
   const save = async () => {
     const scan = Number.isFinite(bf) || Number.isFinite(vfl) ? { bodyFatPct: Number.isFinite(bf) ? bf : undefined, vfl: Number.isFinite(vfl) ? vfl : undefined } : undefined;
-    await s.logBody({ weightKg: Number.isFinite(w) ? w : undefined, waistCm: Number.isFinite(waist) ? waist : undefined, scan });
-    setW(NaN); setWaist(NaN); setBf(NaN); setVfl(NaN);
+    await s.logBody({ weightKg: f(w), waistCm: f(waist), neckCm: f(neck), hipCm: f(hip), scan });
+    setW(NaN); setWaist(NaN); setBf(NaN); setVfl(NaN); setNeck(NaN); setHip(NaN);
   };
   return (
     <SystemWindow tab="BODY · PRIVATE">
@@ -42,10 +46,12 @@ export function BodyPanel() {
       <div className="grid3" style={{ gridTemplateColumns: '1fr 1fr', marginTop: 4 }}>
         <NumField label="Weight" unit="kg" value={w} onChange={setW} />
         <NumField label="Waist at navel" unit="cm" value={waist} onChange={setWaist} />
+        <NumField label="Neck" unit="cm" value={neck} onChange={setNeck} help={NECK_HELP} />
+        <NumField label="Hips" unit="cm" value={hip} onChange={setHip} help={HIP_HELP} />
         <NumField label="Scan body fat" unit="%" value={bf} onChange={setBf} />
         <NumField label="Scan visceral fat" step={1} value={vfl} onChange={setVfl} />
       </div>
-      <Button variant="primary" full style={{ marginTop: 10 }} onClick={() => void save()} disabled={![w, waist, bf, vfl].some(Number.isFinite)}>Log body entry</Button>
+      <Button variant="primary" full style={{ marginTop: 10 }} onClick={() => void save()} disabled={![w, waist, neck, hip, bf, vfl].some(Number.isFinite)}>Log body entry</Button>
     </SystemWindow>
   );
 }

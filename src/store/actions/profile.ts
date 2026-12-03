@@ -8,6 +8,8 @@ import type { Equipment, HealthFlags, Profile, Settings } from '@/engine/types';
 import { exportAll, importAll, wipeAll, type Backup } from '@/lib/backup';
 import { now } from '@/lib/clock';
 import { begin } from '../work';
+import { placeHunter } from '@/engine/placement';
+import { bodyInput } from './placement';
 import type { GetFn, SetFn } from '../useHunter';
 
 export interface OnboardingData {
@@ -15,7 +17,7 @@ export interface OnboardingData {
   goalType: Profile['goalType']; activityFactor: number; age: number; sex: Profile['sex'];
   healthFlags: HealthFlags; why: string; badEnding: string; frame: Profile['frame']; equipment: Equipment[];
   baseTests: Record<string, number>;
-  username?: string; avatarPhoto?: string;
+  username?: string; avatarPhoto?: string; startNeckCm?: number; startHipCm?: number;
 }
 
 export interface ProfileActions {
@@ -51,6 +53,9 @@ export function profileActions(get: GetFn, set: SetFn): ProfileActions {
         w.habits = initialHabits();
       }
       w.kv = { ...s.kv, baseTests: d.baseTests };
+      // A fit hunter gets a 7-day Placement Trial instead of an instant rank.
+      const est = placeHunter(bodyInput(profile, [], null), d.baseTests, trackFor(d.equipment) === 'bar').rank;
+      if (fresh && est !== 'E') w.game = { ...w.game, placement: { status: 'trial', startDay: day, estimate: est } };
       set({ profile, skills });
       await get().commit(w);
     },
