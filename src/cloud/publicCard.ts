@@ -11,7 +11,7 @@ export interface PublicCard {
   shadowsRisen: number; skillWeb: Record<string, number>; journeyPct?: number; guildIds: string[]; updatedAt: number;
 }
 
-export const FORBIDDEN_KEYS = ['weightKg', 'waistCm', 'avg7', 'bodyFatPct', 'vfl', 'healthFlags', 'journal', 'mealTags', 'fast', 'photos', 'why', 'badEnding'];
+export const FORBIDDEN_KEYS = ['weightKg', 'waistCm', 'avg7', 'bodyFatPct', 'vfl', 'healthFlags', 'journal', 'mealTags', 'fast', 'photos', 'why', 'badEnding', 'survey', 'postpartum'];
 
 export interface CardInput {
   profile: Profile; game: GameState; habits: Habit[]; claimedToday: boolean; skillWeb: Record<string, number>;

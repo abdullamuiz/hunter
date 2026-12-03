@@ -38,6 +38,8 @@ export interface RolloverInput {
   trainingDays: number[];
   kneePain: number;
   jointHotSwollen: boolean;
+  /** Pregnancy or postpartum recovery: the Penalty Zone is seated mobility, never a brisk walk. */
+  gentle?: boolean;
 }
 
 export interface RolloverResult {
@@ -92,7 +94,7 @@ export function rollover(inp: RolloverInput): RolloverResult {
   // Penalty is decided by the day that just ended.
   const yesterdayMissed = events.some((e) => e.type === 'miss' && e.day === addDays(today, -1));
   if (yesterdayMissed && !isMonarch && !todayLog.penalty.active && !todayLog.penalty.done) {
-    todayLog.penalty = activatePenalty(inp.kneePain, inp.jointHotSwollen);
+    todayLog.penalty = activatePenalty(inp.kneePain, inp.jointHotSwollen || !!inp.gentle);
     events.push({ type: 'penalty', day: today });
   }
 

@@ -8,7 +8,9 @@ import { DoubleDungeonCard } from '@/components/gate/DoubleDungeonCard';
 import { gateSections, jobChangeState, missionsFor } from '@/lib/gateView';
 import { newRun } from '@/lib/gateRun';
 import { findGate } from '@/engine/gates';
-import { programInfo } from '@/store/selectors';
+import { inRecovery, programInfo } from '@/store/selectors';
+import { navigate } from '@/lib/router';
+import { Button } from '@/components/Button';
 import { now } from '@/lib/clock';
 import type { GateDef } from '@/data';
 
@@ -16,6 +18,16 @@ export function GatesScreen() {
   const s = useHunter();
   const [trial, setTrial] = useState(false);
   if (s.activeRun && !s.runHidden) return <GateSession />;
+  if (inRecovery(s.profile, s.today.date)) {
+    return (
+      <SystemWindow header="GATES SEALED" subtitle="Recovery comes first">
+        <div className="sys"><p><span>[SYSTEM]</span>{s.profile.survey?.lifeStage === 'pregnant'
+          ? 'Gates stay sealed during pregnancy. Your Daily Quest is gentle walking and breathing.'
+          : 'Gates open when you graduate the 28-day Recovery Program. Your sessions are on the Quest tab, 30 minutes or less each.'}</p></div>
+        <Button variant="primary" full style={{ marginTop: 10 }} onClick={() => navigate('quest')}>Go to the Quest tab</Button>
+      </SystemWindow>
+    );
+  }
   const sec = gateSections(s);
   const prog = programInfo(s.snapshot());
   const job = jobChangeState(s);

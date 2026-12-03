@@ -17,6 +17,8 @@ interface Profile {
   username?: string;          // public @handle
   avatarPhoto?: string;       // 256px JPEG data URL, device only (stripped from cloud sync)
   training?: { mode: 'home'|'gym'; routine?: { push: string[]; legs: string[]; core: string[] } }; // gym move ids (engine/gymQuest.ts); missing = home
+  survey?: SurveyAnswers;     // intake survey (engine/survey.ts), private; lifeStage 'none'|'pregnant'|'postpartum'
+  postpartum?: Postpartum;    // recovery program state (engine/postpartum.ts, docs/POSTPARTUM.md), private
 }
 
 interface Settings {

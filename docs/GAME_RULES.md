@@ -86,6 +86,9 @@ Arrives every game day (reset **04:00 local**, Indian/Maldives). Cannot be decli
 - 12 weeks after the program start, and every 12 weeks after each check, the Quest tab offers the **Rank Check**: the 20-minute circuit again (home or gym, the last circuit's moves prefilled), or **Keep training** (next offer in 12 weeks). Settings shows the countdown.
 - The check raises strength steps only (same mapping as the baseline; a C-tier circuit may reach rank-gated steps because 12 weeks of logged training are the observation). It gives no XP or gold and never sets rank directly: rank still comes from `evaluateRank` (body, streak, steps). The result shows points vs. the last check.
 
+### Pregnancy & postpartum recovery (`engine/postpartum.ts`, docs/POSTPARTUM.md)
+Health guardrails override the fixed rank set: the Daily Quest becomes the gentle recovery set (timed walk, breathing, pelvic floor; rep targets grow by program week after clearance), the penalty is 10 min seated mobility, Gates are sealed, no indoor swap or hidden quest, and weight/waist rank targets pause until graduation.
+
 ## 4. Streak, shields, Penalty Zone
 - A day **counts** if the Daily Quest was claimed **or** a Rest Day Pass was used.
 - On rollover, if the day did not count:

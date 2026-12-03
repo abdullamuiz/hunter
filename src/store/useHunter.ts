@@ -12,7 +12,7 @@ import { isDungeonBreak } from '@/engine/gates';
 import { now } from '@/lib/clock';
 import { RANKS } from '@/data';
 import type { RunState } from '@/lib/gateRun';
-import { avgs, journey, kneePainNow, rankInputs, type Snapshot } from './selectors';
+import { avgs, inRecovery, journey, kneePainNow, rankInputs, type Snapshot } from './selectors';
 import { addGold, award, begin, type Work } from './work';
 import { emptyKv, type DataState, type KvState, type Toast } from './types';
 import { questActions, type QuestActions } from './actions/quest';
@@ -25,6 +25,7 @@ import { bodyActions, type BodyActions } from './actions/body';
 import { shopActions, type ShopActions } from './actions/shop';
 import { profileActions, type ProfileActions } from './actions/profile';
 import { gateActions, type GateActions } from './actions/gates';
+import { postpartumActions, type PostpartumActions } from './actions/postpartum';
 
 export interface CoreActions {
   init: () => Promise<void>;
@@ -38,7 +39,7 @@ export interface CoreActions {
   toast: (text: string, tone?: Toast['tone']) => void;
 }
 
-export type HunterState = DataState & CoreActions & QuestActions & VitalsActions & BodyActions & ShopActions & ProfileActions & GateActions & MealActions & MarkActions & PlacementActions & RankCheckActions;
+export type HunterState = DataState & CoreActions & QuestActions & VitalsActions & BodyActions & ShopActions & ProfileActions & GateActions & MealActions & MarkActions & PlacementActions & RankCheckActions & PostpartumActions;
 
 let toastId = 1;
 const KV_KEY = 'state';
@@ -175,7 +176,7 @@ export const useHunter = create<HunterState>()((set, get) => {
       const days = Object.fromEntries(keys.map((k, i) => [k, logs[i]]));
       const r = engineRollover({
         game: s.game, habits: s.habits, days, now: t, trainingDays: s.settings.trainingDays, kneePain: kneePainNow(s.snapshot()),
-        jointHotSwollen: false,
+        jointHotSwollen: false, gentle: inRecovery(s.profile, today),
       });
       if (!r.changed && s.today.date === today) return;
       const kv: KvState = { ...s.kv };
@@ -199,7 +200,7 @@ export const useHunter = create<HunterState>()((set, get) => {
       if (s.profile.onboardingDone)
         for (const f of r.finalized) {
           const d = addDays(f, -1);
-          if (d >= s.game.programStartDate && s.settings.trainingDays.includes(weekdayOfKey(d)) && isDungeonBreak(d, clearDays)) {
+          if (d >= s.game.programStartDate && !inRecovery(s.profile, d) && s.settings.trainingDays.includes(weekdayOfKey(d)) && isDungeonBreak(d, clearDays)) {
             kv.dungeonBreaks += 1;
             kv.raidHealed += 15;
           }
@@ -237,6 +238,7 @@ export const useHunter = create<HunterState>()((set, get) => {
     ...shopActions(get2, set2),
     ...profileActions(get2, set2),
     ...gateActions(get2, set2),
+    ...postpartumActions(get2, set2),
   };
 });
 
