@@ -3,9 +3,12 @@ import { useHunter } from '@/store/useHunter';
 import { fillDailyQuest, freshStore, onboarding, setTime } from './helpers';
 
 const S = () => useHunter.getState();
-const fitTests = { push: 30, pushFloor: 20, pull: 18, squat: 50, splitSquat: 12, hinge: 30, core: 90, hollow: 30, walk1k: 10 };
+import type { Baseline } from '@/engine/baseline';
+const circuit = (push: string, core: string, rounds: number): Baseline => ({ mode: 'home', rounds, extraReps: 0,
+  picks: [{ id: push, reps: push === 'pushup' ? 5 : 8 }, { id: 'bw_squat', reps: 12 }, { id: core, reps: 10 }] });
+const fitTests = circuit('pushup', 'situp', 12);
 const fit = { ...onboarding, heightCm: 178, startWeightKg: 75, goalWeightKg: 72, startWaistCm: 80, startNeckCm: 38, startHipCm: 95, age: 30, goalType: 'recomp' as const,
-  healthFlags: { gout: false, knee: false, nerve: false, other: '' }, baseTests: fitTests };
+  healthFlags: { gout: false, knee: false, nerve: false, other: '' }, baseTests: {}, baseline: fitTests };
 const day = (n: number) => `2026-12-${String(5 + n).padStart(2, '0')}`;
 
 async function liveDay(n: number) {
@@ -43,6 +46,7 @@ describe('placement trial (store)', () => {
     expect(S().game.rank).toBe('C');
     expect(S().game.placement).toMatchObject({ status: 'done', result: 'C' });
     expect(S().game.totalXp).toBe(xp);
+    expect(S().skills.find((k) => k.treeId === 'push')!.currentStepId).toBe('decline_pushup'); // observed → cap lifted
     expect(S().overlays.some((o) => o.kind === 'message' && o.title === 'PLACEMENT COMPLETE')).toBe(true);
   });
 
@@ -50,10 +54,23 @@ describe('placement trial (store)', () => {
     await S().completeOnboarding(fit);
     for (let n = 0; n < 7; n++) {
       await liveDay(n);
-      if (n === 4) await S().retestPlacement({ ...fitTests, pushFloor: 6, splitSquat: 4 });
+      if (n === 4) await S().retestPlacement(circuit('incline_pushup', 'crunch', 8));
     }
     await S().finishPlacement();
     expect(S().game.rank).toBe('D');
+  });
+
+  it('the baseline sets starting steps and is kept', async () => {
+    await S().completeOnboarding(fit);
+    // Unobserved claims stay below the Rank C push gate (floor push-ups) until the in-app retest places the hunter at C.
+    expect(S().skills.find((k) => k.treeId === 'push')!.currentStepId).toBe('incline_pushup_low');
+    expect(S().skills.find((k) => k.treeId === 'squat')!.currentStepId).toBe('tempo_squat');
+    expect(S().kv.baseline).toMatchObject({ rounds: 12, date: '2026-12-05' });
+  });
+
+  it('a fit body with no baseline yet still gets a trial (the in-app test decides)', async () => {
+    await S().completeOnboarding({ ...fit, baseline: undefined });
+    expect(S().game.placement).toMatchObject({ status: 'trial', estimate: 'C' });
   });
 
   it('the trial closes at E after 14 days without the evidence', async () => {
