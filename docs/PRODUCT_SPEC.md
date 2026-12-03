@@ -6,7 +6,7 @@ Visual + behavioural reference: **`prototype/index.html`** (open in a browser; i
 Make daily fat-loss work (move, drink, fast safely, train, sleep) feel like levelling up from the weakest E-Rank hunter. Habit first, then intensity. Streaks over outcomes. Real results move rank.
 
 ## 2. Navigation
-Bottom bar (5 tabs, pill highlight): **Quest · Gates · Vitals · Hunter · Guild**. The **Shop** opens from the gold chip in the header and from a "Shop" button on the Hunter License.
+Bottom bar (6 tabs, pill highlight): **Quest · Gates · Meals · Hunter · Guild · Settings**. Vitals (water, water ticks, reminders, XP rules, fasting history) live inside the Hunter page, under the Hunter License and the profile; old `/vitals` links open the Hunter page. The **Shop** opens from the gold chip in the header, the button on the Hunter License and Settings → SYSTEM.
 Sticky header on every screen: emblem (with rank letter badge), Hunter name, title **"Shadow Hunter · Rank E"** (rank text updates: "… · Rank National Level", "… · Rank Monarch"), XP bar + "x / y XP", "Next: {next rank title}", Level number, gold chip, streak chip.
 
 ## 3. Onboarding ("Awakening"), first launch
@@ -41,7 +41,7 @@ Plus: "Joint hot/swollen?" quick toggle in the System window menu (G4).
 - Deload weeks show the **Safe Zone** gate instead.
 - Screen wake lock while in a gate (tolerate rejection); vibrate at rest end; sound after first tap.
 
-## 6. Vitals tab
+## 6. Vitals (inside the Hunter page)
 - Hydration: big cup count, target (12/10), bar + status, cup grid (tap to add), + / − buttons, Training/Rest day toggle, ticks for 500 ml on waking and lemon water.
 - XP rules card (water, buff, fasting stages, guard rules).
 - Reminders: in-app banners every 90 min 09:00–20:00 while open; Notification API if granted; **"Add reminders to my phone calendar" (.ics)**.

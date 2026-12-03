@@ -132,6 +132,7 @@ export function SettingsScreen() {
 
       <SystemWindow tab="SYSTEM">
         <div className="row">
+          <Button style={{ flex: 1 }} onClick={() => navigate('shop')}>Shop</Button>
           <Button style={{ flex: 1 }} onClick={() => navigate('privacy')}>Privacy</Button>
           <Button style={{ flex: 1 }} onClick={() => navigate('credits')}>Credits</Button>
         </div>
