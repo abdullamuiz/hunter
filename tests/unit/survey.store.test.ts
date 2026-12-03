@@ -86,3 +86,25 @@ describe('postpartum recovery (store)', () => {
     expect(S().profile.healthFlags.pregnancy).toBe(false);
   });
 });
+
+describe('quest session (store)', () => {
+  beforeEach(async () => {
+    await freshStore(`${DAY}T09:00:00`);
+    await S().completeOnboarding({ ...onboarding, survey });
+  });
+  it('times a session, ends it on claim, logs the rating and applies harder moves', async () => {
+    await S().startQuestSession();
+    expect(S().today.dailyQuest.session?.state).toBe('work');
+    await S().toggleQuestRest();
+    expect(S().today.dailyQuest.session?.rests).toBe(1);
+    await S().toggleQuestRest();
+    for (const i of dqItems(S().snapshot())) await S().addCounter(i.key, i.target);
+    await S().claimDailyQuest();
+    expect(S().today.dailyQuest.session?.state).toBe('done');
+    await S().rateQuestSession('easy');
+    expect(S().kv.questSessions?.at(-1)?.feel).toBe('easy');
+    await S().shiftQuestLevel(1);
+    expect(dqItems(S().snapshot())[0].label).toBe('Push-ups');
+    expect(dqItems(S().snapshot())[0].target).toBe(30);
+  });
+});

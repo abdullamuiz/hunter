@@ -1,15 +1,17 @@
 import { useState } from 'react';
 import { BREATHING, MOBILITY, type PpSession } from '@/engine/postpartum';
 import { Button } from '../Button';
+import { FormCoachSheet } from '../form/FormCoachSheet';
 
 /** Today's recovery sessions: tick each off; open one to see the moves and cues. */
 export function SessionList({ sessions, done, onToggle }: { sessions: PpSession[]; done: string[]; onToggle: (id: string) => void }) {
   const [open, setOpen] = useState<string | null>(sessions.find((s) => s.kind === 'workout')?.id ?? null);
+  const [help, setHelp] = useState<{ name: string; note?: string } | null>(null);
   return (
     <div className="pp-sess">
       {sessions.map((s, i) => {
         const isDone = done.includes(s.id);
-        const list = s.exercises ? s.exercises.map((e) => ({ k: e.name, t: <><b>{e.name}</b> <span className="mono">{e.sets} × {e.reps}{e.perSide ? ' / side' : ''}{e.restSec ? ` · rest ${e.restSec}s` : ''}</span><br />{e.cue}</> }))
+        const list = s.exercises ? s.exercises.map((e) => ({ k: e.name, t: <><b>{e.name}</b> <button type="button" className="link" onClick={() => setHelp({ name: e.name, note: e.cue })}>How to</button> <span className="mono">{e.sets} × {e.reps}{e.perSide ? ' / side' : ''}{e.restSec ? ` · rest ${e.restSec}s` : ''}</span><br />{e.cue}</> }))
           : s.kind === 'mobility' || s.kind === 'grad' ? MOBILITY.map((m) => ({ k: m, t: <>{m}</> }))
             : s.kind === 'breathing' ? BREATHING.map((m) => ({ k: m, t: <>{m}</> })) : [];
         return (
@@ -32,6 +34,7 @@ export function SessionList({ sessions, done, onToggle }: { sessions: PpSession[
           </div>
         );
       })}
+      {help && <FormCoachSheet key={help.name} open name={help.name} note={help.note} onClose={() => setHelp(null)} />}
     </div>
   );
 }

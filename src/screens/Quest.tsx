@@ -7,6 +7,7 @@ import { RankCheckCard } from '@/components/RankCheckCard';
 import { RecoveryCard } from '@/components/postpartum/RecoveryCard';
 import { DailyQuestWindow } from '@/components/DailyQuestWindow';
 import { StealthCard } from '@/components/StealthCard';
+import { WaterQuick } from '@/components/quest/WaterQuick';
 import { BossCard } from '@/components/BossCard';
 import { SideQuests } from '@/components/SideQuests';
 import { JournalSheet } from '@/components/Journal';
@@ -23,6 +24,7 @@ export function QuestScreen() {
       <PlacementCard />
       <RankCheckCard />
       <RecoveryCard />
+      <WaterQuick />
       <DailyQuestWindow />
       <StealthCard />
       <BossCard />

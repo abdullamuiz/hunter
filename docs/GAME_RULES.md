@@ -89,6 +89,12 @@ Arrives every game day (reset **04:00 local**, Indian/Maldives). Cannot be decli
 ### Pregnancy & postpartum recovery (`engine/postpartum.ts`, docs/POSTPARTUM.md)
 Health guardrails override the fixed rank set: the Daily Quest becomes the gentle recovery set (timed walk, breathing, pelvic floor; rep targets grow by program week after clearance), the penalty is 10 min seated mobility, Gates are sealed, no indoor swap or hidden quest, and weight/waist rank targets pause until graduation.
 
+### Session timer and moves (`engine/questSession.ts`)
+The Daily Quest can be timed as one session: Start → Rest/Resume → Finish (a claim also ends it). After rating it (Easy / Just right / Hard / Too hard) the System gives feedback on pace and breaks. Too hard → easier moves are offered; three easy sessions in a row → harder moves are offered. Moves change along fixed ladders (max ±2), targets never change, no XP is given for timing. Health swaps win; not used in recovery or gym mode.
+
+### Form Coach (`engine/form.ts`, `components/form/`)
+Every quest row, Gate mission and recovery move has a how-to: an animated original mannequin (good form), red "avoid" animations for common faults, steps, cues, breathing, and stop signs.
+
 ## 4. Streak, shields, Penalty Zone
 - A day **counts** if the Daily Quest was claimed **or** a Rest Day Pass was used.
 - On rollover, if the day did not count:

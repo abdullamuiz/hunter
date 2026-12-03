@@ -6,6 +6,7 @@ import '@fontsource-variable/manrope';
 import '@fontsource/share-tech-mono';
 import './styles/tokens.css';
 import './styles/globals.css';
+import './styles/coach.css';
 import { App } from './App';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(

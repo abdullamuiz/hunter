@@ -26,6 +26,7 @@ import { shopActions, type ShopActions } from './actions/shop';
 import { profileActions, type ProfileActions } from './actions/profile';
 import { gateActions, type GateActions } from './actions/gates';
 import { postpartumActions, type PostpartumActions } from './actions/postpartum';
+import { sessionActions, type SessionActions } from './actions/session';
 
 export interface CoreActions {
   init: () => Promise<void>;
@@ -39,7 +40,7 @@ export interface CoreActions {
   toast: (text: string, tone?: Toast['tone']) => void;
 }
 
-export type HunterState = DataState & CoreActions & QuestActions & VitalsActions & BodyActions & ShopActions & ProfileActions & GateActions & MealActions & MarkActions & PlacementActions & RankCheckActions & PostpartumActions;
+export type HunterState = DataState & CoreActions & QuestActions & VitalsActions & BodyActions & ShopActions & ProfileActions & GateActions & MealActions & MarkActions & PlacementActions & RankCheckActions & PostpartumActions & SessionActions;
 
 let toastId = 1;
 const KV_KEY = 'state';
@@ -239,6 +240,7 @@ export const useHunter = create<HunterState>()((set, get) => {
     ...profileActions(get2, set2),
     ...gateActions(get2, set2),
     ...postpartumActions(get2, set2),
+    ...sessionActions(get2, set2),
   };
 });
 
