@@ -29,7 +29,7 @@ export function Registration({ d, up, onGuest, onGoogle }: StepProps & { onGuest
     <>
       <Alert />
       <TextField label="Hunter name" value={d.hunterName} onChange={(v) => up({ hunterName: v })} help="The name the System calls you. Friends in your Guild see it on your hunter card." />
-      <TextField label="Username (optional)" value={d.username ?? ''} placeholder="e.g. shadow_muiz" onChange={(v) => up({ username: cleanUsername(v) || undefined })}
+      <TextField label="Username (optional)" value={d.username ?? ''} placeholder="e.g. shadow_hunter" onChange={(v) => up({ username: cleanUsername(v) || undefined })}
         help="A short handle shown as @username: 3–20 characters, lowercase letters, numbers, _ or a dot. Optional." />
       {d.username && !validUsername(d.username) && <p className="mono c-red" style={{ fontSize: 11 }}>[SYSTEM] 3–20 characters: a–z, 0–9, _ or .</p>}
       <button type="button" className="btn p full" style={{ marginTop: 14 }} disabled={!cloud || bad} onClick={onGoogle}>Sign in with Google</button>
@@ -52,9 +52,9 @@ export function WhyStep({ d, up }: StepProps) {
   return (
     <>
       <TextField area label="Your Why" value={d.why} placeholder="Why does this matter?" onChange={(v) => up({ why: v })}
-        help="One or two honest lines: who or what you are doing this for. Example: “To keep up with my son on the beach.”" />
+        help="One or two honest lines: who or what you are doing this for. Example: “To keep up with my kids on the beach.”" />
       <TextField area label="The Bad Ending" value={d.badEnding} placeholder="What happens if nothing changes?" onChange={(v) => up({ badEnding: v })}
-        help="Where you end up in a year if nothing changes. Be specific, not harsh. Example: “Back at 90 kg and another gout attack.”" />
+        help="Where you end up in a year if nothing changes. Be specific, not harsh. Example: “Still out of breath on the stairs, and heavier.”" />
       <p className="note">Your Why appears after a missed day. The Bad Ending appears if a streak breaks.</p>
     </>
   );

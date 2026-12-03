@@ -12,7 +12,7 @@ Sticky header on every screen: emblem (with rank letter badge), Hunter name, tit
 ## 3. Onboarding ("Awakening"), first launch
 1. **[SYSTEM ALERT] You have been chosen.** Emblem, short lore, Continue.
 2. **[HUNTER REGISTRATION]** Hunter name (default "Muiz"). Optional "Sign in with Google" (sync + Guilds) or "Continue as guest".
-3. **Profile**: height, weight, waist, goal weight, goal type (lose / recomp), activity. Prefilled from `profile.seed.json` only for Muiz's first install.
+3. **Profile**: height, weight, waist, goal weight, goal type (lose / recomp), activity. Empty for a new install (the seed is blank); a re-run starts from the hunter's own saved numbers.
 3b. **Health flags (private)**: gout history, knee issues, nerve tingling/numbness, other. Drives guardrails for this user only.
 4. **Your Why** + **The Bad Ending** (free text; Why banner shows after misses; Bad Ending shown when a streak breaks).
 5. **Frame check** (collarbone vs hip-bone) → V/H/A frame.

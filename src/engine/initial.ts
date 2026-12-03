@@ -24,13 +24,14 @@ export function initialGame(dayKey: string): GameState {
   };
 }
 
+/** A blank profile: no real person's data. Numbers are 0 until the hunter enters their own in onboarding. */
 export function seedProfile(nowIso: string): Profile {
   const p = PROFILE_SEED.profile;
   return {
     id: 'me', hunterName: p.hunterName, age: p.age, sex: p.sex, heightCm: p.heightCm,
     startWeightKg: p.startWeightKg, goalWeightKg: p.goalWeightKg, startWaistCm: p.startWaistCm,
     goalType: 'lose', activityFactor: p.activityFactor, frame: p.frame, equipment: [...p.equipment],
-    healthFlags: { gout: true, knee: true, nerve: true, other: '' },
+    healthFlags: { gout: false, knee: false, nerve: false, other: '' },
     why: '', badEnding: '', onboardingDone: false, createdAt: nowIso, shareJourney: false,
   };
 }

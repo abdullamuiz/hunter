@@ -41,7 +41,7 @@ Personal offline-first fitness PWA. You are **Shadow Hunter · Rank E**, and the
 | `data/quests.json` | Vitals/training/recovery ticks, weekly and guardrail quests |
 | `data/bosses.json` | Weight bosses & side bosses |
 | `data/shop.json` | Gold shop items, real-reward seeds, loot-only items |
-| `data/profile.seed.json` | Your baseline numbers, schedule, supplements |
+| `data/profile.seed.json` | Blank first-run profile and neutral default settings (no personal data) |
 | `prototype/index.html` | Working visual mock (design reference) |
 
 ## Nightly AI check

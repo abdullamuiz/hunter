@@ -34,6 +34,9 @@ describe('onboarding', () => {
     fireEvent.click(screen.getByRole('radio', { name: /Female/ }));
     expect(screen.getByRole('radio', { name: /Female/ })).toHaveAttribute('aria-checked', 'true');
     fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+    expect(screen.getByLabelText('Height (cm)')).toHaveValue(null); // a new hunter starts with empty fields
+    fireEvent.change(screen.getByLabelText('Height (cm)'), { target: { value: '165' } });
+    fireEvent.change(screen.getByLabelText('Weight (kg)'), { target: { value: '80' } });
     const info = screen.getByRole('button', { name: 'How to set waist (cm)' });
     expect(info).toHaveAttribute('aria-expanded', 'false');
     fireEvent.click(info);

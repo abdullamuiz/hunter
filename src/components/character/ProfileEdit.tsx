@@ -34,7 +34,7 @@ export function ProfileEdit({ open, onClose }: { open: boolean; onClose: () => v
         onChange={(e) => { const f = e.target.files?.[0]; if (f) void resizeImage(f).then(setPhoto); }} />
       <p className="note">Your photo stays on this device. Friends see your hunter portrait.</p>
       <TextField label="Hunter name" value={name} onChange={setName} />
-      <TextField label="Username" value={user} placeholder="e.g. shadow_muiz" onChange={(v) => setUser(cleanUsername(v))} />
+      <TextField label="Username" value={user} placeholder="e.g. shadow_hunter" onChange={(v) => setUser(cleanUsername(v))} />
       {user !== '' && !validUsername(user) && <p className="mono c-red" style={{ fontSize: 11 }}>[SYSTEM] 3–20 characters: a–z, 0–9, _ or .</p>}
       <Button variant="primary" full style={{ marginTop: 12 }} disabled={!ok} onClick={() => void save()}>Save</Button>
     </Sheet>

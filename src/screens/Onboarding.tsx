@@ -38,9 +38,11 @@ export function OnboardingScreen() {
     wasSignedIn.current = signedIn;
   }, [signedIn, step]);
   const [photos, setPhotos] = useState(0);
+  // A new hunter starts with empty fields (0 in the blank profile shows as empty); a re-run starts from their own numbers.
+  const n = (v: number) => (v > 0 ? v : NaN);
   const [d, setD] = useState<OnboardingData>(() => ({
-    hunterName: profile.hunterName, heightCm: profile.heightCm, startWeightKg: profile.startWeightKg, startWaistCm: profile.startWaistCm,
-    goalWeightKg: profile.goalWeightKg, goalType: profile.goalType, activityFactor: profile.activityFactor, age: profile.age, sex: profile.sex,
+    hunterName: profile.hunterName, heightCm: n(profile.heightCm), startWeightKg: n(profile.startWeightKg), startWaistCm: n(profile.startWaistCm),
+    goalWeightKg: n(profile.goalWeightKg), goalType: profile.goalType, activityFactor: profile.activityFactor, age: n(profile.age), sex: profile.sex,
     healthFlags: { ...profile.healthFlags }, why: profile.why, badEnding: profile.badEnding, frame: profile.frame, equipment: [...profile.equipment], training: profile.training,
     baseTests: { push: 0, pull: 0, squat: 0, hinge: 0, core: 0, ...baseTests },
   }));

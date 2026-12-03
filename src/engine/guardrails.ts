@@ -20,7 +20,7 @@ export function fastLossActive(avgNow: number | null, avgPrev: number | null, av
   return avgPrev - avgNow > FAST_LOSS_KG_WEEK && avgPrev2 - avgPrev > FAST_LOSS_KG_WEEK;
 }
 
-/** Weight at which running can open (G6): Muiz's 80 kg, i.e. ~21.5% of the journey. */
+/** Weight at which running can open (G6): ~21.5% of each hunter's own journey. */
 export function runningWeightKg(startKg: number, goalKg: number): number {
   return Math.round((startKg - 0.215 * (startKg - goalKg)) * 10) / 10;
 }

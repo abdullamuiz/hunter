@@ -10,8 +10,9 @@ describe('store + Dexie integration', () => {
     await freshStore('2026-12-05T09:00:00'); // Saturday
   });
 
-  it('seeds Muiz on first run (editable, onboarding pending)', () => {
-    expect(S().profile.hunterName).toBe('Muiz');
+  it('starts blank on first run: no personal data, onboarding pending', () => {
+    expect(S().profile).toMatchObject({ hunterName: '', heightCm: 0, startWeightKg: 0, startWaistCm: 0, goalWeightKg: 0, why: '' });
+    expect(Object.values(S().profile.healthFlags).filter((v) => v === true)).toEqual([]);
     expect(S().profile.onboardingDone).toBe(false);
     expect(S().game.rank).toBe('E');
     expect(S().habits).toHaveLength(6);

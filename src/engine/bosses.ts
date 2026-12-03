@@ -30,7 +30,7 @@ export function latestWaist(entries: BodyEntry[]): { cm: number; date: string } 
 
 export interface ScaledBoss extends MainBoss { index: number; gold: number }
 
-/** Main bosses are Muiz's kg chain, rescaled to each user's own journey. */
+/** Main bosses are a reference kg chain, rescaled to each user's own journey. */
 export function scaledMainBosses(startKg: number, goalKg: number): ScaledBoss[] {
   const k = (startKg - goalKg) / (MUIZ_START - MUIZ_GOAL);
   const map = (kg: number) => r1(startKg - (MUIZ_START - kg) * k);
