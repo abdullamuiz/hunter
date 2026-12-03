@@ -5,6 +5,7 @@ export interface SyncTarget {
   set(doc: string, data: Record<string, unknown>, merge: boolean): Promise<void>;
   get(doc: string): Promise<Record<string, unknown> | null>;
   list(collection: string): Promise<{ id: string; data: Record<string, unknown> }[]>;
+  remove(doc: string): Promise<void>;
 }
 
 export interface QueueItem { id?: number; path: string; op: 'set' | 'delete'; data?: unknown; updatedAt: number }
@@ -46,6 +47,18 @@ export async function pullAll(uid: string, target: SyncTarget): Promise<PulledDa
   const priv = {} as PulledData['private'];
   for (const k of PRIVATE_KINDS) priv[k] = (await target.list(privateCollection(uid, k))).map((d) => d.data);
   return { profile: root.profile, settings: root.settings, game: root.game, private: priv };
+}
+
+/**
+ * Start over: delete this user's private cloud copy (profile, game, days, body, journal, fasts, sessions) so the next
+ * sign-in cannot pull the old hunter back. The public card and guild memberships are kept; the card is overwritten by the new hunter.
+ */
+export async function wipeCloud(uid: string, target: SyncTarget): Promise<void> {
+  for (const k of PRIVATE_KINDS) {
+    const col = privateCollection(uid, k);
+    for (const d of await target.list(col)) await target.remove(`${col}/${d.id}`);
+  }
+  await target.remove(`users/${uid}`);
 }
 
 /** Last-write-wins: the remote copy is used only if it is newer than the local one. */

@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { docPathFor } from '@/cloud/paths';
-import { clean, pullAll, pushQueue, remoteWins, type SyncTarget } from '@/cloud/sync';
+import { clean, pullAll, pushQueue, remoteWins, wipeCloud, type SyncTarget } from '@/cloud/sync';
 import { FORBIDDEN_KEYS, createThrottledWriter, toPublicCard } from '@/cloud/publicCard';
 import { isCloudConfigured, readFirebaseEnv } from '@/cloud/config';
 import { enqueueSync, pendingSync, setSyncEnabled } from '@/db/syncQueue';
@@ -20,6 +20,7 @@ function memoryTarget(fail = -1): SyncTarget & { docs: Map<string, Record<string
       docs.set(path, merge ? { ...(docs.get(path) ?? {}), ...data } : data);
     },
     async get(path: string) { return docs.get(path) ?? null; },
+    async remove(path: string) { docs.delete(path); },
     async list(col: string) { return [...docs.entries()].filter(([k]) => k.startsWith(col + '/') && !k.slice(col.length + 1).includes('/')).map(([k, v]) => ({ id: k.split('/').pop()!, data: v })); },
   };
   return t;
@@ -82,6 +83,19 @@ describe('sync queue', () => {
     expect(r!.game).toEqual({ level: 4 });
     expect(r!.private.journal[0]).toMatchObject({ win: 'walked' });
     expect(await pullAll('nobody', t)).toBeNull();
+  });
+
+  it('start over wipes the private cloud copy (nothing to pull back) but keeps the public card', async () => {
+    const t = memoryTarget();
+    await pushQueue('u1', [
+      { id: 1, path: 'game', op: 'set', data: { level: 4 }, updatedAt: 1 },
+      { id: 2, path: 'private/days/2026-12-05', op: 'set', data: { cups: 3 }, updatedAt: 2 },
+      { id: 3, path: 'private/body/2026-12-05', op: 'set', data: { weightKg: 86 }, updatedAt: 3 },
+    ], t);
+    await t.set('hunters/u1', { level: 4, guildIds: ['g1'] }, true);
+    await wipeCloud('u1', t);
+    expect(await pullAll('u1', t)).toBeNull();
+    expect([...t.docs.keys()]).toEqual(['hunters/u1']);
   });
 
   it('last write wins and blobs never upload', () => {
