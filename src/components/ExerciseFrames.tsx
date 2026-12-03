@@ -18,7 +18,7 @@ export function ExerciseFrames({ stepId, name, size = 220 }: { stepId: string; n
   if (!slug)
     return (
       <div className="frames" style={{ maxWidth: size }} role="img" aria-label={`${name}: no pose frames — follow the written cues`}>
-        <Person size={64} color="#3d4773" />
+        <Person size={64} color="var(--border)" />
       </div>
     );
   const frame = reduced ? 2 : f;

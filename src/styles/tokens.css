@@ -1,27 +1,82 @@
+/* Theme tokens. Dark = "Reef" (#0B749C deep · #1FBAC0 teal · #61D3AB mint on deep navy).
+   Light = "Glacier" (#EAF4F7 Glacier Mist · #32C7C7 Tech Teal · #0B749C for text and accents).
+   --c-* hold RGB channels so tints can be written as rgb(var(--c-cyan) / .3) and follow the theme. */
 :root {
   color-scheme: dark;
-  /* App chrome (Hi palette) */
-  --bg: #232a47; --bg-2: #1c2240; --card: #2b3355; --card-2: #323b62; --card-3: #3a4470;
-  --border: #3d4773; --border-glow: #4f5b8f;
+  /* App chrome */
+  --bg: #1f2e43; --bg-2: #182537; --bg-glow: #2c4a63; --card: #283a52; --card-2: #30445e; --card-3: #394f6a;
+  --border: #3a536d; --border-glow: #4d6b88;
   --cream: #f2ede4;
-  --hi-teal: #6db3bf;
+  --hi-teal: #61d3ab;
+  --chrome: rgba(24, 37, 55, .94);
   /* System HUD */
-  --hud-top: rgba(12, 36, 71, 0.93);
-  --hud-bot: rgba(5, 13, 28, 0.93);
-  --hud-border: #22d3ee;
-  --hud-glow: #00a3ff;
-  --hud-inner: #38bdf8;
-  --hud-div: rgba(29, 78, 216, 0.55);
-  --hud-acc: #67e8f9;
-  --ice: #f0f9ff;
+  --hud-top: rgba(8, 34, 50, 0.93);
+  --hud-bot: rgba(3, 14, 22, 0.93);
+  --hud-border: #1fbac0;
+  --hud-glow: #0b749c;
+  --hud-inner: #3cc8cd;
+  --hud-div: rgba(11, 116, 156, 0.6);
+  --hud-acc: #7fe2e4;
+  --ice: #effcfc;
+  --sys: #cdeff0;
+  /* System window frame */
+  --win-edge: #3fd2d6; --win-rail: #c6f6f2; --win-top: #0a2333; --win-bot: #03111a;
+  --pwin-edge: #ff6b6b; --pwin-rail: #ffd0d0; --pwin-top: #3a0c0e; --pwin-bot: #1e0606;
+  /* Surfaces and accents used in gradients */
+  --deep-1: #0b749c; --deep-2: #0a2233; --ring-1: #0d4a66; --ring-2: #061823;
+  --acc-1: #74e2e5; --acc-2: #1fbac0; --acc-3: #0b749c; --on-acc: #032027;
+  --redg-1: rgba(58, 12, 14, .9); --redg-2: rgba(42, 8, 8, .9);
+  --risen-1: #4b2fa8; --risen-2: #1c1450;
+  --nav-ink: #8ea8b9; --nav-on-bg: #1fbac0; --nav-on-ink: #032027;
   /* Penalty / Red System */
   --pen-border: #ef4444; --pen-bg: #2a0808; --pen-text: #f87171;
   /* Semantic */
-  --gold: #f7c948; --violet: #a084ff; --teal: #5fd4c4; --red: #ef4444; --cyan: #22d3ee; --ok: #4ade80;
-  --text: #f0f9ff; --muted: #a9b4d6; --dim: #7480ab;
+  --gold: #f7c948; --violet: #a084ff; --violet-2: #c4b5fd; --teal: #61d3ab; --red: #ef4444; --red-2: #fca5a5; --red-3: #fecaca;
+  --cyan: #1fbac0; --ok: #61d3ab; --streak: #ffa35c; --fg-p: #ff8a96; --fg-c: #fdba74;
+  --text: #effcfc; --muted: #a6bfcd; --dim: #7792a5;
+  /* Rank hues */
+  --rank-E: #a9bdd4; --rank-D: #61d3ab; --rank-C: #38bdf8; --rank-B: #a78bfa; --rank-A: #fbbf24; --rank-S: #5ef2ff; --rank-N: #ff6b8b; --rank-M: #e0b3ff;
+  /* Figures (SVG) */
+  --fig-top: #12324a; --fig-bot: #071827; --fig-far: #0a1d2c; --fig-line: #1fbac0; --fig-prop: #3f6680; --fig-prop-fill: #0b1f2e;
+  --fig-eye: #effeff; --fig-eye-glow: #c9fbff; --fig-flame: #5ef2ff; --fig-core: #effeff;
+  --fig-bad-top: #3a1222; --fig-bad-bot: #1e0912; --fig-bad-far: #1c0a14;
+  /* RGB channels for tints */
+  --c-cyan: 31 186 192; --c-sky: 60 200 205; --c-glow: 11 116 156; --c-edge: 63 210 214; --c-gold: 247 201 72;
+  --c-violet: 160 132 255; --c-teal: 97 211 171; --c-ok: 97 211 171; --c-red: 239 68 68; --c-pen-deep: 40 8 18;
+  --c-deep: 4 22 34; --c-ink: 255 255 255; --c-line: 58 83 109; --c-hi: 97 211 171; --c-ice: 239 252 252; --c-scrim: 3 12 20; --c-chrome: 24 37 55;
   /* Radius */
   --r-xs: 8px; --r-sm: 12px; --r-md: 16px; --r-hud: 18px; --r-lg: 22px; --r-pill: 999px;
   --f-d: 'Play', system-ui, sans-serif;
   --f-b: 'Manrope Variable', 'Manrope', system-ui, sans-serif;
   --f-m: 'Share Tech Mono', ui-monospace, monospace;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #eaf4f7; --bg-2: #dcedf2; --bg-glow: #f9fdfe; --card: #ffffff; --card-2: #f3fafb; --card-3: #e2f1f4;
+  --border: #c2dde4; --border-glow: #8ec7d1;
+  --cream: #ffffff;
+  --hi-teal: #0b749c;
+  --chrome: rgba(248, 252, 253, .92);
+  --hud-top: rgba(255, 255, 255, .95); --hud-bot: rgba(230, 245, 248, .95);
+  --hud-border: #32c7c7; --hud-glow: #0b749c; --hud-inner: #0b749c; --hud-div: rgba(11, 116, 156, .28); --hud-acc: #0b749c;
+  --ice: #0b3446; --sys: #12445a;
+  --win-edge: #32c7c7; --win-rail: #0b749c; --win-top: #ffffff; --win-bot: #e5f5f8;
+  --pwin-edge: #e5484d; --pwin-rail: #b4192b; --pwin-top: #fff6f7; --pwin-bot: #ffe3e7;
+  --deep-1: #32c7c7; --deep-2: #0b749c; --ring-1: #ffffff; --ring-2: #d6eef3;
+  --acc-1: #5fd9d9; --acc-2: #32c7c7; --acc-3: #0b749c; --on-acc: #052f3a;
+  --redg-1: #fff3f4; --redg-2: #ffe3e7;
+  --risen-1: #8b74f0; --risen-2: #5b3fc4;
+  --nav-ink: #557785; --nav-on-bg: #0b749c; --nav-on-ink: #ffffff;
+  --pen-border: #d42a3b; --pen-bg: #fff0f2; --pen-text: #b4192b;
+  --gold: #a96a06; --violet: #6a4cd6; --violet-2: #5b3fc4; --teal: #0d8a70; --red: #d42a3b; --red-2: #b4192b; --red-3: #b4192b;
+  --cyan: #11999f; --ok: #0d8a70; --streak: #c2560c; --fg-p: #c2334a; --fg-c: #b45309;
+  --text: #0b2d3c; --muted: #3f6474; --dim: #66879a;
+  --rank-E: #5b7690; --rank-D: #0d8a70; --rank-C: #0b80b5; --rank-B: #6a4cd6; --rank-A: #a96a06; --rank-S: #0b9aa0; --rank-N: #c8304f; --rank-M: #9446c8;
+  --fig-top: #ffffff; --fig-bot: #d3eef3; --fig-far: #e7f5f8; --fig-line: #0b749c; --fig-prop: #8fb9c6; --fig-prop-fill: #f2f9fb;
+  --fig-eye: #0b749c; --fig-eye-glow: #32c7c7; --fig-flame: #1fbac0; --fig-core: #e9fdff;
+  --fig-bad-top: #ffffff; --fig-bad-bot: #ffe1e6; --fig-bad-far: #fff0f2;
+  --c-cyan: 50 199 199; --c-sky: 11 116 156; --c-glow: 11 116 156; --c-edge: 50 199 199; --c-gold: 214 160 40;
+  --c-violet: 106 76 214; --c-teal: 13 138 112; --c-ok: 13 138 112; --c-red: 212 42 59; --c-pen-deep: 255 228 232;
+  --c-deep: 214 236 241; --c-ink: 11 52 70; --c-line: 170 206 215; --c-hi: 11 116 156; --c-ice: 11 52 70; --c-scrim: 205 228 235; --c-chrome: 248 252 253;
 }

@@ -5,7 +5,7 @@ import { figureGeo } from './geometry';
 
 /** Line colour per rank (also used for labels and auras). */
 export const RANK_HUE: Record<Rank, string> = {
-  E: '#a9bdd4', D: '#4ade80', C: '#38bdf8', B: '#a78bfa', A: '#fbbf24', S: '#5ef2ff', N: '#ff6b8b', M: '#e0b3ff',
+  E: 'var(--rank-E)', D: 'var(--rank-D)', C: 'var(--rank-C)', B: 'var(--rank-B)', A: 'var(--rank-A)', S: 'var(--rank-S)', N: 'var(--rank-N)', M: 'var(--rank-M)',
 };
 
 interface Props {
@@ -52,18 +52,18 @@ export function HunterFigure({ sex, build, rank, flame = 0, eyes = 0, aura = fal
       style={{ ['--hue' as string]: hue, overflow: crop === 'portrait' ? 'hidden' : 'visible' }}>
       <defs>
         <linearGradient id={`body${id}`} gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="415">
-          <stop offset="0" stopColor="#13284a" />
-          <stop offset="1" stopColor="#081327" />
+          <stop offset="0" style={{ stopColor: 'var(--fig-top)' }} />
+          <stop offset="1" style={{ stopColor: 'var(--fig-bot)' }} />
         </linearGradient>
         <radialGradient id={`aura${id}`} cx="50%" cy="55%" r="50%">
-          <stop offset="0" stopColor={hue} stopOpacity=".4" />
-          <stop offset=".6" stopColor={hue} stopOpacity=".1" />
-          <stop offset="1" stopColor={hue} stopOpacity="0" />
+          <stop offset="0" style={{ stopColor: hue }} stopOpacity=".4" />
+          <stop offset=".6" style={{ stopColor: hue }} stopOpacity=".1" />
+          <stop offset="1" style={{ stopColor: hue }} stopOpacity="0" />
         </radialGradient>
         <radialGradient id={`heart${id}`}>
-          <stop offset="0" stopColor="#e9fdff" />
-          <stop offset=".35" stopColor="#5ef2ff" stopOpacity=".9" />
-          <stop offset="1" stopColor="#14b8c8" stopOpacity="0" />
+          <stop offset="0" style={{ stopColor: 'var(--fig-core)' }} />
+          <stop offset=".35" style={{ stopColor: 'var(--fig-flame)' }} stopOpacity=".9" />
+          <stop offset="1" style={{ stopColor: 'var(--fig-flame)' }} stopOpacity="0" />
         </radialGradient>
         <filter id={`glow${id}`} x="-50%" y="-50%" width="200%" height="200%">
           <feGaussianBlur stdDeviation="2.4" />
@@ -81,16 +81,16 @@ export function HunterFigure({ sex, build, rank, flame = 0, eyes = 0, aura = fal
       {/* Faceless head: eyes only appear as glowing slits once the flame is lit. */}
       {eyes > 0 && (
         <>
-          <path d={eyePath} stroke="#c9fbff" strokeWidth={2.6} strokeLinecap="round" filter={glow} opacity={0.4 + eyes * 0.6} />
-          <path d={eyePath} stroke="#effeff" strokeWidth={1.4} strokeLinecap="round" opacity={eyes} />
+          <path d={eyePath} stroke="var(--fig-eye-glow)" strokeWidth={2.6} strokeLinecap="round" filter={glow} opacity={0.4 + eyes * 0.6} />
+          <path d={eyePath} stroke="var(--fig-eye)" strokeWidth={1.4} strokeLinecap="round" opacity={eyes} />
         </>
       )}
 
       {flame > 0 && (
         <g className="hfig-flame" transform={`translate(${g.heart[0]} ${g.heart[1]}) scale(${0.35 + flame * 0.75})`}>
           <circle r={18} fill={`url(#heart${id})`} opacity={0.9} />
-          <path d="M0 -20 C5 -11 10 -6 8 2 C6 9 -6 9 -8 2 C-10 -6 -3 -10 0 -20Z" fill="#5ef2ff" />
-          <path d="M0 -10 C3 -5 5 -2 4 2 C3 5 -3 5 -4 2 C-5 -2 -2 -5 0 -10Z" fill="#effeff" />
+          <path d="M0 -20 C5 -11 10 -6 8 2 C6 9 -6 9 -8 2 C-10 -6 -3 -10 0 -20Z" fill="var(--fig-flame)" />
+          <path d="M0 -10 C3 -5 5 -2 4 2 C3 5 -3 5 -4 2 C-5 -2 -2 -5 0 -10Z" fill="var(--fig-core)" />
         </g>
       )}
     </svg>

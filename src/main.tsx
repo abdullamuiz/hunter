@@ -8,6 +8,10 @@ import './styles/tokens.css';
 import './styles/globals.css';
 import './styles/coach.css';
 import { App } from './App';
+import { applyTheme, watchSystemTheme } from './lib/theme';
+
+applyTheme();
+watchSystemTheme();
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

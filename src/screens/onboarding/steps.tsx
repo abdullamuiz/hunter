@@ -9,6 +9,7 @@ import type { Equipment } from '@/engine/types';
 import type { OnboardingData } from '@/store/actions/profile';
 import { FieldLabel, TextField } from './fields';
 import { HealthFlagsForm } from '@/components/HealthFlagsForm';
+import { ThemePicker } from '@/components/ThemeSwitch';
 
 export interface StepProps { d: OnboardingData; up: (p: Partial<OnboardingData>) => void }
 
@@ -28,6 +29,7 @@ export function Registration({ d, up, onGuest, onGoogle }: StepProps & { onGuest
   return (
     <>
       <Alert />
+      <ThemePicker />
       <TextField label="Hunter name" value={d.hunterName} onChange={(v) => up({ hunterName: v })} help="The name the System calls you. Friends in your Guild see it on your hunter card." />
       <TextField label="Username (optional)" value={d.username ?? ''} placeholder="e.g. shadow_hunter" onChange={(v) => up({ username: cleanUsername(v) || undefined })}
         help="A short handle shown as @username: 3–20 characters, lowercase letters, numbers, _ or a dot. Optional." />

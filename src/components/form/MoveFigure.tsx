@@ -4,8 +4,8 @@ import { usePrefersReducedMotion } from '@/lib/hooks';
 import { markPoint, motionBox, poseAt, propShapes, solve, type Motion, type P, type Skeleton } from './poses';
 import { bodyParts } from './body';
 
-const GOOD = '#22d3ee';
-const BAD = '#ff5470';
+const GOOD = 'var(--fig-line)';
+const BAD = 'var(--red)';
 
 /** Side-view mannequin doing a move (original art). `fault` draws it red with a marker on the problem spot. */
 export function MoveFigure({ motion, pattern, prop, label, fault = false, maxHeight = 190 }: {
@@ -37,16 +37,16 @@ export function MoveFigure({ motion, pattern, prop, label, fault = false, maxHei
       <defs>
         <filter id={`g${id}`} x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.8" /></filter>
         <linearGradient id={`f${id}`} gradientUnits="userSpaceOnUse" x1="0" y1={box[1]} x2="0" y2={box[1] + box[3]}>
-          <stop offset="0" stopColor={fault ? '#3a1222' : '#15305a'} />
-          <stop offset="1" stopColor={fault ? '#1e0912' : '#0a1730'} />
+          <stop offset="0" style={{ stopColor: fault ? 'var(--fig-bad-top)' : 'var(--fig-top)' }} />
+          <stop offset="1" style={{ stopColor: fault ? 'var(--fig-bad-bot)' : 'var(--fig-bot)' }} />
         </linearGradient>
       </defs>
       {motion.floor !== false && <line x1={box[0]} x2={box[0] + box[2]} y1={104} y2={104} stroke={hue} strokeOpacity={0.3} />}
-      <g stroke="#3d5a86" strokeWidth={2} fill="#0b1830">
+      <g stroke="var(--fig-prop)" strokeWidth={2} fill="var(--fig-prop-fill)">
         {props.rects.map(([x, y, w, h], i) => <rect key={i} x={x} y={y} width={w} height={h} rx={1.5} />)}
         {props.lines.map(([a, b, c, d], i) => <line key={`l${i}`} x1={a} y1={b} x2={c} y2={d} />)}
       </g>
-      <Body sk={sk} hue={hue} fill={`url(#f${id})`} farFill={fault ? '#1c0a14' : '#0a1528'} glow={`url(#g${id})`} />
+      <Body sk={sk} hue={hue} fill={`url(#f${id})`} farFill={fault ? 'var(--fig-bad-far)' : 'var(--fig-far)'} glow={`url(#g${id})`} />
       {mk && (
         <g className="fault-mark" style={{ transformOrigin: `${mk[0]}px ${mk[1]}px` }}>
           <circle cx={mk[0]} cy={mk[1]} r={11} fill="none" stroke={BAD} strokeWidth={2} strokeDasharray="4 3" />
